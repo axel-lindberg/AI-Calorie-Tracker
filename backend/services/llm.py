@@ -7,6 +7,7 @@ from openai import OpenAI
 from pydantic import BaseModel
 
 from config import OPENAI_API_KEY, OPENAI_MODEL, OPENAI_REASONING_EFFORT
+from services.cache import ttl_cache
 
 # Retries cover transient 429/5xx/connection errors; the timeout stops one
 # slow call from hanging a request indefinitely.
@@ -20,7 +21,16 @@ def _is_reasoning_model(model: str) -> bool:
 
 
 def parse_structured(system: str, user: str, schema: Type[T]) -> Optional[T]:
-    """Run one chat completion constrained to ``schema``; None if unparseable."""
+    """Run one chat completion constrained to ``schema``; None if unparseable.
+
+    Answers are cached by (prompt, schema): with temperature 0 the same
+    question gets the same answer, so repeats cost nothing.
+    """
+    return _parse_cached(system, user, schema)
+
+
+@ttl_cache(maxsize=4096)
+def _parse_cached(system: str, user: str, schema: Type[T]) -> Optional[T]:
     kwargs = dict(
         model=OPENAI_MODEL,
         messages=[

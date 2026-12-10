@@ -8,6 +8,7 @@ from urllib3.util.retry import Retry
 
 from config import USDA_API_KEY
 from models.schemas import NutritionData, Portion
+from services.cache import ttl_cache
 from services.ai_matcher import select_best_match
 
 BASE_URL = "https://api.nal.usda.gov/fdc/v1"
@@ -47,29 +48,35 @@ NUTRIENT_UNITS = {
 
 
 # Raise page_size to consider more USDA results per search.
+@ttl_cache(maxsize=2048)
+def _fetch_search(query: str, page_size: int = 30) -> List[dict]:
+    # Raises on any failure, so failures are never cached.
+    response = _session.get(
+        f"{BASE_URL}/foods/search",
+        params={
+            "api_key": USDA_API_KEY,
+            "query": query,
+            "pageSize": page_size,
+            "dataType": ["Foundation", "SR Legacy"],
+        },
+        timeout=10,
+    )
+    response.raise_for_status()
+
+    content_type = response.headers.get("content-type", "")
+    if "application/json" not in content_type:
+        raise requests.exceptions.RequestException(
+            f"unexpected content-type '{content_type}' (likely an outage)"
+        )
+
+    return response.json().get("foods", [])
+
+
 def _search_usda(query: str, page_size: int = 30) -> List[dict]:
     try:
-        response = _session.get(
-            f"{BASE_URL}/foods/search",
-            params={
-                "api_key": USDA_API_KEY,
-                "query": query,
-                "pageSize": page_size,
-                "dataType": ["Foundation", "SR Legacy"],
-            },
-            timeout=10,
-        )
-        response.raise_for_status()
-
-        content_type = response.headers.get("content-type", "")
-        if "application/json" not in content_type:
-            print(f"    -> USDA returned unexpected content-type '{content_type}' (likely an outage), treating as no results")
-            return []
-
-        return response.json().get("foods", [])
-
-    except requests.exceptions.RequestException as e:
-        print(f"    -> USDA search failed: {e}")
+        return _fetch_search(query, page_size)
+    except (requests.exceptions.RequestException, ValueError) as e:
+        print(f"    -> USDA search failed, treating as no results: {e}")
         return []
 
 
@@ -81,30 +88,34 @@ def _portion_label(portion: dict) -> str:
     return " ".join(parts) or portion.get("portionDescription") or ""
 
 
-def get_portions(fdc_id: int) -> List[Portion]:
+@ttl_cache(maxsize=2048)
+def _fetch_portions(fdc_id: int) -> List[Portion]:
     # USDA's household measures for one food ("1 large = 50 g"). Search
     # results don't include them, so this is one extra, small request
-    # (nutrients=208 keeps the response to a few KB).
-    try:
-        response = _session.get(
-            f"{BASE_URL}/food/{fdc_id}",
-            params={"api_key": USDA_API_KEY, "format": "full", "nutrients": "208"},
-            timeout=10,
-        )
-        response.raise_for_status()
-        raw_portions = response.json().get("foodPortions") or []
-    except (requests.exceptions.RequestException, ValueError) as e:
-        print(f"    -> USDA portion lookup failed for {fdc_id}: {e}")
-        return []
+    # (nutrients=208 keeps the response to a few KB). Raises on failure.
+    response = _session.get(
+        f"{BASE_URL}/food/{fdc_id}",
+        params={"api_key": USDA_API_KEY, "format": "full", "nutrients": "208"},
+        timeout=10,
+    )
+    response.raise_for_status()
 
     portions = []
-    for p in raw_portions:
+    for p in response.json().get("foodPortions") or []:
         label = _portion_label(p).strip()
         grams = p.get("gramWeight")
         amount = p.get("amount") or 1.0
         if label and grams and grams > 0 and amount > 0:
             portions.append(Portion(label=label, amount=amount, grams=grams))
     return portions
+
+
+def get_portions(fdc_id: int) -> List[Portion]:
+    try:
+        return _fetch_portions(fdc_id)
+    except (requests.exceptions.RequestException, ValueError) as e:
+        print(f"    -> USDA portion lookup failed for {fdc_id}: {e}")
+        return []
 
 
 def _extract_nutrient(food: dict, nutrient_key: str) -> Optional[float]:

@@ -10,6 +10,7 @@ from services.ai_parser import parse_meal_text
 from services.nutrition_lookup import lookup_nutrition
 from services.calculator import calculate_item
 from models.schemas import FoodItem, MatchedItem, CalculatedItem
+from services import cache
 
 # Items are independent, and each one is a chain of network calls (USDA
 # search -> LLM match -> grams), so they run concurrently. Shared by all
@@ -30,6 +31,11 @@ def _process_item(item: FoodItem, verbose: bool = False) -> CalculatedItem:
     )
 
     return calculate_item(matched, verbose=verbose)
+
+
+def clear_caches() -> None:
+    """Forget cached USDA and LLM results (used by the evaluation harness)."""
+    cache.clear_all()
 
 
 def analyze_meal(text: str, verbose: bool = False) -> List[CalculatedItem]:

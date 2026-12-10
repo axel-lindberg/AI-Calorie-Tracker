@@ -30,12 +30,21 @@ def _git_commit():
         return None
 
 
-def run_once(meals, verbose=False):
-    scored, latencies, per_meal = [], [], []
+def run_once(meals, verbose=False, warm=False):
+    scored, latencies = [], []
+    if warm:
+        # Prime the caches with one unscored pass, then measure repeats.
+        getattr(pipeline, "clear_caches", lambda: None)()
+        for meal in meals:
+            try:
+                pipeline.analyze_meal(meal["text"])
+            except Exception:
+                pass
     with instrument.counting() as total:
         for meal in meals:
-            # Measure each meal cold: drop any caches the pipeline keeps.
-            getattr(pipeline, "clear_caches", lambda: None)()
+            if not warm:
+                # Measure each meal cold: drop any caches the pipeline keeps.
+                getattr(pipeline, "clear_caches", lambda: None)()
             error = None
             with instrument.counting() as c:
                 start = time.perf_counter()
@@ -136,6 +145,8 @@ def main():
     ap.add_argument("--label", default="run")
     ap.add_argument("--limit", type=int, help="only the first N meals (smoke test)")
     ap.add_argument("--only", help="comma-separated meal ids")
+    ap.add_argument("--warm", action="store_true",
+                    help="measure repeat meals: prime caches with one unscored pass first")
     ap.add_argument("--verbose", "-v", action="store_true")
     args = ap.parse_args()
 
@@ -152,7 +163,7 @@ def main():
     runs = []
     for r in range(args.runs):
         print(f"run {r + 1}/{args.runs}")
-        summary, scored = run_once(meals, verbose=args.verbose)
+        summary, scored = run_once(meals, verbose=args.verbose, warm=args.warm)
         runs.append({"summary": summary, "meals": scored})
 
     agg = aggregate([r["summary"] for r in runs])
@@ -169,6 +180,7 @@ def main():
         "timestamp": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "n_meals": len(meals),
         "n_runs": args.runs,
+        "warm_cache": args.warm,
         "aggregate": agg,
         "runs": runs,
     }, indent=1, default=str) + "\n")
