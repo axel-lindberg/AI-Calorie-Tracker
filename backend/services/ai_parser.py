@@ -2,9 +2,8 @@
 
 import json
 
-from config import OPENAI_MODEL
 from models.schemas import ParsedMeal
-from services.llm import client
+from services.llm import parse_structured
 
 SYSTEM_PROMPT = """\
 You are a nutrition-logging assistant. The user will describe what they ate \
@@ -30,19 +29,12 @@ Only extract actual food/drink items. Ignore filler words.
 
 
 def parse_meal_text(text: str) -> ParsedMeal:
-    completion = client.beta.chat.completions.parse(
-        model=OPENAI_MODEL,
-        messages=[
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": text},
-        ],
-        response_format=ParsedMeal,
-    )
-
-    parsed = completion.choices[0].message.parsed
+    parsed = parse_structured(SYSTEM_PROMPT, text, ParsedMeal)
 
     if parsed is None:
-        raise ValueError("Model did not return a parseable result.")
+        # A refusal (e.g. for text that isn't about food) - treat as no items
+        # so the API answers 422 rather than crashing with a 500.
+        return ParsedMeal(items=[])
 
     return parsed
 

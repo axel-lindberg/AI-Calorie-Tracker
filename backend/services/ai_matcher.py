@@ -2,9 +2,8 @@
 
 from typing import List, Optional, Tuple
 
-from config import OPENAI_MODEL
 from models.schemas import FoodMatchSelection
-from services.llm import client
+from services.llm import parse_structured
 
 SYSTEM_PROMPT = """\
 You are matching a user's food description to an entry in a nutrition \
@@ -29,16 +28,11 @@ def select_best_match(query: str, candidates: List[Tuple[float, dict]], verbose:
 
     listed_candidates = "\n".join(f"{food['fdcId']}: {food.get('description', '')}" for _, food in candidates)
 
-    completion = client.beta.chat.completions.parse(
-        model=OPENAI_MODEL,
-        messages=[
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": f'User\'s food: "{query}"\n\nCandidates:\n{listed_candidates}'},
-        ],
-        response_format=FoodMatchSelection,
+    result = parse_structured(
+        SYSTEM_PROMPT,
+        f'User\'s food: "{query}"\n\nCandidates:\n{listed_candidates}',
+        FoodMatchSelection,
     )
-
-    result = completion.choices[0].message.parsed
 
     if result is None or result.selected_fdc_id is None:
         if verbose:

@@ -3,9 +3,8 @@
 
 from typing import Optional
 
-from config import OPENAI_MODEL
 from models.schemas import MatchedItem, CalculatedItem, GramEstimate, DensityEstimate
-from services.llm import client
+from services.llm import parse_structured
 
 SYSTEM_PROMPT = """\
 You are estimating the weight, in grams, of a quantity of food.
@@ -75,15 +74,7 @@ not default to water-like density unless the food is actually a liquid.
 
 
 def estimate_density_g_per_100ml(canonical_name: str) -> Optional[float]:
-    completion = client.beta.chat.completions.parse(
-        model=OPENAI_MODEL,
-        messages=[
-            {"role": "system", "content": DENSITY_SYSTEM_PROMPT},
-            {"role": "user", "content": f'Food: "{canonical_name}"'},
-        ],
-        response_format=DensityEstimate,
-    )
-    result = completion.choices[0].message.parsed
+    result = parse_structured(DENSITY_SYSTEM_PROMPT, f'Food: "{canonical_name}"', DensityEstimate)
     if result is None or result.grams_per_100ml <= 0:
         return None
     return result.grams_per_100ml
@@ -109,19 +100,11 @@ def estimate_grams(canonical_name: str, quantity: float, unit: str, verbose: boo
             print(f"    -> {total_ml:.0f}ml @ {density:.0f}g/100ml = {grams:.1f}g for '{canonical_name}'")
         return grams
 
-    completion = client.beta.chat.completions.parse(
-        model=OPENAI_MODEL,
-        messages=[
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {
-                "role": "user",
-                "content": f'Food: "{canonical_name}"\nQuantity: {quantity}\nUnit: "{unit}"',
-            },
-        ],
-        response_format=GramEstimate,
+    result = parse_structured(
+        SYSTEM_PROMPT,
+        f'Food: "{canonical_name}"\nQuantity: {quantity}\nUnit: "{unit}"',
+        GramEstimate,
     )
-
-    result = completion.choices[0].message.parsed
 
     if result is None or result.grams <= 0:
         if verbose:

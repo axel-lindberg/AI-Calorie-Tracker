@@ -8,7 +8,10 @@ OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 if not OPENAI_API_KEY:
     raise ValueError("OPENAI_API_KEY is missing.")
 
-OPENAI_MODEL = "gpt-4o-mini"
+OPENAI_MODEL = os.getenv("OPENAI_MODEL", "gpt-4o-mini")
+
+# Only used with reasoning models (gpt-5 family), e.g. "minimal" or "low".
+OPENAI_REASONING_EFFORT = os.getenv("OPENAI_REASONING_EFFORT") or None
 
 USDA_API_KEY = os.getenv("USDA_API_KEY")
 

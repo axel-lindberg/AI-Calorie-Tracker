@@ -2,13 +2,31 @@
 
 import requests
 from rapidfuzz import fuzz, utils
+from requests.adapters import HTTPAdapter
 from typing import List, Optional, Tuple
+from urllib3.util.retry import Retry
 
 from config import USDA_API_KEY
 from models.schemas import NutritionData
 from services.ai_matcher import select_best_match
 
 BASE_URL = "https://api.nal.usda.gov/fdc/v1"
+
+# One pooled session: reuses TLS connections across lookups (and threads)
+# and retries transient USDA failures (rate limits, 5xx) with backoff.
+_session = requests.Session()
+_session.mount(
+    "https://",
+    HTTPAdapter(
+        pool_maxsize=16,
+        max_retries=Retry(
+            total=2,
+            backoff_factor=0.5,
+            status_forcelist=(429, 500, 502, 503, 504),
+            allowed_methods=("GET", "POST"),
+        ),
+    ),
+)
 
 NUTRIENT_NAMES = {
     "calories": ["Energy", "Energy (Atwater General Factors)", "Energy (Atwater Specific Factors)"],
@@ -31,7 +49,7 @@ NUTRIENT_UNITS = {
 # Raise page_size to consider more USDA results per search.
 def _search_usda(query: str, page_size: int = 30) -> List[dict]:
     try:
-        response = requests.get(
+        response = _session.get(
             f"{BASE_URL}/foods/search",
             params={
                 "api_key": USDA_API_KEY,
