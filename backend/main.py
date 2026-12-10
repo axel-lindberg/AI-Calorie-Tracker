@@ -2,10 +2,8 @@ from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 
 from config import CORS_ORIGINS
-from services.ai_parser import parse_meal_text
-from services.nutrition_lookup import lookup_nutrition
-from services.calculator import calculate_item
-from models.schemas import MatchedItem, LogMealRequest, LogMealResponse
+from pipeline import analyze_meal
+from models.schemas import LogMealRequest, LogMealResponse
 from db.meals import save_meal, delete_meal, get_todays_totals, get_todays_log
 
 app = FastAPI(title="AI Calorie Tracker")
@@ -20,25 +18,13 @@ app.add_middleware(
 
 @app.post("/meals", response_model=LogMealResponse)
 def log_meal(request: LogMealRequest):
-    parsed = parse_meal_text(request.text)
+    calculated_items = analyze_meal(request.text)
 
-    if not parsed.items:
+    if not calculated_items:
         raise HTTPException(
             status_code=422,
             detail="No food or drink items found in that description.",
         )
-
-    calculated_items = []
-    for item in parsed.items:
-        nutrition = lookup_nutrition(item.canonical_name)
-        matched = MatchedItem(
-            raw_name=item.raw_name,
-            canonical_name=item.canonical_name,
-            quantity=item.quantity,
-            unit=item.unit,
-            nutrition=nutrition,
-        )
-        calculated_items.append(calculate_item(matched))
 
     meal_id = save_meal(request.text, calculated_items)
 
