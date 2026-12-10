@@ -1,0 +1,5642 @@
+{
+ "label": "m-gpt54nano",
+ "split": "dev",
+ "commit": "87bf2c7",
+ "model": "gpt-5.4-nano",
+ "timestamp": "2026-12-10T15:47:48+00:00",
+ "n_meals": 30,
+ "n_runs": 2,
+ "warm_cache": false,
+ "aggregate": {
+  "meals": {
+   "mean": 30,
+   "std": 0.0
+  },
+  "items": {
+   "mean": 51,
+   "std": 0.0
+  },
+  "parse.precision": {
+   "mean": 1.0,
+   "std": 0.0
+  },
+  "parse.recall": {
+   "mean": 1.0,
+   "std": 0.0
+  },
+  "parse.f1": {
+   "mean": 1.0,
+   "std": 0.0
+  },
+  "parse.quantity_accuracy": {
+   "mean": 1.0,
+   "std": 0.0
+  },
+  "parse.negative_accuracy": {
+   "mean": 1.0,
+   "std": 0.0
+  },
+  "match.match_rate": {
+   "mean": 0.9411764705882353,
+   "std": 0.0
+  },
+  "match.correct_match_rate": {
+   "mean": 0.8529411764705883,
+   "std": 0.01386483884679508
+  },
+  "match.wrong_match_rate": {
+   "mean": 0.08823529411764705,
+   "std": 0.01386483884679505
+  },
+  "grams.n": {
+   "mean": 48,
+   "std": 0.0
+  },
+  "grams.median_ape": {
+   "mean": 0.011713901147669778,
+   "std": 0.0014083788499945277
+  },
+  "grams.mean_ape": {
+   "mean": 0.6103951945010266,
+   "std": 0.013115389523078325
+  },
+  "grams.median_ape_specific": {
+   "mean": 0.007538067239559777,
+   "std": 0.0036245485542503574
+  },
+  "grams.within_25pct": {
+   "mean": 0.8125,
+   "std": 0.029462782549439532
+  },
+  "grams.by_unit_class.mass.n": {
+   "mean": 6,
+   "std": 0.0
+  },
+  "grams.by_unit_class.mass.median_ape": {
+   "mean": 0.0,
+   "std": 0.0
+  },
+  "grams.by_unit_class.volume.n": {
+   "mean": 12.5,
+   "std": 0.7071067811865476
+  },
+  "grams.by_unit_class.volume.median_ape": {
+   "mean": 0.00534855689882729,
+   "std": 0.0016141443582482326
+  },
+  "grams.by_unit_class.count.n": {
+   "mean": 24.5,
+   "std": 0.7071067811865476
+  },
+  "grams.by_unit_class.count.median_ape": {
+   "mean": 0.10028762783459316,
+   "std": 0.00924560194942949
+  },
+  "grams.by_unit_class.vague.n": {
+   "mean": 5,
+   "std": 0.0
+  },
+  "grams.by_unit_class.vague.median_ape": {
+   "mean": 0.45999999999999996,
+   "std": 0.05656854249492385
+  },
+  "calories.n_meals": {
+   "mean": 28,
+   "std": 0.0
+  },
+  "calories.median_ape": {
+   "mean": 0.21447230199167933,
+   "std": 0.033924786786525093
+  },
+  "calories.mean_ape": {
+   "mean": 0.37195051143670455,
+   "std": 0.027388406831918333
+  },
+  "calories.within_10pct": {
+   "mean": 0.375,
+   "std": 0.025253813613805257
+  },
+  "calories.within_20pct": {
+   "mean": 0.4642857142857143,
+   "std": 0.050507627227610555
+  },
+  "calories.macro_mae_g.protein_g": {
+   "mean": 4.437990135354301,
+   "std": 0.09418186826135169
+  },
+  "calories.macro_mae_g.carbs_g": {
+   "mean": 6.412580454015215,
+   "std": 0.5566510034016838
+  },
+  "calories.macro_mae_g.fat_g": {
+   "mean": 8.069790628011775,
+   "std": 0.2557070141442596
+  },
+  "latency_s.mean": {
+   "mean": 5.025266008883257,
+   "std": 0.33263263216797007
+  },
+  "latency_s.p50": {
+   "mean": 4.888943675500286,
+   "std": 0.23874079133672016
+  },
+  "latency_s.p95": {
+   "mean": 7.960843864325214,
+   "std": 0.8862357859496596
+  },
+  "cost.llm_calls_per_meal": {
+   "mean": 3.6166666666666667,
+   "std": 0.0235702260395515
+  },
+  "cost.usda_requests_per_meal": {
+   "mean": 3.25,
+   "std": 0.0707106781186545
+  },
+  "cost.tokens_per_meal": {
+   "mean": 2141.5333333333338,
+   "std": 15.179225569471242
+  },
+  "cost.usd_per_meal": {
+   "mean": 0.0006067366666666664,
+   "std": 3.728809759456995e-06
+  },
+  "cost.usd_total": {
+   "mean": 0.018202099999999992,
+   "std": 0.00011186429278370986
+  },
+  "cost.models.gpt-5.4-nano": {
+   "mean": 108.5,
+   "std": 0.7071067811865476
+  },
+  "errors": {
+   "mean": 0,
+   "std": 0.0
+  }
+ },
+ "runs": [
+  {
+   "summary": {
+    "meals": 30,
+    "items": 51,
+    "parse": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "quantity_accuracy": 1.0,
+     "negative_accuracy": 1.0
+    },
+    "match": {
+     "match_rate": 0.9411764705882353,
+     "correct_match_rate": 0.8627450980392157,
+     "wrong_match_rate": 0.0784313725490196
+    },
+    "grams": {
+     "n": 48,
+     "median_ape": 0.010718026912358937,
+     "mean_ape": 0.6196691753706983,
+     "median_ape_specific": 0.004975124378109453,
+     "within_25pct": 0.7916666666666666,
+     "by_unit_class": {
+      "mass": {
+       "n": 6,
+       "median_ape": 0.0
+      },
+      "volume": {
+       "n": 12,
+       "median_ape": 0.0064899293203586235
+      },
+      "count": {
+       "n": 25,
+       "median_ape": 0.09375
+      },
+      "vague": {
+       "n": 5,
+       "median_ape": 0.5
+      }
+     }
+    },
+    "calories": {
+     "n_meals": 28,
+     "median_ape": 0.19048385520461963,
+     "mean_ape": 0.3525839832399591,
+     "within_10pct": 0.35714285714285715,
+     "within_20pct": 0.5,
+     "macro_mae_g": {
+      "protein_g": 4.504586773066721,
+      "carbs_g": 6.018968754755588,
+      "fat_g": 8.250602791710145
+     }
+    },
+    "latency_s": {
+     "mean": 4.790059219033355,
+     "p50": 4.720128443000249,
+     "p95": 7.33418053035002
+    },
+    "cost": {
+     "llm_calls_per_meal": 3.6333333333333333,
+     "usda_requests_per_meal": 3.2,
+     "tokens_per_meal": 2130.8,
+     "usd_per_meal": 0.0006040999999999998,
+     "usd_total": 0.018122999999999993,
+     "models": {
+      "gpt-5.4-nano": 109
+     }
+    },
+    "errors": 0
+   },
+   "meals": [
+    {
+     "id": "d01",
+     "negative": false,
+     "n_expected": 3,
+     "n_predicted": 3,
+     "n_aligned": 3,
+     "items": [
+      {
+       "raw": "eggs",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Egg, whole, raw, fresh",
+       "ref_grams": 100,
+       "pred_grams": 100.0,
+       "grams_ape": 0.0,
+       "ref_calories": 143.0,
+       "pred_calories": 143.0
+      },
+      {
+       "raw": "toast",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Bread, white, commercial",
+       "ref_grams": 22,
+       "pred_grams": 35.0,
+       "grams_ape": 0.5909090909090909,
+       "ref_calories": 63.8,
+       "pred_calories": 92.05
+      },
+      {
+       "raw": "butter",
+       "vague": true,
+       "unit_class": "vague",
+       "found": true,
+       "quantity_correct": null,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Butter, salted",
+       "ref_grams": 5,
+       "pred_grams": 113.0,
+       "grams_ape": 21.6,
+       "ref_calories": 35.9,
+       "pred_calories": 810.2099999999999
+      }
+     ],
+     "ref": {
+      "calories": 242.7,
+      "protein_g": 14.6,
+      "carbs_g": 12.7,
+      "fat_g": 14.5
+     },
+     "pred": {
+      "calories": 1045.26,
+      "protein_g": 16.8855,
+      "carbs_g": 18.2878,
+      "fat_g": 102.14699999999999
+     },
+     "calorie_ape": 3.306798516687268,
+     "latency_s": 5.699627441999837,
+     "llm_calls": 6,
+     "usda_requests": 6,
+     "tokens": 3203,
+     "cost_usd": 0.0009272500000000001,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "eggs",
+       "canonical_name": "egg, whole",
+       "quantity": 2.0,
+       "unit": "large",
+       "grams": 100.0,
+       "calories": 143.0,
+       "protein_g": 12.6,
+       "carbs_g": 0.72,
+       "fat_g": 9.51,
+       "nutrition": {
+        "fdc_id": 171287,
+        "matched_description": "Egg, whole, raw, fresh",
+        "match_confidence": 64.28571428571428,
+        "calories_per_100g": 143.0,
+        "protein_g_per_100g": 12.6,
+        "carbs_g_per_100g": 0.72,
+        "fat_g_per_100g": 9.51
+       }
+      },
+      {
+       "raw_name": "white toast",
+       "canonical_name": "bread, white, toasted",
+       "quantity": 1.0,
+       "unit": "slice",
+       "grams": 35.0,
+       "calories": 92.05,
+       "protein_g": 3.3249999999999997,
+       "carbs_g": 17.5,
+       "fat_g": 0.9939999999999999,
+       "nutrition": {
+        "fdc_id": 2758993,
+        "matched_description": "Bread, white, commercial",
+        "match_confidence": 68.29268292682926,
+        "calories_per_100g": 263.0,
+        "protein_g_per_100g": 9.5,
+        "carbs_g_per_100g": 50.0,
+        "fat_g_per_100g": 2.84
+       }
+      },
+      {
+       "raw_name": "butter",
+       "canonical_name": "butter",
+       "quantity": 1.0,
+       "unit": "serving",
+       "grams": 113.0,
+       "calories": 810.2099999999999,
+       "protein_g": 0.9604999999999999,
+       "carbs_g": 0.06779999999999999,
+       "fat_g": 91.64299999999999,
+       "nutrition": {
+        "fdc_id": 173410,
+        "matched_description": "Butter, salted",
+        "match_confidence": 63.1578947368421,
+        "calories_per_100g": 717.0,
+        "protein_g_per_100g": 0.85,
+        "carbs_g_per_100g": 0.06,
+        "fat_g_per_100g": 81.1
+       }
+      }
+     ]
+    },
+    {
+     "id": "d02",
+     "negative": false,
+     "n_expected": 1,
+     "n_predicted": 1,
+     "n_aligned": 1,
+     "items": [
+      {
+       "raw": "banana",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Bananas, raw",
+       "ref_grams": 118,
+       "pred_grams": 118.0,
+       "grams_ape": 0.0,
+       "ref_calories": 105.0,
+       "pred_calories": 105.02
+      }
+     ],
+     "ref": {
+      "calories": 105.0,
+      "protein_g": 1.3,
+      "carbs_g": 27.0,
+      "fat_g": 0.4
+     },
+     "pred": {
+      "calories": 105.02,
+      "protein_g": 1.2862,
+      "carbs_g": 26.904,
+      "fat_g": 0.3894
+     },
+     "calorie_ape": 0.0001904761904761526,
+     "latency_s": 3.596491251999396,
+     "llm_calls": 2,
+     "usda_requests": 2,
+     "tokens": 1284,
+     "cost_usd": 0.00033240000000000006,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "a medium banana",
+       "canonical_name": "banana",
+       "quantity": 1.0,
+       "unit": "medium",
+       "grams": 118.0,
+       "calories": 105.02,
+       "protein_g": 1.2862,
+       "carbs_g": 26.904,
+       "fat_g": 0.3894,
+       "nutrition": {
+        "fdc_id": 173944,
+        "matched_description": "Bananas, raw",
+        "match_confidence": 70.58823529411764,
+        "calories_per_100g": 89.0,
+        "protein_g_per_100g": 1.09,
+        "carbs_g_per_100g": 22.8,
+        "fat_g_per_100g": 0.33
+       }
+      }
+     ]
+    },
+    {
+     "id": "d03",
+     "negative": false,
+     "n_expected": 2,
+     "n_predicted": 2,
+     "n_aligned": 2,
+     "items": [
+      {
+       "raw": "chicken breast",
+       "vague": false,
+       "unit_class": "mass",
+       "found": true,
+       "quantity_correct": true,
+       "matched": false,
+       "match_correct": false,
+       "matched_description": null,
+       "ref_grams": 150,
+       "pred_grams": null,
+       "grams_ape": null,
+       "ref_calories": 247.5,
+       "pred_calories": null
+      },
+      {
+       "raw": "rice",
+       "vague": false,
+       "unit_class": "mass",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Rice, white, long-grain, regular, enriched, cooked",
+       "ref_grams": 200,
+       "pred_grams": 200.0,
+       "grams_ape": 0.0,
+       "ref_calories": 260.0,
+       "pred_calories": 260.0
+      }
+     ],
+     "ref": {
+      "calories": 507.5,
+      "protein_g": 51.9,
+      "carbs_g": 56.3,
+      "fat_g": 6.0
+     },
+     "pred": {
+      "calories": 260.0,
+      "protein_g": 5.38,
+      "carbs_g": 56.4,
+      "fat_g": 0.56
+     },
+     "calorie_ape": 0.4876847290640394,
+     "latency_s": 7.711135286999706,
+     "llm_calls": 4,
+     "usda_requests": 4,
+     "tokens": 2754,
+     "cost_usd": 0.0007786500000000001,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "grilled chicken breast",
+       "canonical_name": "chicken breast, grilled",
+       "quantity": 150.0,
+       "unit": "g",
+       "grams": null,
+       "calories": null,
+       "protein_g": null,
+       "carbs_g": null,
+       "fat_g": null,
+       "nutrition": null
+      },
+      {
+       "raw_name": "cooked white rice",
+       "canonical_name": "rice, white, cooked",
+       "quantity": 200.0,
+       "unit": "g",
+       "grams": 200.0,
+       "calories": 260.0,
+       "protein_g": 5.38,
+       "carbs_g": 56.4,
+       "fat_g": 0.56,
+       "nutrition": {
+        "fdc_id": 168878,
+        "matched_description": "Rice, white, long-grain, regular, enriched, cooked",
+        "match_confidence": 54.83870967741935,
+        "calories_per_100g": 130.0,
+        "protein_g_per_100g": 2.69,
+        "carbs_g_per_100g": 28.2,
+        "fat_g_per_100g": 0.28
+       }
+      }
+     ]
+    },
+    {
+     "id": "d04",
+     "negative": false,
+     "n_expected": 2,
+     "n_predicted": 2,
+     "n_aligned": 2,
+     "items": [
+      {
+       "raw": "oats",
+       "vague": false,
+       "unit_class": "volume",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Cereals, QUAKER, Quick Oats, Dry",
+       "ref_grams": 34.2,
+       "pred_grams": 33.8123415046492,
+       "grams_ape": 0.01133504372370777,
+       "ref_calories": 129.6,
+       "pred_calories": 125.44378698224851
+      },
+      {
+       "raw": "milk",
+       "vague": false,
+       "unit_class": "volume",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Milk, sheep, fluid",
+       "ref_grams": 206.3,
+       "pred_grams": 207.10059171597632,
+       "grams_ape": 0.003880716025091178,
+       "ref_calories": 125.8,
+       "pred_calories": 223.66863905325442
+      }
+     ],
+     "ref": {
+      "calories": 255.39999999999998,
+      "protein_g": 11.0,
+      "carbs_g": 33.1,
+      "fat_g": 8.9
+     },
+     "pred": {
+      "calories": 349.11242603550295,
+      "protein_g": 17.016906170752325,
+      "carbs_g": 34.16060862214708,
+      "fat_g": 16.819949281487744
+     },
+     "calorie_ape": 0.3669241426605442,
+     "latency_s": 3.3338370500005112,
+     "llm_calls": 3,
+     "usda_requests": 4,
+     "tokens": 1892,
+     "cost_usd": 0.0005212,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "oats",
+       "canonical_name": "oats, dry",
+       "quantity": 1.0,
+       "unit": "dl",
+       "grams": 33.8123415046492,
+       "calories": 125.44378698224851,
+       "protein_g": 4.63229078613694,
+       "carbs_g": 23.060016906170752,
+       "fat_g": 2.3229078613693996,
+       "nutrition": {
+        "fdc_id": 172989,
+        "matched_description": "Cereals, QUAKER, Quick Oats, Dry",
+        "match_confidence": 43.24324324324324,
+        "calories_per_100g": 371.0,
+        "protein_g_per_100g": 13.7,
+        "carbs_g_per_100g": 68.2,
+        "fat_g_per_100g": 6.87
+       }
+      },
+      {
+       "raw_name": "milk",
+       "canonical_name": "milk",
+       "quantity": 2.0,
+       "unit": "dl",
+       "grams": 207.10059171597632,
+       "calories": 223.66863905325442,
+       "protein_g": 12.384615384615385,
+       "carbs_g": 11.100591715976332,
+       "fat_g": 14.497041420118343,
+       "nutrition": {
+        "fdc_id": 170882,
+        "matched_description": "Milk, sheep, fluid",
+        "match_confidence": 40.0,
+        "calories_per_100g": 108.0,
+        "protein_g_per_100g": 5.98,
+        "carbs_g_per_100g": 5.36,
+        "fat_g_per_100g": 7.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "d05",
+     "negative": false,
+     "n_expected": 2,
+     "n_predicted": 2,
+     "n_aligned": 2,
+     "items": [
+      {
+       "raw": "apple",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Apples, raw, without skin",
+       "ref_grams": 182,
+       "pred_grams": 161.0,
+       "grams_ape": 0.11538461538461539,
+       "ref_calories": 94.6,
+       "pred_calories": 77.28
+      },
+      {
+       "raw": "peanut butter",
+       "vague": false,
+       "unit_class": "volume",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Peanut butter, Creamy",
+       "ref_grams": 16,
+       "pred_grams": 15.9732,
+       "grams_ape": 0.001674999999999982,
+       "ref_calories": 95.7,
+       "pred_calories": 102.06874800000001
+      }
+     ],
+     "ref": {
+      "calories": 190.3,
+      "protein_g": 4.1,
+      "carbs_g": 28.700000000000003,
+      "fat_g": 8.5
+     },
+     "pred": {
+      "calories": 179.348748,
+      "protein_g": 4.523839200000001,
+      "carbs_g": 23.738747200000006,
+      "fat_g": 8.323685600000001
+     },
+     "calorie_ape": 0.05754730425643726,
+     "latency_s": 6.8734580500004085,
+     "llm_calls": 5,
+     "usda_requests": 4,
+     "tokens": 2697,
+     "cost_usd": 0.0008008500000000001,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "an apple",
+       "canonical_name": "apple, raw",
+       "quantity": 1.0,
+       "unit": "serving",
+       "grams": 161.0,
+       "calories": 77.28,
+       "protein_g": 0.43470000000000003,
+       "carbs_g": 20.608000000000004,
+       "fat_g": 0.2093,
+       "nutrition": {
+        "fdc_id": 171689,
+        "matched_description": "Apples, raw, without skin",
+        "match_confidence": 56.25,
+        "calories_per_100g": 48.0,
+        "protein_g_per_100g": 0.27,
+        "carbs_g_per_100g": 12.8,
+        "fat_g_per_100g": 0.13
+       }
+      },
+      {
+       "raw_name": "a tablespoon of peanut butter",
+       "canonical_name": "peanut butter",
+       "quantity": 1.0,
+       "unit": "tbsp",
+       "grams": 15.9732,
+       "calories": 102.06874800000001,
+       "protein_g": 4.089139200000001,
+       "carbs_g": 3.1307472000000005,
+       "fat_g": 8.1143856,
+       "nutrition": {
+        "fdc_id": 2758989,
+        "matched_description": "Peanut butter, Creamy",
+        "match_confidence": 78.78787878787878,
+        "calories_per_100g": 639.0,
+        "protein_g_per_100g": 25.6,
+        "carbs_g_per_100g": 19.6,
+        "fat_g_per_100g": 50.8
+       }
+      }
+     ]
+    },
+    {
+     "id": "d06",
+     "negative": false,
+     "n_expected": 3,
+     "n_predicted": 3,
+     "n_aligned": 3,
+     "items": [
+      {
+       "raw": "whole wheat bread",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Bread, 100% whole wheat, commercial",
+       "ref_grams": 64,
+       "pred_grams": 70.0,
+       "grams_ape": 0.09375,
+       "ref_calories": 161.3,
+       "pred_calories": 182.7
+      },
+      {
+       "raw": "ham",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Ham, sliced, restaurant",
+       "ref_grams": 56,
+       "pred_grams": 32.4,
+       "grams_ape": 0.42142857142857143,
+       "ref_calories": 91.8,
+       "pred_calories": 39.204
+      },
+      {
+       "raw": "cheddar",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Cheese, cheddar",
+       "ref_grams": 21,
+       "pred_grams": 17.0,
+       "grams_ape": 0.19047619047619047,
+       "ref_calories": 86.1,
+       "pred_calories": 69.36
+      }
+     ],
+     "ref": {
+      "calories": 339.2,
+      "protein_g": 22.4,
+      "carbs_g": 29.7,
+      "fat_g": 14.2
+     },
+     "pred": {
+      "calories": 291.264,
+      "protein_g": 19.3414,
+      "carbs_g": 32.32944,
+      "fat_g": 9.42232
+     },
+     "calorie_ape": 0.14132075471698108,
+     "latency_s": 5.201940412000113,
+     "llm_calls": 5,
+     "usda_requests": 6,
+     "tokens": 2796,
+     "cost_usd": 0.0008217,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "two slices of whole wheat bread",
+       "canonical_name": "bread, whole wheat",
+       "quantity": 2.0,
+       "unit": "slice",
+       "grams": 70.0,
+       "calories": 182.7,
+       "protein_g": 9.03,
+       "carbs_g": 31.15,
+       "fat_g": 2.4499999999999997,
+       "nutrition": {
+        "fdc_id": 2758994,
+        "matched_description": "Bread, 100% whole wheat, commercial",
+        "match_confidence": 69.38775510204081,
+        "calories_per_100g": 261.0,
+        "protein_g_per_100g": 12.9,
+        "carbs_g_per_100g": 44.5,
+        "fat_g_per_100g": 3.5
+       }
+      },
+      {
+       "raw_name": "2 slices of ham",
+       "canonical_name": "ham",
+       "quantity": 2.0,
+       "unit": "slice",
+       "grams": 32.4,
+       "calories": 39.204,
+       "protein_g": 6.3504000000000005,
+       "carbs_g": 0.76464,
+       "fat_g": 1.19232,
+       "nutrition": {
+        "fdc_id": 746952,
+        "matched_description": "Ham, sliced, restaurant",
+        "match_confidence": 25.0,
+        "calories_per_100g": 121.0,
+        "protein_g_per_100g": 19.6,
+        "carbs_g_per_100g": 2.36,
+        "fat_g_per_100g": 3.68
+       }
+      },
+      {
+       "raw_name": "a slice of cheddar",
+       "canonical_name": "cheddar cheese",
+       "quantity": 1.0,
+       "unit": "slice",
+       "grams": 17.0,
+       "calories": 69.36,
+       "protein_g": 3.9610000000000003,
+       "carbs_g": 0.4148,
+       "fat_g": 5.78,
+       "nutrition": {
+        "fdc_id": 328637,
+        "matched_description": "Cheese, cheddar",
+        "match_confidence": 100.0,
+        "calories_per_100g": 408.0,
+        "protein_g_per_100g": 23.3,
+        "carbs_g_per_100g": 2.44,
+        "fat_g_per_100g": 34.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "d07",
+     "negative": false,
+     "n_expected": 1,
+     "n_predicted": 1,
+     "n_aligned": 1,
+     "items": [
+      {
+       "raw": "coffee",
+       "vague": false,
+       "unit_class": "volume",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Beverages, coffee, brewed, breakfast blend",
+       "ref_grams": 237,
+       "pred_grams": 248.00000000000003,
+       "grams_ape": 0.04641350210970476,
+       "ref_calories": 2.4,
+       "pred_calories": 4.960000000000001
+      }
+     ],
+     "ref": {
+      "calories": 2.4,
+      "protein_g": 0.3,
+      "carbs_g": 0.0,
+      "fat_g": 0.0
+     },
+     "pred": {
+      "calories": 4.960000000000001,
+      "protein_g": 0.7440000000000001,
+      "carbs_g": 0.4216000000000001,
+      "fat_g": 0.0
+     },
+     "calorie_ape": null,
+     "latency_s": 3.2716370739999547,
+     "llm_calls": 2,
+     "usda_requests": 2,
+     "tokens": 1301,
+     "cost_usd": 0.00034524999999999996,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "black coffee",
+       "canonical_name": "coffee, black",
+       "quantity": 1.0,
+       "unit": "cup",
+       "grams": 248.00000000000003,
+       "calories": 4.960000000000001,
+       "protein_g": 0.7440000000000001,
+       "carbs_g": 0.4216000000000001,
+       "fat_g": 0.0,
+       "nutrition": {
+        "fdc_id": 171881,
+        "matched_description": "Beverages, coffee, brewed, breakfast blend",
+        "match_confidence": 43.13725490196079,
+        "calories_per_100g": 2.0,
+        "protein_g_per_100g": 0.3,
+        "carbs_g_per_100g": 0.17,
+        "fat_g_per_100g": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "d08",
+     "negative": false,
+     "n_expected": 3,
+     "n_predicted": 3,
+     "n_aligned": 3,
+     "items": [
+      {
+       "raw": "greek yogurt",
+       "vague": false,
+       "unit_class": "mass",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Yogurt, Greek, plain, lowfat",
+       "ref_grams": 170,
+       "pred_grams": 170.0,
+       "grams_ape": 0.0,
+       "ref_calories": 103.7,
+       "pred_calories": 124.1
+      },
+      {
+       "raw": "blueberries",
+       "vague": false,
+       "unit_class": "mass",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Blueberries, raw",
+       "ref_grams": 50,
+       "pred_grams": 50.0,
+       "grams_ape": 0.0,
+       "ref_calories": 28.5,
+       "pred_calories": 31.95
+      },
+      {
+       "raw": "honey",
+       "vague": false,
+       "unit_class": "volume",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Honey",
+       "ref_grams": 7,
+       "pred_grams": 7.0636939983093825,
+       "grams_ape": 0.00909914261562607,
+       "ref_calories": 21.3,
+       "pred_calories": 21.47362975486052
+      }
+     ],
+     "ref": {
+      "calories": 153.5,
+      "protein_g": 17.9,
+      "carbs_g": 19.2,
+      "fat_g": 0.8
+     },
+     "pred": {
+      "calories": 177.5236297548605,
+      "protein_g": 17.28769108199493,
+      "carbs_g": 19.81848385460693,
+      "fat_g": 3.417
+     },
+     "calorie_ape": 0.15650573130202286,
+     "latency_s": 3.6336643019985786,
+     "llm_calls": 4,
+     "usda_requests": 4,
+     "tokens": 2672,
+     "cost_usd": 0.00076645,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "greek yogurt 170g",
+       "canonical_name": "yogurt, Greek",
+       "quantity": 170.0,
+       "unit": "g",
+       "grams": 170.0,
+       "calories": 124.1,
+       "protein_g": 16.915,
+       "carbs_g": 6.6979999999999995,
+       "fat_g": 3.264,
+       "nutrition": {
+        "fdc_id": 170903,
+        "matched_description": "Yogurt, Greek, plain, lowfat",
+        "match_confidence": 64.86486486486487,
+        "calories_per_100g": 73.0,
+        "protein_g_per_100g": 9.95,
+        "carbs_g_per_100g": 3.94,
+        "fat_g_per_100g": 1.92
+       }
+      },
+      {
+       "raw_name": "50 grams of blueberries",
+       "canonical_name": "blueberries",
+       "quantity": 50.0,
+       "unit": "grams",
+       "grams": 50.0,
+       "calories": 31.95,
+       "protein_g": 0.3515,
+       "carbs_g": 7.3,
+       "fat_g": 0.153,
+       "nutrition": {
+        "fdc_id": 2346411,
+        "matched_description": "Blueberries, raw",
+        "match_confidence": 84.61538461538461,
+        "calories_per_100g": 63.9,
+        "protein_g_per_100g": 0.703,
+        "carbs_g_per_100g": 14.6,
+        "fat_g_per_100g": 0.306
+       }
+      },
+      {
+       "raw_name": "a teaspoon of honey",
+       "canonical_name": "honey",
+       "quantity": 1.0,
+       "unit": "teaspoon",
+       "grams": 7.0636939983093825,
+       "calories": 21.47362975486052,
+       "protein_g": 0.021191081994928147,
+       "carbs_g": 5.820483854606931,
+       "fat_g": 0.0,
+       "nutrition": {
+        "fdc_id": 169640,
+        "matched_description": "Honey",
+        "match_confidence": 100.0,
+        "calories_per_100g": 304.0,
+        "protein_g_per_100g": 0.3,
+        "carbs_g_per_100g": 82.4,
+        "fat_g_per_100g": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "d09",
+     "negative": false,
+     "n_expected": 3,
+     "n_predicted": 3,
+     "n_aligned": 3,
+     "items": [
+      {
+       "raw": "salmon",
+       "vague": false,
+       "unit_class": "mass",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Fish, salmon, chum, cooked, dry heat",
+       "ref_grams": 180,
+       "pred_grams": 180.0,
+       "grams_ape": 0.0,
+       "ref_calories": 370.8,
+       "pred_calories": 277.2
+      },
+      {
+       "raw": "baked potato",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Potatoes, baked, flesh, with salt",
+       "ref_grams": 173,
+       "pred_grams": 156.0,
+       "grams_ape": 0.09826589595375723,
+       "ref_calories": 160.9,
+       "pred_calories": 145.08
+      },
+      {
+       "raw": "broccoli",
+       "vague": true,
+       "unit_class": "vague",
+       "found": true,
+       "quantity_correct": null,
+       "matched": true,
+       "match_correct": false,
+       "matched_description": "Broccoli, chinese, cooked",
+       "ref_grams": 78,
+       "pred_grams": 88.0,
+       "grams_ape": 0.1282051282051282,
+       "ref_calories": 27.3,
+       "pred_calories": 19.36
+      }
+     ],
+     "ref": {
+      "calories": 559.0,
+      "protein_g": 46.0,
+      "carbs_g": 42.2,
+      "fat_g": 22.7
+     },
+     "pred": {
+      "calories": 441.64,
+      "protein_g": 50.500800000000005,
+      "carbs_g": 37.04880000000001,
+      "fat_g": 9.483600000000001
+     },
+     "calorie_ape": 0.20994633273703042,
+     "latency_s": 5.009739093000462,
+     "llm_calls": 6,
+     "usda_requests": 5,
+     "tokens": 3506,
+     "cost_usd": 0.00103615,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "salmon fillet",
+       "canonical_name": "salmon, cooked, fillet",
+       "quantity": 180.0,
+       "unit": "g",
+       "grams": 180.0,
+       "calories": 277.2,
+       "protein_g": 46.440000000000005,
+       "carbs_g": 0.0,
+       "fat_g": 8.694,
+       "nutrition": {
+        "fdc_id": 172000,
+        "matched_description": "Fish, salmon, chum, cooked, dry heat",
+        "match_confidence": 69.23076923076923,
+        "calories_per_100g": 154.0,
+        "protein_g_per_100g": 25.8,
+        "carbs_g_per_100g": 0.0,
+        "fat_g_per_100g": 4.83
+       }
+      },
+      {
+       "raw_name": "a baked potato",
+       "canonical_name": "potato, baked",
+       "quantity": 1.0,
+       "unit": "serving",
+       "grams": 156.0,
+       "calories": 145.08,
+       "protein_g": 3.0576,
+       "carbs_g": 33.696000000000005,
+       "fat_g": 0.15600000000000003,
+       "nutrition": {
+        "fdc_id": 170112,
+        "matched_description": "Potatoes, baked, flesh, with salt",
+        "match_confidence": 57.14285714285714,
+        "calories_per_100g": 93.0,
+        "protein_g_per_100g": 1.96,
+        "carbs_g_per_100g": 21.6,
+        "fat_g_per_100g": 0.1
+       }
+      },
+      {
+       "raw_name": "some steamed broccoli",
+       "canonical_name": "broccoli, cooked, steamed",
+       "quantity": 1.0,
+       "unit": "serving",
+       "grams": 88.0,
+       "calories": 19.36,
+       "protein_g": 1.0031999999999999,
+       "carbs_g": 3.3528000000000002,
+       "fat_g": 0.6335999999999999,
+       "nutrition": {
+        "fdc_id": 169392,
+        "matched_description": "Broccoli, chinese, cooked",
+        "match_confidence": 65.21739130434783,
+        "calories_per_100g": 22.0,
+        "protein_g_per_100g": 1.14,
+        "carbs_g_per_100g": 3.81,
+        "fat_g_per_100g": 0.72
+       }
+      }
+     ]
+    },
+    {
+     "id": "d10",
+     "negative": false,
+     "n_expected": 1,
+     "n_predicted": 1,
+     "n_aligned": 1,
+     "items": [
+      {
+       "raw": "orange juice",
+       "vague": false,
+       "unit_class": "volume",
+       "found": true,
+       "quantity_correct": true,
+       "matched": false,
+       "match_correct": false,
+       "matched_description": null,
+       "ref_grams": 209.6,
+       "pred_grams": null,
+       "grams_ape": null,
+       "ref_calories": 94.3,
+       "pred_calories": null
+      }
+     ],
+     "ref": {
+      "calories": 94.3,
+      "protein_g": 1.5,
+      "carbs_g": 21.8,
+      "fat_g": 0.4
+     },
+     "pred": {
+      "calories": 0.0,
+      "protein_g": 0.0,
+      "carbs_g": 0.0,
+      "fat_g": 0.0
+     },
+     "calorie_ape": 1.0,
+     "latency_s": 5.444255847000022,
+     "llm_calls": 3,
+     "usda_requests": 2,
+     "tokens": 1899,
+     "cost_usd": 0.0005079,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "orange juice",
+       "canonical_name": "orange juice, raw",
+       "quantity": 2.0,
+       "unit": "dl",
+       "grams": null,
+       "calories": null,
+       "protein_g": null,
+       "carbs_g": null,
+       "fat_g": null,
+       "nutrition": null
+      }
+     ]
+    },
+    {
+     "id": "d11",
+     "negative": false,
+     "n_expected": 2,
+     "n_predicted": 2,
+     "n_aligned": 2,
+     "items": [
+      {
+       "raw": "scrambled eggs",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Egg, whole, cooked, scrambled",
+       "ref_grams": 183,
+       "pred_grams": 183.0,
+       "grams_ape": 0.0,
+       "ref_calories": 272.7,
+       "pred_calories": 272.67
+      },
+      {
+       "raw": "bacon",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": false,
+       "matched_description": "Pork, cured, bacon, unprepared",
+       "ref_grams": 23,
+       "pred_grams": 56.0,
+       "grams_ape": 1.434782608695652,
+       "ref_calories": 107.6,
+       "pred_calories": 220.08
+      }
+     ],
+     "ref": {
+      "calories": 380.29999999999995,
+      "protein_g": 26.1,
+      "carbs_g": 3.3,
+      "fat_g": 28.200000000000003
+     },
+     "pred": {
+      "calories": 492.75,
+      "protein_g": 25.9537,
+      "carbs_g": 2.9463000000000004,
+      "fat_g": 40.906000000000006
+     },
+     "calorie_ape": 0.29568761504075747,
+     "latency_s": 6.0324924790002115,
+     "llm_calls": 5,
+     "usda_requests": 4,
+     "tokens": 2739,
+     "cost_usd": 0.0007809000000000001,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "three scrambled eggs",
+       "canonical_name": "eggs, scrambled",
+       "quantity": 3.0,
+       "unit": "piece",
+       "grams": 183.0,
+       "calories": 272.67,
+       "protein_g": 18.2817,
+       "carbs_g": 2.9463000000000004,
+       "fat_g": 20.130000000000003,
+       "nutrition": {
+        "fdc_id": 172187,
+        "matched_description": "Egg, whole, cooked, scrambled",
+        "match_confidence": 65.0,
+        "calories_per_100g": 149.0,
+        "protein_g_per_100g": 9.99,
+        "carbs_g_per_100g": 1.61,
+        "fat_g_per_100g": 11.0
+       }
+      },
+      {
+       "raw_name": "two pieces of bacon",
+       "canonical_name": "bacon, pork",
+       "quantity": 2.0,
+       "unit": "piece",
+       "grams": 56.0,
+       "calories": 220.08,
+       "protein_g": 7.672000000000001,
+       "carbs_g": 0.0,
+       "fat_g": 20.776000000000003,
+       "nutrition": {
+        "fdc_id": 168277,
+        "matched_description": "Pork, cured, bacon, unprepared",
+        "match_confidence": 54.054054054054056,
+        "calories_per_100g": 393.0,
+        "protein_g_per_100g": 13.7,
+        "carbs_g_per_100g": 0.0,
+        "fat_g_per_100g": 37.1
+       }
+      }
+     ]
+    },
+    {
+     "id": "d12",
+     "negative": false,
+     "n_expected": 1,
+     "n_predicted": 1,
+     "n_aligned": 1,
+     "items": [
+      {
+       "raw": "almonds",
+       "vague": true,
+       "unit_class": "vague",
+       "found": true,
+       "quantity_correct": null,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Nuts, almonds, whole, raw",
+       "ref_grams": 28.4,
+       "pred_grams": 28.0,
+       "grams_ape": 0.014084507042253471,
+       "ref_calories": 164.4,
+       "pred_calories": 175.28000000000003
+      }
+     ],
+     "ref": {
+      "calories": 164.4,
+      "protein_g": 6.0,
+      "carbs_g": 6.1,
+      "fat_g": 14.2
+     },
+     "pred": {
+      "calories": 175.28000000000003,
+      "protein_g": 6.0200000000000005,
+      "carbs_g": 5.6000000000000005,
+      "fat_g": 14.308000000000002
+     },
+     "calorie_ape": 0.06618004866180063,
+     "latency_s": 6.184890909000387,
+     "llm_calls": 3,
+     "usda_requests": 2,
+     "tokens": 1535,
+     "cost_usd": 0.00041935000000000003,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "a handful of almonds",
+       "canonical_name": "almonds",
+       "quantity": 1.0,
+       "unit": "handful",
+       "grams": 28.0,
+       "calories": 175.28000000000003,
+       "protein_g": 6.0200000000000005,
+       "carbs_g": 5.6000000000000005,
+       "fat_g": 14.308000000000002,
+       "nutrition": {
+        "fdc_id": 2346393,
+        "matched_description": "Nuts, almonds, whole, raw",
+        "match_confidence": 48.275862068965516,
+        "calories_per_100g": 626.0,
+        "protein_g_per_100g": 21.5,
+        "carbs_g_per_100g": 20.0,
+        "fat_g_per_100g": 51.1
+       }
+      }
+     ]
+    },
+    {
+     "id": "d13",
+     "negative": false,
+     "n_expected": 1,
+     "n_predicted": 1,
+     "n_aligned": 1,
+     "items": [
+      {
+       "raw": "coke",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Beverages, carbonated, cola, regular",
+       "ref_grams": 370,
+       "pred_grams": 370.0,
+       "grams_ape": 0.0,
+       "ref_calories": 155.4,
+       "pred_calories": 155.4
+      }
+     ],
+     "ref": {
+      "calories": 155.4,
+      "protein_g": 0.0,
+      "carbs_g": 38.3,
+      "fat_g": 0.9
+     },
+     "pred": {
+      "calories": 155.4,
+      "protein_g": 0.0,
+      "carbs_g": 38.480000000000004,
+      "fat_g": 0.925
+     },
+     "calorie_ape": 0.0,
+     "latency_s": 3.3358312340005796,
+     "llm_calls": 2,
+     "usda_requests": 2,
+     "tokens": 1319,
+     "cost_usd": 0.00034675,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "a can of coke",
+       "canonical_name": "cola, carbonated beverage",
+       "quantity": 1.0,
+       "unit": "can",
+       "grams": 370.0,
+       "calories": 155.4,
+       "protein_g": 0.0,
+       "carbs_g": 38.480000000000004,
+       "fat_g": 0.925,
+       "nutrition": {
+        "fdc_id": 174852,
+        "matched_description": "Beverages, carbonated, cola, regular",
+        "match_confidence": 84.21052631578947,
+        "calories_per_100g": 42.0,
+        "protein_g_per_100g": 0.0,
+        "carbs_g_per_100g": 10.4,
+        "fat_g_per_100g": 0.25
+       }
+      }
+     ]
+    },
+    {
+     "id": "d14",
+     "negative": false,
+     "n_expected": 2,
+     "n_predicted": 2,
+     "n_aligned": 2,
+     "items": [
+      {
+       "raw": "pasta",
+       "vague": false,
+       "unit_class": "volume",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Pasta, fresh-refrigerated, plain, cooked",
+       "ref_grams": 248,
+       "pred_grams": 256.0,
+       "grams_ape": 0.03225806451612903,
+       "ref_calories": 391.8,
+       "pred_calories": 335.36
+      },
+      {
+       "raw": "ground beef",
+       "vague": false,
+       "unit_class": "mass",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Beef, ground, 93% lean meat / 7% fat, raw",
+       "ref_grams": 100,
+       "pred_grams": 100.0,
+       "grams_ape": 0.0,
+       "ref_calories": 256.0,
+       "pred_calories": 152.0
+      }
+     ],
+     "ref": {
+      "calories": 647.8,
+      "protein_g": 42.1,
+      "carbs_g": 76.5,
+      "fat_g": 17.6
+     },
+     "pred": {
+      "calories": 487.36,
+      "protein_g": 33.984,
+      "carbs_g": 63.744,
+      "fat_g": 9.688
+     },
+     "calorie_ape": 0.24766903365236176,
+     "latency_s": 5.191141065999545,
+     "llm_calls": 4,
+     "usda_requests": 3,
+     "tokens": 2463,
+     "cost_usd": 0.00071625,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "spaghetti",
+       "canonical_name": "pasta, cooked",
+       "quantity": 2.0,
+       "unit": "cup",
+       "grams": 256.0,
+       "calories": 335.36,
+       "protein_g": 13.184000000000001,
+       "carbs_g": 63.744,
+       "fat_g": 2.688,
+       "nutrition": {
+        "fdc_id": 169728,
+        "matched_description": "Pasta, fresh-refrigerated, plain, cooked",
+        "match_confidence": 48.97959183673469,
+        "calories_per_100g": 131.0,
+        "protein_g_per_100g": 5.15,
+        "carbs_g_per_100g": 24.9,
+        "fat_g_per_100g": 1.05
+       }
+      },
+      {
+       "raw_name": "ground beef",
+       "canonical_name": "beef, ground",
+       "quantity": 100.0,
+       "unit": "g",
+       "grams": 100.0,
+       "calories": 152.0,
+       "protein_g": 20.8,
+       "carbs_g": 0.0,
+       "fat_g": 7.0,
+       "nutrition": {
+        "fdc_id": 173110,
+        "matched_description": "Beef, ground, 93% lean meat / 7% fat, raw",
+        "match_confidence": 48.88888888888889,
+        "calories_per_100g": 152.0,
+        "protein_g_per_100g": 20.8,
+        "carbs_g_per_100g": 0.0,
+        "fat_g_per_100g": 7.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "d15",
+     "negative": false,
+     "n_expected": 2,
+     "n_predicted": 2,
+     "n_aligned": 2,
+     "items": [
+      {
+       "raw": "avocado",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Avocado, Hass, peeled, raw",
+       "ref_grams": 201,
+       "pred_grams": 200.0,
+       "grams_ape": 0.004975124378109453,
+       "ref_calories": 321.6,
+       "pred_calories": 446.0
+      },
+      {
+       "raw": "toast",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Bread, wheat, toasted",
+       "ref_grams": 44,
+       "pred_grams": 48.0,
+       "grams_ape": 0.09090909090909091,
+       "ref_calories": 127.6,
+       "pred_calories": 150.23999999999998
+      }
+     ],
+     "ref": {
+      "calories": 449.20000000000005,
+      "protein_g": 8.0,
+      "carbs_g": 41.1,
+      "fat_g": 31.3
+     },
+     "pred": {
+      "calories": 596.24,
+      "protein_g": 9.86,
+      "carbs_g": 43.424,
+      "fat_g": 42.6496
+     },
+     "calorie_ape": 0.3273374888691005,
+     "latency_s": 8.09197789999962,
+     "llm_calls": 4,
+     "usda_requests": 4,
+     "tokens": 2149,
+     "cost_usd": 0.00063035,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "an avocado",
+       "canonical_name": "avocado, raw",
+       "quantity": 1.0,
+       "unit": "piece",
+       "grams": 200.0,
+       "calories": 446.0,
+       "protein_g": 3.62,
+       "carbs_g": 16.64,
+       "fat_g": 40.6,
+       "nutrition": {
+        "fdc_id": 2710824,
+        "matched_description": "Avocado, Hass, peeled, raw",
+        "match_confidence": 64.70588235294117,
+        "calories_per_100g": 223.0,
+        "protein_g_per_100g": 1.81,
+        "carbs_g_per_100g": 8.32,
+        "fat_g_per_100g": 20.3
+       }
+      },
+      {
+       "raw_name": "two slices of toast",
+       "canonical_name": "bread, white, toasted",
+       "quantity": 2.0,
+       "unit": "slice",
+       "grams": 48.0,
+       "calories": 150.23999999999998,
+       "protein_g": 6.24,
+       "carbs_g": 26.784,
+       "fat_g": 2.0496,
+       "nutrition": {
+        "fdc_id": 172687,
+        "matched_description": "Bread, wheat, toasted",
+        "match_confidence": 89.47368421052632,
+        "calories_per_100g": 313.0,
+        "protein_g_per_100g": 13.0,
+        "carbs_g_per_100g": 55.8,
+        "fat_g_per_100g": 4.27
+       }
+      }
+     ]
+    },
+    {
+     "id": "d16",
+     "negative": false,
+     "n_expected": 1,
+     "n_predicted": 1,
+     "n_aligned": 1,
+     "items": [
+      {
+       "raw": "red wine",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Alcoholic beverage, wine, table, red",
+       "ref_grams": 147,
+       "pred_grams": 147.0,
+       "grams_ape": 0.0,
+       "ref_calories": 125.0,
+       "pred_calories": 124.95
+      }
+     ],
+     "ref": {
+      "calories": 125.0,
+      "protein_g": 0.1,
+      "carbs_g": 3.8,
+      "fat_g": 0.0
+     },
+     "pred": {
+      "calories": 124.95,
+      "protein_g": 0.1029,
+      "carbs_g": 3.8366999999999996,
+      "fat_g": 0.0
+     },
+     "calorie_ape": 0.00039999999999997725,
+     "latency_s": 4.162203182000667,
+     "llm_calls": 3,
+     "usda_requests": 2,
+     "tokens": 1742,
+     "cost_usd": 0.0004849,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "a glass of red wine",
+       "canonical_name": "wine, red",
+       "quantity": 1.0,
+       "unit": "glass",
+       "grams": 147.0,
+       "calories": 124.95,
+       "protein_g": 0.1029,
+       "carbs_g": 3.8366999999999996,
+       "fat_g": 0.0,
+       "nutrition": {
+        "fdc_id": 173190,
+        "matched_description": "Alcoholic beverage, wine, table, red",
+        "match_confidence": 39.02439024390244,
+        "calories_per_100g": 85.0,
+        "protein_g_per_100g": 0.07,
+        "carbs_g_per_100g": 2.61,
+        "fat_g_per_100g": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "d17",
+     "negative": false,
+     "n_expected": 1,
+     "n_predicted": 1,
+     "n_aligned": 1,
+     "items": [
+      {
+       "raw": "pizza",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": false,
+       "match_correct": false,
+       "matched_description": null,
+       "ref_grams": 214,
+       "pred_grams": null,
+       "grams_ape": null,
+       "ref_calories": 569.2,
+       "pred_calories": null
+      }
+     ],
+     "ref": {
+      "calories": 569.2,
+      "protein_g": 24.4,
+      "carbs_g": 71.3,
+      "fat_g": 20.7
+     },
+     "pred": {
+      "calories": 0.0,
+      "protein_g": 0.0,
+      "carbs_g": 0.0,
+      "fat_g": 0.0
+     },
+     "calorie_ape": 1.0,
+     "latency_s": 2.9719788809998136,
+     "llm_calls": 2,
+     "usda_requests": 1,
+     "tokens": 1420,
+     "cost_usd": 0.00037009999999999994,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "pizza",
+       "canonical_name": "pizza",
+       "quantity": 2.0,
+       "unit": "slice",
+       "grams": null,
+       "calories": null,
+       "protein_g": null,
+       "carbs_g": null,
+       "fat_g": null,
+       "nutrition": null
+      }
+     ]
+    },
+    {
+     "id": "d18",
+     "negative": true,
+     "n_expected": 0,
+     "n_predicted": 0,
+     "n_aligned": 0,
+     "items": [],
+     "ref": {
+      "calories": 0,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0
+     },
+     "pred": {
+      "calories": 0,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0
+     },
+     "calorie_ape": null,
+     "latency_s": 0.839045108999926,
+     "llm_calls": 1,
+     "usda_requests": 0,
+     "tokens": 651,
+     "cost_usd": 0.00014175,
+     "error": null,
+     "predicted": []
+    },
+    {
+     "id": "d19",
+     "negative": false,
+     "n_expected": 2,
+     "n_predicted": 2,
+     "n_aligned": 2,
+     "items": [
+      {
+       "raw": "brown rice",
+       "vague": false,
+       "unit_class": "volume",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": false,
+       "matched_description": "Wild rice, cooked",
+       "ref_grams": 202,
+       "pred_grams": 164.0,
+       "grams_ape": 0.18811881188118812,
+       "ref_calories": 248.5,
+       "pred_calories": 165.64
+      },
+      {
+       "raw": "black beans",
+       "vague": false,
+       "unit_class": "volume",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Beans, black, mature seeds, cooked, boiled, with salt",
+       "ref_grams": 86,
+       "pred_grams": 86.0,
+       "grams_ape": 0.0,
+       "ref_calories": 113.5,
+       "pred_calories": 113.52
+      }
+     ],
+     "ref": {
+      "calories": 362.0,
+      "protein_g": 13.1,
+      "carbs_g": 72.1,
+      "fat_g": 2.5
+     },
+     "pred": {
+      "calories": 279.15999999999997,
+      "protein_g": 14.1632,
+      "carbs_g": 55.314,
+      "fat_g": 1.022
+     },
+     "calorie_ape": 0.22883977900552496,
+     "latency_s": 3.7374966560000757,
+     "llm_calls": 3,
+     "usda_requests": 4,
+     "tokens": 2022,
+     "cost_usd": 0.0005776500000000001,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "brown rice",
+       "canonical_name": "rice, brown, cooked",
+       "quantity": 1.0,
+       "unit": "cup",
+       "grams": 164.0,
+       "calories": 165.64,
+       "protein_g": 6.5436,
+       "carbs_g": 34.932,
+       "fat_g": 0.5576,
+       "nutrition": {
+        "fdc_id": 168897,
+        "matched_description": "Wild rice, cooked",
+        "match_confidence": 66.66666666666667,
+        "calories_per_100g": 101.0,
+        "protein_g_per_100g": 3.99,
+        "carbs_g_per_100g": 21.3,
+        "fat_g_per_100g": 0.34
+       }
+      },
+      {
+       "raw_name": "black beans",
+       "canonical_name": "beans, black, cooked",
+       "quantity": 0.5,
+       "unit": "cup",
+       "grams": 86.0,
+       "calories": 113.52,
+       "protein_g": 7.619599999999999,
+       "carbs_g": 20.381999999999998,
+       "fat_g": 0.46440000000000003,
+       "nutrition": {
+        "fdc_id": 175237,
+        "matched_description": "Beans, black, mature seeds, cooked, boiled, with salt",
+        "match_confidence": 54.54545454545454,
+        "calories_per_100g": 132.0,
+        "protein_g_per_100g": 8.86,
+        "carbs_g_per_100g": 23.7,
+        "fat_g_per_100g": 0.54
+       }
+      }
+     ]
+    },
+    {
+     "id": "d20",
+     "negative": false,
+     "n_expected": 1,
+     "n_predicted": 1,
+     "n_aligned": 1,
+     "items": [
+      {
+       "raw": "olive oil",
+       "vague": false,
+       "unit_class": "volume",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Oil, olive, salad or cooking",
+       "ref_grams": 13.5,
+       "pred_grams": 13.502282333051562,
+       "grams_ape": 0.00016906170752314416,
+       "ref_calories": 119.3,
+       "pred_calories": 119.36017582417581
+      }
+     ],
+     "ref": {
+      "calories": 119.3,
+      "protein_g": 0.0,
+      "carbs_g": 0.0,
+      "fat_g": 13.5
+     },
+     "pred": {
+      "calories": 119.36017582417581,
+      "protein_g": 0.0,
+      "carbs_g": 0.0,
+      "fat_g": 13.502282333051562
+     },
+     "calorie_ape": 0.0005044075790093445,
+     "latency_s": 3.1616288909990544,
+     "llm_calls": 2,
+     "usda_requests": 2,
+     "tokens": 1235,
+     "cost_usd": 0.0003289,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "olive oil",
+       "canonical_name": "olive oil",
+       "quantity": 1.0,
+       "unit": "tbsp",
+       "grams": 13.502282333051562,
+       "calories": 119.36017582417581,
+       "protein_g": 0.0,
+       "carbs_g": 0.0,
+       "fat_g": 13.502282333051562,
+       "nutrition": {
+        "fdc_id": 171413,
+        "matched_description": "Oil, olive, salad or cooking",
+        "match_confidence": 51.42857142857142,
+        "calories_per_100g": 884.0,
+        "protein_g_per_100g": 0.0,
+        "carbs_g_per_100g": 0.0,
+        "fat_g_per_100g": 100.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "d21",
+     "negative": false,
+     "n_expected": 2,
+     "n_predicted": 2,
+     "n_aligned": 2,
+     "items": [
+      {
+       "raw": "sweet potato",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Sweet potato, frozen, cooked, baked, with salt",
+       "ref_grams": 114,
+       "pred_grams": 173.0,
+       "grams_ape": 0.5175438596491229,
+       "ref_calories": 102.6,
+       "pred_calories": 173.0
+      },
+      {
+       "raw": "tofu",
+       "vague": false,
+       "unit_class": "mass",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "HOUSE FOODS Premium Firm Tofu",
+       "ref_grams": 120,
+       "pred_grams": 120.0,
+       "grams_ape": 0.0,
+       "ref_calories": 172.8,
+       "pred_calories": 102.0
+      }
+     ],
+     "ref": {
+      "calories": 275.4,
+      "protein_g": 23.0,
+      "carbs_g": 26.900000000000002,
+      "fat_g": 10.7
+     },
+     "pred": {
+      "calories": 275.0,
+      "protein_g": 16.0383,
+      "carbs_g": 41.646,
+      "fat_g": 5.235600000000001
+     },
+     "calorie_ape": 0.0014524328249817622,
+     "latency_s": 4.586831422000614,
+     "llm_calls": 4,
+     "usda_requests": 3,
+     "tokens": 2416,
+     "cost_usd": 0.0006952999999999999,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "a medium sweet potato",
+       "canonical_name": "sweet potato, baked",
+       "quantity": 1.0,
+       "unit": "medium",
+       "grams": 173.0,
+       "calories": 173.0,
+       "protein_g": 2.9583,
+       "carbs_g": 40.482,
+       "fat_g": 0.20759999999999998,
+       "nutrition": {
+        "fdc_id": 170542,
+        "matched_description": "Sweet potato, frozen, cooked, baked, with salt",
+        "match_confidence": 60.0,
+        "calories_per_100g": 100.0,
+        "protein_g_per_100g": 1.71,
+        "carbs_g_per_100g": 23.4,
+        "fat_g_per_100g": 0.12
+       }
+      },
+      {
+       "raw_name": "120g tofu",
+       "canonical_name": "tofu, firm",
+       "quantity": 120.0,
+       "unit": "g",
+       "grams": 120.0,
+       "calories": 102.0,
+       "protein_g": 13.08,
+       "carbs_g": 1.164,
+       "fat_g": 5.0280000000000005,
+       "nutrition": {
+        "fdc_id": 173788,
+        "matched_description": "HOUSE FOODS Premium Firm Tofu",
+        "match_confidence": 47.36842105263158,
+        "calories_per_100g": 85.0,
+        "protein_g_per_100g": 10.9,
+        "carbs_g_per_100g": 0.97,
+        "fat_g_per_100g": 4.19
+       }
+      }
+     ]
+    },
+    {
+     "id": "d22",
+     "negative": false,
+     "n_expected": 1,
+     "n_predicted": 1,
+     "n_aligned": 1,
+     "items": [
+      {
+       "raw": "kiwis",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Kiwifruit, green, raw",
+       "ref_grams": 207,
+       "pred_grams": 255.0,
+       "grams_ape": 0.2318840579710145,
+       "ref_calories": 126.3,
+       "pred_calories": 147.89999999999998
+      }
+     ],
+     "ref": {
+      "calories": 126.3,
+      "protein_g": 2.4,
+      "carbs_g": 30.3,
+      "fat_g": 1.1
+     },
+     "pred": {
+      "calories": 147.89999999999998,
+      "protein_g": 2.703,
+      "carbs_g": 35.699999999999996,
+      "fat_g": 1.1219999999999999
+     },
+     "calorie_ape": 0.17102137767220887,
+     "latency_s": 5.778974126000321,
+     "llm_calls": 3,
+     "usda_requests": 2,
+     "tokens": 1453,
+     "cost_usd": 0.0004313000000000001,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "kiwis",
+       "canonical_name": "kiwifruit",
+       "quantity": 3.0,
+       "unit": "piece",
+       "grams": 255.0,
+       "calories": 147.89999999999998,
+       "protein_g": 2.703,
+       "carbs_g": 35.699999999999996,
+       "fat_g": 1.1219999999999999,
+       "nutrition": {
+        "fdc_id": 327046,
+        "matched_description": "Kiwifruit, green, raw",
+        "match_confidence": 64.28571428571428,
+        "calories_per_100g": 58.0,
+        "protein_g_per_100g": 1.06,
+        "carbs_g_per_100g": 14.0,
+        "fat_g_per_100g": 0.44
+       }
+      }
+     ]
+    },
+    {
+     "id": "d23",
+     "negative": false,
+     "n_expected": 2,
+     "n_predicted": 2,
+     "n_aligned": 2,
+     "items": [
+      {
+       "raw": "bagel",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Bagels, wheat",
+       "ref_grams": 99,
+       "pred_grams": 98.0,
+       "grams_ape": 0.010101010101010102,
+       "ref_calories": 261.4,
+       "pred_calories": 245.0
+      },
+      {
+       "raw": "cream cheese",
+       "vague": true,
+       "unit_class": "vague",
+       "found": true,
+       "quantity_correct": null,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Cheese, cream",
+       "ref_grams": 29,
+       "pred_grams": 85.0,
+       "grams_ape": 1.9310344827586208,
+       "ref_calories": 101.5,
+       "pred_calories": 297.5
+      }
+     ],
+     "ref": {
+      "calories": 362.9,
+      "protein_g": 12.3,
+      "carbs_g": 53.5,
+      "fat_g": 11.3
+     },
+     "pred": {
+      "calories": 542.5,
+      "protein_g": 15.223499999999998,
+      "carbs_g": 52.614,
+      "fat_g": 30.7394
+     },
+     "calorie_ape": 0.4949021769082393,
+     "latency_s": 6.680556854000315,
+     "llm_calls": 5,
+     "usda_requests": 4,
+     "tokens": 2839,
+     "cost_usd": 0.0008114000000000001,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "a bagel",
+       "canonical_name": "bagel",
+       "quantity": 1.0,
+       "unit": "serving",
+       "grams": 98.0,
+       "calories": 245.0,
+       "protein_g": 9.995999999999999,
+       "carbs_g": 47.922,
+       "fat_g": 1.4994,
+       "nutrition": {
+        "fdc_id": 167533,
+        "matched_description": "Bagels, wheat",
+        "match_confidence": 58.82352941176471,
+        "calories_per_100g": 250.0,
+        "protein_g_per_100g": 10.2,
+        "carbs_g_per_100g": 48.9,
+        "fat_g_per_100g": 1.53
+       }
+      },
+      {
+       "raw_name": "cream cheese",
+       "canonical_name": "cream cheese",
+       "quantity": 1.0,
+       "unit": "serving",
+       "grams": 85.0,
+       "calories": 297.5,
+       "protein_g": 5.2275,
+       "carbs_g": 4.691999999999999,
+       "fat_g": 29.24,
+       "nutrition": {
+        "fdc_id": 173418,
+        "matched_description": "Cheese, cream",
+        "match_confidence": 100.0,
+        "calories_per_100g": 350.0,
+        "protein_g_per_100g": 6.15,
+        "carbs_g_per_100g": 5.52,
+        "fat_g_per_100g": 34.4
+       }
+      }
+     ]
+    },
+    {
+     "id": "d24",
+     "negative": false,
+     "n_expected": 1,
+     "n_predicted": 1,
+     "n_aligned": 1,
+     "items": [
+      {
+       "raw": "beer",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Alcoholic beverage, beer, regular, all",
+       "ref_grams": 712,
+       "pred_grams": 712.0,
+       "grams_ape": 0.0,
+       "ref_calories": 306.2,
+       "pred_calories": 306.16
+      }
+     ],
+     "ref": {
+      "calories": 306.2,
+      "protein_g": 3.3,
+      "carbs_g": 25.3,
+      "fat_g": 0.0
+     },
+     "pred": {
+      "calories": 306.16,
+      "protein_g": 3.2752000000000003,
+      "carbs_g": 25.276,
+      "fat_g": 0.0
+     },
+     "calorie_ape": 0.00013063357282809803,
+     "latency_s": 4.187293340000906,
+     "llm_calls": 3,
+     "usda_requests": 2,
+     "tokens": 1717,
+     "cost_usd": 0.0004841,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "beer",
+       "canonical_name": "beer",
+       "quantity": 2.0,
+       "unit": "bottle",
+       "grams": 712.0,
+       "calories": 306.16,
+       "protein_g": 3.2752000000000003,
+       "carbs_g": 25.276,
+       "fat_g": 0.0,
+       "nutrition": {
+        "fdc_id": 168746,
+        "matched_description": "Alcoholic beverage, beer, regular, all",
+        "match_confidence": 20.512820512820518,
+        "calories_per_100g": 43.0,
+        "protein_g_per_100g": 0.46,
+        "carbs_g_per_100g": 3.55,
+        "fat_g_per_100g": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "d25",
+     "negative": false,
+     "n_expected": 3,
+     "n_predicted": 3,
+     "n_aligned": 3,
+     "items": [
+      {
+       "raw": "te",
+       "vague": false,
+       "unit_class": "volume",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Beverages, tea, Oolong, brewed",
+       "ref_grams": 237,
+       "pred_grams": 234.23399999999998,
+       "grams_ape": 0.01167088607594945,
+       "ref_calories": 2.4,
+       "pred_calories": 2.3423399999999996
+      },
+      {
+       "raw": "kn\u00e4ckebr\u00f6d",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Crackers, crispbread, rye",
+       "ref_grams": 20,
+       "pred_grams": 20.0,
+       "grams_ape": 0.0,
+       "ref_calories": 73.2,
+       "pred_calories": 73.2
+      },
+      {
+       "raw": "sm\u00f6r",
+       "vague": true,
+       "unit_class": "vague",
+       "found": true,
+       "quantity_correct": null,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Butter, without salt",
+       "ref_grams": 10,
+       "pred_grams": 5.0,
+       "grams_ape": 0.5,
+       "ref_calories": 71.7,
+       "pred_calories": 35.85
+      }
+     ],
+     "ref": {
+      "calories": 147.3,
+      "protein_g": 1.7000000000000002,
+      "carbs_g": 17.099999999999998,
+      "fat_g": 8.4
+     },
+     "pred": {
+      "calories": 111.39234,
+      "protein_g": 1.6225,
+      "carbs_g": 16.794351000000002,
+      "fat_g": 4.3149999999999995
+     },
+     "calorie_ape": 0.24377230142566195,
+     "latency_s": 6.2054985409995425,
+     "llm_calls": 7,
+     "usda_requests": 6,
+     "tokens": 3867,
+     "cost_usd": 0.00113985,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "te",
+       "canonical_name": "tea, brewed",
+       "quantity": 1.0,
+       "unit": "cup",
+       "grams": 234.23399999999998,
+       "calories": 2.3423399999999996,
+       "protein_g": 0.0,
+       "carbs_g": 0.3513509999999999,
+       "fat_g": 0.0,
+       "nutrition": {
+        "fdc_id": 174120,
+        "matched_description": "Beverages, tea, Oolong, brewed",
+        "match_confidence": 54.054054054054056,
+        "calories_per_100g": 1.0,
+        "protein_g_per_100g": 0.0,
+        "carbs_g_per_100g": 0.15,
+        "fat_g_per_100g": 0.0
+       }
+      },
+      {
+       "raw_name": "kn\u00e4ckebr\u00f6d",
+       "canonical_name": "crackers, crispbread",
+       "quantity": 2.0,
+       "unit": "serving",
+       "grams": 20.0,
+       "calories": 73.2,
+       "protein_g": 1.58,
+       "carbs_g": 16.44,
+       "fat_g": 0.26,
+       "nutrition": {
+        "fdc_id": 172739,
+        "matched_description": "Crackers, crispbread, rye",
+        "match_confidence": 90.47619047619048,
+        "calories_per_100g": 366.0,
+        "protein_g_per_100g": 7.9,
+        "carbs_g_per_100g": 82.2,
+        "fat_g_per_100g": 1.3
+       }
+      },
+      {
+       "raw_name": "sm\u00f6r",
+       "canonical_name": "butter",
+       "quantity": 1.0,
+       "unit": "serving",
+       "grams": 5.0,
+       "calories": 35.85,
+       "protein_g": 0.0425,
+       "carbs_g": 0.003,
+       "fat_g": 4.055,
+       "nutrition": {
+        "fdc_id": 173430,
+        "matched_description": "Butter, without salt",
+        "match_confidence": 48.0,
+        "calories_per_100g": 717.0,
+        "protein_g_per_100g": 0.85,
+        "carbs_g_per_100g": 0.06,
+        "fat_g_per_100g": 81.1
+       }
+      }
+     ]
+    },
+    {
+     "id": "d26",
+     "negative": false,
+     "n_expected": 2,
+     "n_predicted": 2,
+     "n_aligned": 2,
+     "items": [
+      {
+       "raw": "mango",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Mangos, raw",
+       "ref_grams": 336,
+       "pred_grams": 336.0,
+       "grams_ape": 0.0,
+       "ref_calories": 201.6,
+       "pred_calories": 201.6
+      },
+      {
+       "raw": "pear",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Pears, raw",
+       "ref_grams": 178,
+       "pred_grams": 178.0,
+       "grams_ape": 0.0,
+       "ref_calories": 101.5,
+       "pred_calories": 101.46000000000001
+      }
+     ],
+     "ref": {
+      "calories": 303.1,
+      "protein_g": 3.4,
+      "carbs_g": 77.4,
+      "fat_g": 1.5
+     },
+     "pred": {
+      "calories": 303.06,
+      "protein_g": 3.396,
+      "carbs_g": 77.45599999999999,
+      "fat_g": 1.526
+     },
+     "calorie_ape": 0.00013196964698126184,
+     "latency_s": 4.51619624399973,
+     "llm_calls": 5,
+     "usda_requests": 4,
+     "tokens": 2703,
+     "cost_usd": 0.00077685,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "a mango",
+       "canonical_name": "mango, raw",
+       "quantity": 1.0,
+       "unit": "piece",
+       "grams": 336.0,
+       "calories": 201.6,
+       "protein_g": 2.7552,
+       "carbs_g": 50.4,
+       "fat_g": 1.2768,
+       "nutrition": {
+        "fdc_id": 169910,
+        "matched_description": "Mangos, raw",
+        "match_confidence": 94.73684210526316,
+        "calories_per_100g": 60.0,
+        "protein_g_per_100g": 0.82,
+        "carbs_g_per_100g": 15.0,
+        "fat_g_per_100g": 0.38
+       }
+      },
+      {
+       "raw_name": "a pear",
+       "canonical_name": "pear, raw",
+       "quantity": 1.0,
+       "unit": "piece",
+       "grams": 178.0,
+       "calories": 101.46000000000001,
+       "protein_g": 0.6408,
+       "carbs_g": 27.055999999999997,
+       "fat_g": 0.24920000000000003,
+       "nutrition": {
+        "fdc_id": 169118,
+        "matched_description": "Pears, raw",
+        "match_confidence": 94.11764705882352,
+        "calories_per_100g": 57.0,
+        "protein_g_per_100g": 0.36,
+        "carbs_g_per_100g": 15.2,
+        "fat_g_per_100g": 0.14
+       }
+      }
+     ]
+    },
+    {
+     "id": "d27",
+     "negative": false,
+     "n_expected": 1,
+     "n_predicted": 1,
+     "n_aligned": 1,
+     "items": [
+      {
+       "raw": "whole milk",
+       "vague": false,
+       "unit_class": "volume",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Milk, whole, 3.25% milkfat, with added vitamin D",
+       "ref_grams": 309.4,
+       "pred_grams": 309.3829247675402,
+       "grams_ape": 5.518821092364018e-05,
+       "ref_calories": 188.7,
+       "pred_calories": 188.7235841081995
+      }
+     ],
+     "ref": {
+      "calories": 188.7,
+      "protein_g": 9.7,
+      "carbs_g": 14.9,
+      "fat_g": 10.1
+     },
+     "pred": {
+      "calories": 188.7235841081995,
+      "protein_g": 9.745562130177516,
+      "carbs_g": 14.850380388841929,
+      "fat_g": 10.054945054945057
+     },
+     "calorie_ape": 0.00012498202543463028,
+     "latency_s": 3.3175350639994576,
+     "llm_calls": 2,
+     "usda_requests": 2,
+     "tokens": 1319,
+     "cost_usd": 0.00034885000000000005,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "whole milk",
+       "canonical_name": "milk, whole",
+       "quantity": 300.0,
+       "unit": "ml",
+       "grams": 309.3829247675402,
+       "calories": 188.7235841081995,
+       "protein_g": 9.745562130177516,
+       "carbs_g": 14.850380388841929,
+       "fat_g": 10.054945054945057,
+       "nutrition": {
+        "fdc_id": 171265,
+        "matched_description": "Milk, whole, 3.25% milkfat, with added vitamin D",
+        "match_confidence": 37.03703703703704,
+        "calories_per_100g": 61.0,
+        "protein_g_per_100g": 3.15,
+        "carbs_g_per_100g": 4.8,
+        "fat_g_per_100g": 3.25
+       }
+      }
+     ]
+    },
+    {
+     "id": "d28",
+     "negative": false,
+     "n_expected": 1,
+     "n_predicted": 1,
+     "n_aligned": 1,
+     "items": [
+      {
+       "raw": "chocolate chip cookies",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": false,
+       "matched_description": "Cookies, chocolate chip, refrigerated dough, baked",
+       "ref_grams": 30,
+       "pred_grams": 24.0,
+       "grams_ape": 0.2,
+       "ref_calories": 133.2,
+       "pred_calories": 118.08
+      }
+     ],
+     "ref": {
+      "calories": 133.2,
+      "protein_g": 1.1,
+      "carbs_g": 19.7,
+      "fat_g": 5.9
+     },
+     "pred": {
+      "calories": 118.08,
+      "protein_g": 1.176,
+      "carbs_g": 16.368,
+      "fat_g": 5.424
+     },
+     "calorie_ape": 0.11351351351351345,
+     "latency_s": 4.76364985300097,
+     "llm_calls": 3,
+     "usda_requests": 2,
+     "tokens": 1744,
+     "cost_usd": 0.0004958,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "chocolate chip cookies",
+       "canonical_name": "cookies, chocolate chip",
+       "quantity": 2.0,
+       "unit": "piece",
+       "grams": 24.0,
+       "calories": 118.08,
+       "protein_g": 1.176,
+       "carbs_g": 16.368,
+       "fat_g": 5.424,
+       "nutrition": {
+        "fdc_id": 174954,
+        "matched_description": "Cookies, chocolate chip, refrigerated dough, baked",
+        "match_confidence": 63.76811594202898,
+        "calories_per_100g": 492.0,
+        "protein_g_per_100g": 4.9,
+        "carbs_g_per_100g": 68.2,
+        "fat_g_per_100g": 22.6
+       }
+      }
+     ]
+    },
+    {
+     "id": "d29",
+     "negative": false,
+     "n_expected": 2,
+     "n_predicted": 2,
+     "n_aligned": 2,
+     "items": [
+      {
+       "raw": "chicken thigh",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Chicken, skin (drumsticks and thighs), cooked, roasted",
+       "ref_grams": 116,
+       "pred_grams": 85.0,
+       "grams_ape": 0.2672413793103448,
+       "ref_calories": 207.6,
+       "pred_calories": 392.7
+      },
+      {
+       "raw": "quinoa",
+       "vague": false,
+       "unit_class": "volume",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Quinoa, cooked",
+       "ref_grams": 185,
+       "pred_grams": 185.0,
+       "grams_ape": 0.0,
+       "ref_calories": 222.0,
+       "pred_calories": 222.0
+      }
+     ],
+     "ref": {
+      "calories": 429.6,
+      "protein_g": 36.8,
+      "carbs_g": 39.4,
+      "fat_g": 13.1
+     },
+     "pred": {
+      "calories": 614.7,
+      "protein_g": 22.25,
+      "carbs_g": 39.405,
+      "fat_g": 40.952
+     },
+     "calorie_ape": 0.43086592178770955,
+     "latency_s": 5.504161978000411,
+     "llm_calls": 4,
+     "usda_requests": 4,
+     "tokens": 2420,
+     "cost_usd": 0.0006898,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "a roasted chicken thigh",
+       "canonical_name": "chicken, roasted, thigh",
+       "quantity": 1.0,
+       "unit": "piece",
+       "grams": 85.0,
+       "calories": 392.7,
+       "protein_g": 14.110000000000001,
+       "carbs_g": 0.0,
+       "fat_g": 37.4,
+       "nutrition": {
+        "fdc_id": 174496,
+        "matched_description": "Chicken, skin (drumsticks and thighs), cooked, roasted",
+        "match_confidence": 60.0,
+        "calories_per_100g": 462.0,
+        "protein_g_per_100g": 16.6,
+        "carbs_g_per_100g": 0.0,
+        "fat_g_per_100g": 44.0
+       }
+      },
+      {
+       "raw_name": "a cup of quinoa",
+       "canonical_name": "quinoa, cooked",
+       "quantity": 1.0,
+       "unit": "cup",
+       "grams": 185.0,
+       "calories": 222.0,
+       "protein_g": 8.14,
+       "carbs_g": 39.405,
+       "fat_g": 3.552,
+       "nutrition": {
+        "fdc_id": 168917,
+        "matched_description": "Quinoa, cooked",
+        "match_confidence": 100.0,
+        "calories_per_100g": 120.0,
+        "protein_g_per_100g": 4.4,
+        "carbs_g_per_100g": 21.3,
+        "fat_g_per_100g": 1.92
+       }
+      }
+     ]
+    },
+    {
+     "id": "d30",
+     "negative": false,
+     "n_expected": 2,
+     "n_predicted": 2,
+     "n_aligned": 2,
+     "items": [
+      {
+       "raw": "grapes",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Grapes, red, seedless, raw",
+       "ref_grams": 49,
+       "pred_grams": 30.0,
+       "grams_ape": 0.3877551020408163,
+       "ref_calories": 33.8,
+       "pred_calories": 25.77
+      },
+      {
+       "raw": "swiss cheese",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Cheese, swiss",
+       "ref_grams": 28,
+       "pred_grams": 10.9,
+       "grams_ape": 0.6107142857142858,
+       "ref_calories": 110.0,
+       "pred_calories": 42.837
+      }
+     ],
+     "ref": {
+      "calories": 143.8,
+      "protein_g": 7.9,
+      "carbs_g": 9.3,
+      "fat_g": 8.799999999999999
+     },
+     "pred": {
+      "calories": 68.607,
+      "protein_g": 3.2172,
+      "carbs_g": 6.216959999999999,
+      "fat_g": 3.4282
+     },
+     "calorie_ape": 0.5228998609179416,
+     "latency_s": 4.676607032999527,
+     "llm_calls": 4,
+     "usda_requests": 4,
+     "tokens": 2167,
+     "cost_usd": 0.00061505,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "10 grapes",
+       "canonical_name": "grapes",
+       "quantity": 10.0,
+       "unit": "piece",
+       "grams": 30.0,
+       "calories": 25.77,
+       "protein_g": 0.2742,
+       "carbs_g": 6.06,
+       "fat_g": 0.0492,
+       "nutrition": {
+        "fdc_id": 2346412,
+        "matched_description": "Grapes, red, seedless, raw",
+        "match_confidence": 41.379310344827594,
+        "calories_per_100g": 85.9,
+        "protein_g_per_100g": 0.914,
+        "carbs_g_per_100g": 20.2,
+        "fat_g_per_100g": 0.164
+       }
+      },
+      {
+       "raw_name": "a slice of swiss cheese",
+       "canonical_name": "cheese, swiss",
+       "quantity": 1.0,
+       "unit": "slice",
+       "grams": 10.9,
+       "calories": 42.837,
+       "protein_g": 2.943,
+       "carbs_g": 0.15696,
+       "fat_g": 3.379,
+       "nutrition": {
+        "fdc_id": 746767,
+        "matched_description": "Cheese, swiss",
+        "match_confidence": 100.0,
+        "calories_per_100g": 393.0,
+        "protein_g_per_100g": 27.0,
+        "carbs_g_per_100g": 1.44,
+        "fat_g_per_100g": 31.0
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "summary": {
+    "meals": 30,
+    "items": 51,
+    "parse": {
+     "precision": 1.0,
+     "recall": 1.0,
+     "f1": 1.0,
+     "quantity_accuracy": 1.0,
+     "negative_accuracy": 1.0
+    },
+    "match": {
+     "match_rate": 0.9411764705882353,
+     "correct_match_rate": 0.8431372549019608,
+     "wrong_match_rate": 0.09803921568627451
+    },
+    "grams": {
+     "n": 48,
+     "median_ape": 0.01270977538298062,
+     "mean_ape": 0.601121213631355,
+     "median_ape_specific": 0.010101010101010102,
+     "within_25pct": 0.8333333333333334,
+     "by_unit_class": {
+      "mass": {
+       "n": 6,
+       "median_ape": 0.0
+      },
+      "volume": {
+       "n": 13,
+       "median_ape": 0.004207184477295957
+      },
+      "count": {
+       "n": 24,
+       "median_ape": 0.10682525566918631
+      },
+      "vague": {
+       "n": 5,
+       "median_ape": 0.41999999999999993
+      }
+     }
+    },
+    "calories": {
+     "n_meals": 28,
+     "median_ape": 0.238460748778739,
+     "mean_ape": 0.39131703963344994,
+     "within_10pct": 0.39285714285714285,
+     "within_20pct": 0.42857142857142855,
+     "macro_mae_g": {
+      "protein_g": 4.371393497641881,
+      "carbs_g": 6.806192153274841,
+      "fat_g": 7.888978464313404
+     }
+    },
+    "latency_s": {
+     "mean": 5.26047279873316,
+     "p50": 5.057758908000324,
+     "p95": 8.587507198300408
+    },
+    "cost": {
+     "llm_calls_per_meal": 3.6,
+     "usda_requests_per_meal": 3.3,
+     "tokens_per_meal": 2152.266666666667,
+     "usd_per_meal": 0.000609373333333333,
+     "usd_total": 0.01828119999999999,
+     "models": {
+      "gpt-5.4-nano": 108
+     }
+    },
+    "errors": 0
+   },
+   "meals": [
+    {
+     "id": "d01",
+     "negative": false,
+     "n_expected": 3,
+     "n_predicted": 3,
+     "n_aligned": 3,
+     "items": [
+      {
+       "raw": "eggs",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Egg, whole, raw, fresh",
+       "ref_grams": 100,
+       "pred_grams": 100.0,
+       "grams_ape": 0.0,
+       "ref_calories": 143.0,
+       "pred_calories": 143.0
+      },
+      {
+       "raw": "toast",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": false,
+       "matched_description": "Bread, wheat, toasted",
+       "ref_grams": 22,
+       "pred_grams": 24.0,
+       "grams_ape": 0.09090909090909091,
+       "ref_calories": 63.8,
+       "pred_calories": 75.11999999999999
+      },
+      {
+       "raw": "butter",
+       "vague": true,
+       "unit_class": "vague",
+       "found": true,
+       "quantity_correct": null,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Butter, without salt",
+       "ref_grams": 5,
+       "pred_grams": 113.0,
+       "grams_ape": 21.6,
+       "ref_calories": 35.9,
+       "pred_calories": 810.2099999999999
+      }
+     ],
+     "ref": {
+      "calories": 242.7,
+      "protein_g": 14.6,
+      "carbs_g": 12.7,
+      "fat_g": 14.5
+     },
+     "pred": {
+      "calories": 1028.33,
+      "protein_g": 16.6805,
+      "carbs_g": 14.1798,
+      "fat_g": 102.17779999999999
+     },
+     "calorie_ape": 3.237041615162752,
+     "latency_s": 5.545425205000356,
+     "llm_calls": 5,
+     "usda_requests": 6,
+     "tokens": 2957,
+     "cost_usd": 0.00085285,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "large eggs",
+       "canonical_name": "eggs, whole",
+       "quantity": 2.0,
+       "unit": "large",
+       "grams": 100.0,
+       "calories": 143.0,
+       "protein_g": 12.6,
+       "carbs_g": 0.72,
+       "fat_g": 9.51,
+       "nutrition": {
+        "fdc_id": 171287,
+        "matched_description": "Egg, whole, raw, fresh",
+        "match_confidence": 68.96551724137932,
+        "calories_per_100g": 143.0,
+        "protein_g_per_100g": 12.6,
+        "carbs_g_per_100g": 0.72,
+        "fat_g_per_100g": 9.51
+       }
+      },
+      {
+       "raw_name": "white toast",
+       "canonical_name": "bread, white, toasted",
+       "quantity": 1.0,
+       "unit": "slice",
+       "grams": 24.0,
+       "calories": 75.11999999999999,
+       "protein_g": 3.12,
+       "carbs_g": 13.392,
+       "fat_g": 1.0248,
+       "nutrition": {
+        "fdc_id": 172687,
+        "matched_description": "Bread, wheat, toasted",
+        "match_confidence": 89.47368421052632,
+        "calories_per_100g": 313.0,
+        "protein_g_per_100g": 13.0,
+        "carbs_g_per_100g": 55.8,
+        "fat_g_per_100g": 4.27
+       }
+      },
+      {
+       "raw_name": "butter",
+       "canonical_name": "butter",
+       "quantity": 1.0,
+       "unit": "serving",
+       "grams": 113.0,
+       "calories": 810.2099999999999,
+       "protein_g": 0.9604999999999999,
+       "carbs_g": 0.06779999999999999,
+       "fat_g": 91.64299999999999,
+       "nutrition": {
+        "fdc_id": 173430,
+        "matched_description": "Butter, without salt",
+        "match_confidence": 48.0,
+        "calories_per_100g": 717.0,
+        "protein_g_per_100g": 0.85,
+        "carbs_g_per_100g": 0.06,
+        "fat_g_per_100g": 81.1
+       }
+      }
+     ]
+    },
+    {
+     "id": "d02",
+     "negative": false,
+     "n_expected": 1,
+     "n_predicted": 1,
+     "n_aligned": 1,
+     "items": [
+      {
+       "raw": "banana",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Bananas, raw",
+       "ref_grams": 118,
+       "pred_grams": 126.0,
+       "grams_ape": 0.06779661016949153,
+       "ref_calories": 105.0,
+       "pred_calories": 112.14
+      }
+     ],
+     "ref": {
+      "calories": 105.0,
+      "protein_g": 1.3,
+      "carbs_g": 27.0,
+      "fat_g": 0.4
+     },
+     "pred": {
+      "calories": 112.14,
+      "protein_g": 1.3734000000000002,
+      "carbs_g": 28.728,
+      "fat_g": 0.4158
+     },
+     "calorie_ape": 0.068,
+     "latency_s": 4.1318414180004766,
+     "llm_calls": 3,
+     "usda_requests": 2,
+     "tokens": 1800,
+     "cost_usd": 0.0004755,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "a medium banana",
+       "canonical_name": "banana",
+       "quantity": 1.0,
+       "unit": "serving",
+       "grams": 126.0,
+       "calories": 112.14,
+       "protein_g": 1.3734000000000002,
+       "carbs_g": 28.728,
+       "fat_g": 0.4158,
+       "nutrition": {
+        "fdc_id": 173944,
+        "matched_description": "Bananas, raw",
+        "match_confidence": 70.58823529411764,
+        "calories_per_100g": 89.0,
+        "protein_g_per_100g": 1.09,
+        "carbs_g_per_100g": 22.8,
+        "fat_g_per_100g": 0.33
+       }
+      }
+     ]
+    },
+    {
+     "id": "d03",
+     "negative": false,
+     "n_expected": 2,
+     "n_predicted": 2,
+     "n_aligned": 2,
+     "items": [
+      {
+       "raw": "chicken breast",
+       "vague": false,
+       "unit_class": "mass",
+       "found": true,
+       "quantity_correct": true,
+       "matched": false,
+       "match_correct": false,
+       "matched_description": null,
+       "ref_grams": 150,
+       "pred_grams": null,
+       "grams_ape": null,
+       "ref_calories": 247.5,
+       "pred_calories": null
+      },
+      {
+       "raw": "rice",
+       "vague": false,
+       "unit_class": "mass",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": false,
+       "matched_description": "Wild rice, cooked",
+       "ref_grams": 200,
+       "pred_grams": 200.0,
+       "grams_ape": 0.0,
+       "ref_calories": 260.0,
+       "pred_calories": 202.0
+      }
+     ],
+     "ref": {
+      "calories": 507.5,
+      "protein_g": 51.9,
+      "carbs_g": 56.3,
+      "fat_g": 6.0
+     },
+     "pred": {
+      "calories": 202.0,
+      "protein_g": 7.98,
+      "carbs_g": 42.6,
+      "fat_g": 0.68
+     },
+     "calorie_ape": 0.6019704433497537,
+     "latency_s": 5.94709326499833,
+     "llm_calls": 4,
+     "usda_requests": 4,
+     "tokens": 2752,
+     "cost_usd": 0.0007761500000000001,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "grilled chicken breast",
+       "canonical_name": "chicken breast, grilled",
+       "quantity": 150.0,
+       "unit": "g",
+       "grams": null,
+       "calories": null,
+       "protein_g": null,
+       "carbs_g": null,
+       "fat_g": null,
+       "nutrition": null
+      },
+      {
+       "raw_name": "cooked white rice",
+       "canonical_name": "rice, white, cooked",
+       "quantity": 200.0,
+       "unit": "g",
+       "grams": 200.0,
+       "calories": 202.0,
+       "protein_g": 7.98,
+       "carbs_g": 42.6,
+       "fat_g": 0.68,
+       "nutrition": {
+        "fdc_id": 168897,
+        "matched_description": "Wild rice, cooked",
+        "match_confidence": 84.84848484848484,
+        "calories_per_100g": 101.0,
+        "protein_g_per_100g": 3.99,
+        "carbs_g_per_100g": 21.3,
+        "fat_g_per_100g": 0.34
+       }
+      }
+     ]
+    },
+    {
+     "id": "d04",
+     "negative": false,
+     "n_expected": 2,
+     "n_predicted": 2,
+     "n_aligned": 2,
+     "items": [
+      {
+       "raw": "oats",
+       "vague": false,
+       "unit_class": "volume",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Cereals, QUAKER, Quick Oats, Dry",
+       "ref_grams": 34.2,
+       "pred_grams": 33.8123415046492,
+       "grams_ape": 0.01133504372370777,
+       "ref_calories": 129.6,
+       "pred_calories": 125.44378698224851
+      },
+      {
+       "raw": "milk",
+       "vague": false,
+       "unit_class": "volume",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Milk, sheep, fluid",
+       "ref_grams": 206.3,
+       "pred_grams": 207.10059171597632,
+       "grams_ape": 0.003880716025091178,
+       "ref_calories": 125.8,
+       "pred_calories": 223.66863905325442
+      }
+     ],
+     "ref": {
+      "calories": 255.39999999999998,
+      "protein_g": 11.0,
+      "carbs_g": 33.1,
+      "fat_g": 8.9
+     },
+     "pred": {
+      "calories": 349.11242603550295,
+      "protein_g": 17.016906170752325,
+      "carbs_g": 34.16060862214708,
+      "fat_g": 16.819949281487744
+     },
+     "calorie_ape": 0.3669241426605442,
+     "latency_s": 3.8388246960003016,
+     "llm_calls": 3,
+     "usda_requests": 4,
+     "tokens": 1914,
+     "cost_usd": 0.0005487000000000001,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "1 dl oats",
+       "canonical_name": "oats, dry",
+       "quantity": 1.0,
+       "unit": "dl",
+       "grams": 33.8123415046492,
+       "calories": 125.44378698224851,
+       "protein_g": 4.63229078613694,
+       "carbs_g": 23.060016906170752,
+       "fat_g": 2.3229078613693996,
+       "nutrition": {
+        "fdc_id": 172989,
+        "matched_description": "Cereals, QUAKER, Quick Oats, Dry",
+        "match_confidence": 43.24324324324324,
+        "calories_per_100g": 371.0,
+        "protein_g_per_100g": 13.7,
+        "carbs_g_per_100g": 68.2,
+        "fat_g_per_100g": 6.87
+       }
+      },
+      {
+       "raw_name": "2 dl milk",
+       "canonical_name": "milk",
+       "quantity": 2.0,
+       "unit": "dl",
+       "grams": 207.10059171597632,
+       "calories": 223.66863905325442,
+       "protein_g": 12.384615384615385,
+       "carbs_g": 11.100591715976332,
+       "fat_g": 14.497041420118343,
+       "nutrition": {
+        "fdc_id": 170882,
+        "matched_description": "Milk, sheep, fluid",
+        "match_confidence": 40.0,
+        "calories_per_100g": 108.0,
+        "protein_g_per_100g": 5.98,
+        "carbs_g_per_100g": 5.36,
+        "fat_g_per_100g": 7.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "d05",
+     "negative": false,
+     "n_expected": 2,
+     "n_predicted": 2,
+     "n_aligned": 2,
+     "items": [
+      {
+       "raw": "apple",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Apples, raw, without skin",
+       "ref_grams": 182,
+       "pred_grams": 161.0,
+       "grams_ape": 0.11538461538461539,
+       "ref_calories": 94.6,
+       "pred_calories": 77.28
+      },
+      {
+       "raw": "peanut butter",
+       "vague": false,
+       "unit_class": "volume",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Peanut butter, Creamy",
+       "ref_grams": 16,
+       "pred_grams": 15.9732,
+       "grams_ape": 0.001674999999999982,
+       "ref_calories": 95.7,
+       "pred_calories": 102.06874800000001
+      }
+     ],
+     "ref": {
+      "calories": 190.3,
+      "protein_g": 4.1,
+      "carbs_g": 28.700000000000003,
+      "fat_g": 8.5
+     },
+     "pred": {
+      "calories": 179.348748,
+      "protein_g": 4.523839200000001,
+      "carbs_g": 23.738747200000006,
+      "fat_g": 8.323685600000001
+     },
+     "calorie_ape": 0.05754730425643726,
+     "latency_s": 9.193633618999229,
+     "llm_calls": 5,
+     "usda_requests": 4,
+     "tokens": 2684,
+     "cost_usd": 0.0007856499999999999,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "an apple",
+       "canonical_name": "apple, raw",
+       "quantity": 1.0,
+       "unit": "piece",
+       "grams": 161.0,
+       "calories": 77.28,
+       "protein_g": 0.43470000000000003,
+       "carbs_g": 20.608000000000004,
+       "fat_g": 0.2093,
+       "nutrition": {
+        "fdc_id": 171689,
+        "matched_description": "Apples, raw, without skin",
+        "match_confidence": 56.25,
+        "calories_per_100g": 48.0,
+        "protein_g_per_100g": 0.27,
+        "carbs_g_per_100g": 12.8,
+        "fat_g_per_100g": 0.13
+       }
+      },
+      {
+       "raw_name": "a tablespoon of peanut butter",
+       "canonical_name": "peanut butter",
+       "quantity": 1.0,
+       "unit": "tbsp",
+       "grams": 15.9732,
+       "calories": 102.06874800000001,
+       "protein_g": 4.089139200000001,
+       "carbs_g": 3.1307472000000005,
+       "fat_g": 8.1143856,
+       "nutrition": {
+        "fdc_id": 2758989,
+        "matched_description": "Peanut butter, Creamy",
+        "match_confidence": 78.78787878787878,
+        "calories_per_100g": 639.0,
+        "protein_g_per_100g": 25.6,
+        "carbs_g_per_100g": 19.6,
+        "fat_g_per_100g": 50.8
+       }
+      }
+     ]
+    },
+    {
+     "id": "d06",
+     "negative": false,
+     "n_expected": 3,
+     "n_predicted": 3,
+     "n_aligned": 3,
+     "items": [
+      {
+       "raw": "whole wheat bread",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": false,
+       "matched_description": "Bread, wheat, toasted",
+       "ref_grams": 64,
+       "pred_grams": 48.0,
+       "grams_ape": 0.25,
+       "ref_calories": 161.3,
+       "pred_calories": 150.23999999999998
+      },
+      {
+       "raw": "ham",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Ham, sliced, restaurant",
+       "ref_grams": 56,
+       "pred_grams": 32.4,
+       "grams_ape": 0.42142857142857143,
+       "ref_calories": 91.8,
+       "pred_calories": 39.204
+      },
+      {
+       "raw": "cheddar",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Cheese, cheddar",
+       "ref_grams": 21,
+       "pred_grams": 17.0,
+       "grams_ape": 0.19047619047619047,
+       "ref_calories": 86.1,
+       "pred_calories": 69.36
+      }
+     ],
+     "ref": {
+      "calories": 339.2,
+      "protein_g": 22.4,
+      "carbs_g": 29.7,
+      "fat_g": 14.2
+     },
+     "pred": {
+      "calories": 258.804,
+      "protein_g": 16.5514,
+      "carbs_g": 27.96344,
+      "fat_g": 9.02192
+     },
+     "calorie_ape": 0.23701650943396232,
+     "latency_s": 8.728033614999731,
+     "llm_calls": 4,
+     "usda_requests": 6,
+     "tokens": 2565,
+     "cost_usd": 0.0007671,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "two slices of whole wheat bread",
+       "canonical_name": "bread, whole wheat, toasted",
+       "quantity": 2.0,
+       "unit": "slice",
+       "grams": 48.0,
+       "calories": 150.23999999999998,
+       "protein_g": 6.24,
+       "carbs_g": 26.784,
+       "fat_g": 2.0496,
+       "nutrition": {
+        "fdc_id": 172687,
+        "matched_description": "Bread, wheat, toasted",
+        "match_confidence": 86.36363636363636,
+        "calories_per_100g": 313.0,
+        "protein_g_per_100g": 13.0,
+        "carbs_g_per_100g": 55.8,
+        "fat_g_per_100g": 4.27
+       }
+      },
+      {
+       "raw_name": "2 slices of ham",
+       "canonical_name": "ham",
+       "quantity": 2.0,
+       "unit": "slice",
+       "grams": 32.4,
+       "calories": 39.204,
+       "protein_g": 6.3504000000000005,
+       "carbs_g": 0.76464,
+       "fat_g": 1.19232,
+       "nutrition": {
+        "fdc_id": 746952,
+        "matched_description": "Ham, sliced, restaurant",
+        "match_confidence": 25.0,
+        "calories_per_100g": 121.0,
+        "protein_g_per_100g": 19.6,
+        "carbs_g_per_100g": 2.36,
+        "fat_g_per_100g": 3.68
+       }
+      },
+      {
+       "raw_name": "a slice of cheddar",
+       "canonical_name": "cheddar cheese",
+       "quantity": 1.0,
+       "unit": "slice",
+       "grams": 17.0,
+       "calories": 69.36,
+       "protein_g": 3.9610000000000003,
+       "carbs_g": 0.4148,
+       "fat_g": 5.78,
+       "nutrition": {
+        "fdc_id": 328637,
+        "matched_description": "Cheese, cheddar",
+        "match_confidence": 100.0,
+        "calories_per_100g": 408.0,
+        "protein_g_per_100g": 23.3,
+        "carbs_g_per_100g": 2.44,
+        "fat_g_per_100g": 34.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "d07",
+     "negative": false,
+     "n_expected": 1,
+     "n_predicted": 1,
+     "n_aligned": 1,
+     "items": [
+      {
+       "raw": "coffee",
+       "vague": false,
+       "unit_class": "volume",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Beverages, coffee, brewed, breakfast blend",
+       "ref_grams": 237,
+       "pred_grams": 248.00000000000003,
+       "grams_ape": 0.04641350210970476,
+       "ref_calories": 2.4,
+       "pred_calories": 4.960000000000001
+      }
+     ],
+     "ref": {
+      "calories": 2.4,
+      "protein_g": 0.3,
+      "carbs_g": 0.0,
+      "fat_g": 0.0
+     },
+     "pred": {
+      "calories": 4.960000000000001,
+      "protein_g": 0.7440000000000001,
+      "carbs_g": 0.4216000000000001,
+      "fat_g": 0.0
+     },
+     "calorie_ape": null,
+     "latency_s": 3.3831169010009035,
+     "llm_calls": 2,
+     "usda_requests": 2,
+     "tokens": 1294,
+     "cost_usd": 0.0003365,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "black coffee",
+       "canonical_name": "coffee, black",
+       "quantity": 1.0,
+       "unit": "cup",
+       "grams": 248.00000000000003,
+       "calories": 4.960000000000001,
+       "protein_g": 0.7440000000000001,
+       "carbs_g": 0.4216000000000001,
+       "fat_g": 0.0,
+       "nutrition": {
+        "fdc_id": 171881,
+        "matched_description": "Beverages, coffee, brewed, breakfast blend",
+        "match_confidence": 43.13725490196079,
+        "calories_per_100g": 2.0,
+        "protein_g_per_100g": 0.3,
+        "carbs_g_per_100g": 0.17,
+        "fat_g_per_100g": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "d08",
+     "negative": false,
+     "n_expected": 3,
+     "n_predicted": 3,
+     "n_aligned": 3,
+     "items": [
+      {
+       "raw": "greek yogurt",
+       "vague": false,
+       "unit_class": "mass",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Yogurt, Greek, plain, whole milk",
+       "ref_grams": 170,
+       "pred_grams": 170.0,
+       "grams_ape": 0.0,
+       "ref_calories": 103.7,
+       "pred_calories": 159.29
+      },
+      {
+       "raw": "blueberries",
+       "vague": false,
+       "unit_class": "mass",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Blueberries, raw",
+       "ref_grams": 50,
+       "pred_grams": 50.0,
+       "grams_ape": 0.0,
+       "ref_calories": 28.5,
+       "pred_calories": 31.95
+      },
+      {
+       "raw": "honey",
+       "vague": false,
+       "unit_class": "volume",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Honey",
+       "ref_grams": 7,
+       "pred_grams": 7.0636939983093825,
+       "grams_ape": 0.00909914261562607,
+       "ref_calories": 21.3,
+       "pred_calories": 21.47362975486052
+      }
+     ],
+     "ref": {
+      "calories": 153.5,
+      "protein_g": 17.9,
+      "carbs_g": 19.2,
+      "fat_g": 0.8
+     },
+     "pred": {
+      "calories": 212.7136297548605,
+      "protein_g": 15.298691081994926,
+      "carbs_g": 21.19548385460693,
+      "fat_g": 7.615999999999999
+     },
+     "calorie_ape": 0.3857565456342704,
+     "latency_s": 3.650553666999258,
+     "llm_calls": 4,
+     "usda_requests": 4,
+     "tokens": 2661,
+     "cost_usd": 0.0007526999999999999,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "greek yogurt 170g",
+       "canonical_name": "yogurt, Greek",
+       "quantity": 170.0,
+       "unit": "g",
+       "grams": 170.0,
+       "calories": 159.29,
+       "protein_g": 14.925999999999998,
+       "carbs_g": 8.075,
+       "fat_g": 7.462999999999999,
+       "nutrition": {
+        "fdc_id": 2259794,
+        "matched_description": "Yogurt, Greek, plain, whole milk",
+        "match_confidence": 58.53658536585367,
+        "calories_per_100g": 93.7,
+        "protein_g_per_100g": 8.78,
+        "carbs_g_per_100g": 4.75,
+        "fat_g_per_100g": 4.39
+       }
+      },
+      {
+       "raw_name": "50 grams of blueberries",
+       "canonical_name": "blueberries",
+       "quantity": 50.0,
+       "unit": "g",
+       "grams": 50.0,
+       "calories": 31.95,
+       "protein_g": 0.3515,
+       "carbs_g": 7.3,
+       "fat_g": 0.153,
+       "nutrition": {
+        "fdc_id": 2346411,
+        "matched_description": "Blueberries, raw",
+        "match_confidence": 84.61538461538461,
+        "calories_per_100g": 63.9,
+        "protein_g_per_100g": 0.703,
+        "carbs_g_per_100g": 14.6,
+        "fat_g_per_100g": 0.306
+       }
+      },
+      {
+       "raw_name": "a teaspoon of honey",
+       "canonical_name": "honey",
+       "quantity": 1.0,
+       "unit": "tsp",
+       "grams": 7.0636939983093825,
+       "calories": 21.47362975486052,
+       "protein_g": 0.021191081994928147,
+       "carbs_g": 5.820483854606931,
+       "fat_g": 0.0,
+       "nutrition": {
+        "fdc_id": 169640,
+        "matched_description": "Honey",
+        "match_confidence": 100.0,
+        "calories_per_100g": 304.0,
+        "protein_g_per_100g": 0.3,
+        "carbs_g_per_100g": 82.4,
+        "fat_g_per_100g": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "d09",
+     "negative": false,
+     "n_expected": 3,
+     "n_predicted": 3,
+     "n_aligned": 3,
+     "items": [
+      {
+       "raw": "salmon",
+       "vague": false,
+       "unit_class": "mass",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Fish, salmon, chum, raw",
+       "ref_grams": 180,
+       "pred_grams": 180.0,
+       "grams_ape": 0.0,
+       "ref_calories": 370.8,
+       "pred_calories": 216.0
+      },
+      {
+       "raw": "baked potato",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Potatoes, baked, flesh, with salt",
+       "ref_grams": 173,
+       "pred_grams": 156.0,
+       "grams_ape": 0.09826589595375723,
+       "ref_calories": 160.9,
+       "pred_calories": 145.08
+      },
+      {
+       "raw": "broccoli",
+       "vague": true,
+       "unit_class": "vague",
+       "found": true,
+       "quantity_correct": null,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Broccoli, cooked, boiled, drained, with salt",
+       "ref_grams": 78,
+       "pred_grams": 78.0,
+       "grams_ape": 0.0,
+       "ref_calories": 27.3,
+       "pred_calories": 27.3
+      }
+     ],
+     "ref": {
+      "calories": 559.0,
+      "protein_g": 46.0,
+      "carbs_g": 42.2,
+      "fat_g": 22.7
+     },
+     "pred": {
+      "calories": 388.38,
+      "protein_g": 41.09400000000001,
+      "carbs_g": 39.296400000000006,
+      "fat_g": 7.261800000000001
+     },
+     "calorie_ape": 0.3052236135957066,
+     "latency_s": 6.631253174000449,
+     "llm_calls": 6,
+     "usda_requests": 5,
+     "tokens": 3523,
+     "cost_usd": 0.0010406,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "salmon fillet",
+       "canonical_name": "salmon, fillet",
+       "quantity": 180.0,
+       "unit": "g",
+       "grams": 180.0,
+       "calories": 216.0,
+       "protein_g": 36.18000000000001,
+       "carbs_g": 0.0,
+       "fat_g": 6.7860000000000005,
+       "nutrition": {
+        "fdc_id": 173689,
+        "matched_description": "Fish, salmon, chum, raw",
+        "match_confidence": 54.54545454545454,
+        "calories_per_100g": 120.0,
+        "protein_g_per_100g": 20.1,
+        "carbs_g_per_100g": 0.0,
+        "fat_g_per_100g": 3.77
+       }
+      },
+      {
+       "raw_name": "a baked potato",
+       "canonical_name": "potato, baked",
+       "quantity": 1.0,
+       "unit": "serving",
+       "grams": 156.0,
+       "calories": 145.08,
+       "protein_g": 3.0576,
+       "carbs_g": 33.696000000000005,
+       "fat_g": 0.15600000000000003,
+       "nutrition": {
+        "fdc_id": 170112,
+        "matched_description": "Potatoes, baked, flesh, with salt",
+        "match_confidence": 57.14285714285714,
+        "calories_per_100g": 93.0,
+        "protein_g_per_100g": 1.96,
+        "carbs_g_per_100g": 21.6,
+        "fat_g_per_100g": 0.1
+       }
+      },
+      {
+       "raw_name": "some steamed broccoli",
+       "canonical_name": "broccoli, steamed",
+       "quantity": 1.0,
+       "unit": "serving",
+       "grams": 78.0,
+       "calories": 27.3,
+       "protein_g": 1.8564,
+       "carbs_g": 5.6004,
+       "fat_g": 0.3198,
+       "nutrition": {
+        "fdc_id": 168510,
+        "matched_description": "Broccoli, cooked, boiled, drained, with salt",
+        "match_confidence": 46.42857142857143,
+        "calories_per_100g": 35.0,
+        "protein_g_per_100g": 2.38,
+        "carbs_g_per_100g": 7.18,
+        "fat_g_per_100g": 0.41
+       }
+      }
+     ]
+    },
+    {
+     "id": "d10",
+     "negative": false,
+     "n_expected": 1,
+     "n_predicted": 1,
+     "n_aligned": 1,
+     "items": [
+      {
+       "raw": "orange juice",
+       "vague": false,
+       "unit_class": "volume",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Orange juice, chilled, includes from concentrate",
+       "ref_grams": 209.6,
+       "pred_grams": 210.48182586644123,
+       "grams_ape": 0.004207184477295957,
+       "ref_calories": 94.3,
+       "pred_calories": 103.1360946745562
+      }
+     ],
+     "ref": {
+      "calories": 94.3,
+      "protein_g": 1.5,
+      "carbs_g": 21.8,
+      "fat_g": 0.4
+     },
+     "pred": {
+      "calories": 103.1360946745562,
+      "protein_g": 1.4312764158918005,
+      "carbs_g": 24.205409974640745,
+      "fat_g": 0.2525781910397295
+     },
+     "calorie_ape": 0.09370195837281238,
+     "latency_s": 5.280566902998544,
+     "llm_calls": 2,
+     "usda_requests": 2,
+     "tokens": 1297,
+     "cost_usd": 0.00034235000000000005,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "orange juice",
+       "canonical_name": "orange juice",
+       "quantity": 2.0,
+       "unit": "dl",
+       "grams": 210.48182586644123,
+       "calories": 103.1360946745562,
+       "protein_g": 1.4312764158918005,
+       "carbs_g": 24.205409974640745,
+       "fat_g": 0.2525781910397295,
+       "nutrition": {
+        "fdc_id": 169100,
+        "matched_description": "Orange juice, chilled, includes from concentrate",
+        "match_confidence": 41.379310344827594,
+        "calories_per_100g": 49.0,
+        "protein_g_per_100g": 0.68,
+        "carbs_g_per_100g": 11.5,
+        "fat_g_per_100g": 0.12
+       }
+      }
+     ]
+    },
+    {
+     "id": "d11",
+     "negative": false,
+     "n_expected": 2,
+     "n_predicted": 2,
+     "n_aligned": 2,
+     "items": [
+      {
+       "raw": "scrambled eggs",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Egg, whole, cooked, scrambled",
+       "ref_grams": 183,
+       "pred_grams": 183.0,
+       "grams_ape": 0.0,
+       "ref_calories": 272.7,
+       "pred_calories": 272.67
+      },
+      {
+       "raw": "bacon",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Pork, cured, bacon, cooked, baked",
+       "ref_grams": 23,
+       "pred_grams": 16.2,
+       "grams_ape": 0.2956521739130435,
+       "ref_calories": 107.6,
+       "pred_calories": 88.776
+      }
+     ],
+     "ref": {
+      "calories": 380.29999999999995,
+      "protein_g": 26.1,
+      "carbs_g": 3.3,
+      "fat_g": 28.200000000000003
+     },
+     "pred": {
+      "calories": 361.446,
+      "protein_g": 24.0651,
+      "carbs_g": 3.1650000000000005,
+      "fat_g": 27.144600000000004
+     },
+     "calorie_ape": 0.04957665001314733,
+     "latency_s": 4.8115576849995705,
+     "llm_calls": 5,
+     "usda_requests": 4,
+     "tokens": 2761,
+     "cost_usd": 0.0008073500000000001,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "three scrambled eggs",
+       "canonical_name": "eggs, scrambled",
+       "quantity": 3.0,
+       "unit": "piece",
+       "grams": 183.0,
+       "calories": 272.67,
+       "protein_g": 18.2817,
+       "carbs_g": 2.9463000000000004,
+       "fat_g": 20.130000000000003,
+       "nutrition": {
+        "fdc_id": 172187,
+        "matched_description": "Egg, whole, cooked, scrambled",
+        "match_confidence": 65.0,
+        "calories_per_100g": 149.0,
+        "protein_g_per_100g": 9.99,
+        "carbs_g_per_100g": 1.61,
+        "fat_g_per_100g": 11.0
+       }
+      },
+      {
+       "raw_name": "two pieces of bacon",
+       "canonical_name": "bacon",
+       "quantity": 2.0,
+       "unit": "piece",
+       "grams": 16.2,
+       "calories": 88.776,
+       "protein_g": 5.7834,
+       "carbs_g": 0.21870000000000003,
+       "fat_g": 7.0146,
+       "nutrition": {
+        "fdc_id": 167914,
+        "matched_description": "Pork, cured, bacon, cooked, baked",
+        "match_confidence": 29.411764705882348,
+        "calories_per_100g": 548.0,
+        "protein_g_per_100g": 35.7,
+        "carbs_g_per_100g": 1.35,
+        "fat_g_per_100g": 43.3
+       }
+      }
+     ]
+    },
+    {
+     "id": "d12",
+     "negative": false,
+     "n_expected": 1,
+     "n_predicted": 1,
+     "n_aligned": 1,
+     "items": [
+      {
+       "raw": "almonds",
+       "vague": true,
+       "unit_class": "vague",
+       "found": true,
+       "quantity_correct": null,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Nuts, almonds, whole, raw",
+       "ref_grams": 28.4,
+       "pred_grams": 28.0,
+       "grams_ape": 0.014084507042253471,
+       "ref_calories": 164.4,
+       "pred_calories": 175.28000000000003
+      }
+     ],
+     "ref": {
+      "calories": 164.4,
+      "protein_g": 6.0,
+      "carbs_g": 6.1,
+      "fat_g": 14.2
+     },
+     "pred": {
+      "calories": 175.28000000000003,
+      "protein_g": 6.0200000000000005,
+      "carbs_g": 5.6000000000000005,
+      "fat_g": 14.308000000000002
+     },
+     "calorie_ape": 0.06618004866180063,
+     "latency_s": 6.056138455000109,
+     "llm_calls": 3,
+     "usda_requests": 2,
+     "tokens": 1503,
+     "cost_usd": 0.00041715,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "almonds",
+       "canonical_name": "almonds, raw",
+       "quantity": 1.0,
+       "unit": "handful",
+       "grams": 28.0,
+       "calories": 175.28000000000003,
+       "protein_g": 6.0200000000000005,
+       "carbs_g": 5.6000000000000005,
+       "fat_g": 14.308000000000002,
+       "nutrition": {
+        "fdc_id": 2346393,
+        "matched_description": "Nuts, almonds, whole, raw",
+        "match_confidence": 66.66666666666667,
+        "calories_per_100g": 626.0,
+        "protein_g_per_100g": 21.5,
+        "carbs_g_per_100g": 20.0,
+        "fat_g_per_100g": 51.1
+       }
+      }
+     ]
+    },
+    {
+     "id": "d13",
+     "negative": false,
+     "n_expected": 1,
+     "n_predicted": 1,
+     "n_aligned": 1,
+     "items": [
+      {
+       "raw": "coke",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Beverages, carbonated, cola, regular",
+       "ref_grams": 370,
+       "pred_grams": 370.0,
+       "grams_ape": 0.0,
+       "ref_calories": 155.4,
+       "pred_calories": 155.4
+      }
+     ],
+     "ref": {
+      "calories": 155.4,
+      "protein_g": 0.0,
+      "carbs_g": 38.3,
+      "fat_g": 0.9
+     },
+     "pred": {
+      "calories": 155.4,
+      "protein_g": 0.0,
+      "carbs_g": 38.480000000000004,
+      "fat_g": 0.925
+     },
+     "calorie_ape": 0.0,
+     "latency_s": 5.3538562649991945,
+     "llm_calls": 2,
+     "usda_requests": 2,
+     "tokens": 1317,
+     "cost_usd": 0.00034425,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "a can of coke",
+       "canonical_name": "cola, carbonated beverage",
+       "quantity": 1.0,
+       "unit": "can",
+       "grams": 370.0,
+       "calories": 155.4,
+       "protein_g": 0.0,
+       "carbs_g": 38.480000000000004,
+       "fat_g": 0.925,
+       "nutrition": {
+        "fdc_id": 174852,
+        "matched_description": "Beverages, carbonated, cola, regular",
+        "match_confidence": 84.21052631578947,
+        "calories_per_100g": 42.0,
+        "protein_g_per_100g": 0.0,
+        "carbs_g_per_100g": 10.4,
+        "fat_g_per_100g": 0.25
+       }
+      }
+     ]
+    },
+    {
+     "id": "d14",
+     "negative": false,
+     "n_expected": 2,
+     "n_predicted": 2,
+     "n_aligned": 2,
+     "items": [
+      {
+       "raw": "pasta",
+       "vague": false,
+       "unit_class": "volume",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Pasta, cooked, enriched, with added salt",
+       "ref_grams": 248,
+       "pred_grams": 214.0,
+       "grams_ape": 0.13709677419354838,
+       "ref_calories": 391.8,
+       "pred_calories": 335.98
+      },
+      {
+       "raw": "ground beef",
+       "vague": false,
+       "unit_class": "mass",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Beef, ground, 93% lean meat / 7% fat, raw",
+       "ref_grams": 100,
+       "pred_grams": 100.0,
+       "grams_ape": 0.0,
+       "ref_calories": 256.0,
+       "pred_calories": 152.0
+      }
+     ],
+     "ref": {
+      "calories": 647.8,
+      "protein_g": 42.1,
+      "carbs_g": 76.5,
+      "fat_g": 17.6
+     },
+     "pred": {
+      "calories": 487.98,
+      "protein_g": 33.212,
+      "carbs_g": 65.48400000000001,
+      "fat_g": 8.9902
+     },
+     "calorie_ape": 0.24671194813213948,
+     "latency_s": 4.995494684000732,
+     "llm_calls": 4,
+     "usda_requests": 3,
+     "tokens": 2552,
+     "cost_usd": 0.000733,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "spaghetti",
+       "canonical_name": "pasta, cooked",
+       "quantity": 2.0,
+       "unit": "cup",
+       "grams": 214.0,
+       "calories": 335.98,
+       "protein_g": 12.412,
+       "carbs_g": 65.48400000000001,
+       "fat_g": 1.9902000000000002,
+       "nutrition": {
+        "fdc_id": 169751,
+        "matched_description": "Pasta, cooked, enriched, with added salt",
+        "match_confidence": 48.97959183673469,
+        "calories_per_100g": 157.0,
+        "protein_g_per_100g": 5.8,
+        "carbs_g_per_100g": 30.6,
+        "fat_g_per_100g": 0.93
+       }
+      },
+      {
+       "raw_name": "ground beef",
+       "canonical_name": "beef, ground",
+       "quantity": 100.0,
+       "unit": "g",
+       "grams": 100.0,
+       "calories": 152.0,
+       "protein_g": 20.8,
+       "carbs_g": 0.0,
+       "fat_g": 7.0,
+       "nutrition": {
+        "fdc_id": 173110,
+        "matched_description": "Beef, ground, 93% lean meat / 7% fat, raw",
+        "match_confidence": 48.88888888888889,
+        "calories_per_100g": 152.0,
+        "protein_g_per_100g": 20.8,
+        "carbs_g_per_100g": 0.0,
+        "fat_g_per_100g": 7.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "d15",
+     "negative": false,
+     "n_expected": 2,
+     "n_predicted": 2,
+     "n_aligned": 2,
+     "items": [
+      {
+       "raw": "avocado",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Avocado, Hass, peeled, raw",
+       "ref_grams": 201,
+       "pred_grams": 230.0,
+       "grams_ape": 0.14427860696517414,
+       "ref_calories": 321.6,
+       "pred_calories": 512.9
+      },
+      {
+       "raw": "toast",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Bread, wheat, toasted",
+       "ref_grams": 44,
+       "pred_grams": 48.0,
+       "grams_ape": 0.09090909090909091,
+       "ref_calories": 127.6,
+       "pred_calories": 150.23999999999998
+      }
+     ],
+     "ref": {
+      "calories": 449.20000000000005,
+      "protein_g": 8.0,
+      "carbs_g": 41.1,
+      "fat_g": 31.3
+     },
+     "pred": {
+      "calories": 663.14,
+      "protein_g": 10.402999999999999,
+      "carbs_g": 45.92,
+      "fat_g": 48.739599999999996
+     },
+     "calorie_ape": 0.47626892252894015,
+     "latency_s": 6.3853646730003675,
+     "llm_calls": 4,
+     "usda_requests": 4,
+     "tokens": 2143,
+     "cost_usd": 0.0006228500000000001,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "an avocado",
+       "canonical_name": "avocado, raw",
+       "quantity": 1.0,
+       "unit": "piece",
+       "grams": 230.0,
+       "calories": 512.9,
+       "protein_g": 4.162999999999999,
+       "carbs_g": 19.136,
+       "fat_g": 46.69,
+       "nutrition": {
+        "fdc_id": 2710824,
+        "matched_description": "Avocado, Hass, peeled, raw",
+        "match_confidence": 64.70588235294117,
+        "calories_per_100g": 223.0,
+        "protein_g_per_100g": 1.81,
+        "carbs_g_per_100g": 8.32,
+        "fat_g_per_100g": 20.3
+       }
+      },
+      {
+       "raw_name": "two slices of toast",
+       "canonical_name": "bread, white, toasted",
+       "quantity": 2.0,
+       "unit": "slice",
+       "grams": 48.0,
+       "calories": 150.23999999999998,
+       "protein_g": 6.24,
+       "carbs_g": 26.784,
+       "fat_g": 2.0496,
+       "nutrition": {
+        "fdc_id": 172687,
+        "matched_description": "Bread, wheat, toasted",
+        "match_confidence": 89.47368421052632,
+        "calories_per_100g": 313.0,
+        "protein_g_per_100g": 13.0,
+        "carbs_g_per_100g": 55.8,
+        "fat_g_per_100g": 4.27
+       }
+      }
+     ]
+    },
+    {
+     "id": "d16",
+     "negative": false,
+     "n_expected": 1,
+     "n_predicted": 1,
+     "n_aligned": 1,
+     "items": [
+      {
+       "raw": "red wine",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Alcoholic beverage, wine, table, red",
+       "ref_grams": 147,
+       "pred_grams": 147.0,
+       "grams_ape": 0.0,
+       "ref_calories": 125.0,
+       "pred_calories": 124.95
+      }
+     ],
+     "ref": {
+      "calories": 125.0,
+      "protein_g": 0.1,
+      "carbs_g": 3.8,
+      "fat_g": 0.0
+     },
+     "pred": {
+      "calories": 124.95,
+      "protein_g": 0.1029,
+      "carbs_g": 3.8366999999999996,
+      "fat_g": 0.0
+     },
+     "calorie_ape": 0.00039999999999997725,
+     "latency_s": 4.199777011999686,
+     "llm_calls": 3,
+     "usda_requests": 2,
+     "tokens": 1728,
+     "cost_usd": 0.0004674,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "red wine",
+       "canonical_name": "wine, red",
+       "quantity": 1.0,
+       "unit": "glass",
+       "grams": 147.0,
+       "calories": 124.95,
+       "protein_g": 0.1029,
+       "carbs_g": 3.8366999999999996,
+       "fat_g": 0.0,
+       "nutrition": {
+        "fdc_id": 173190,
+        "matched_description": "Alcoholic beverage, wine, table, red",
+        "match_confidence": 39.02439024390244,
+        "calories_per_100g": 85.0,
+        "protein_g_per_100g": 0.07,
+        "carbs_g_per_100g": 2.61,
+        "fat_g_per_100g": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "d17",
+     "negative": false,
+     "n_expected": 1,
+     "n_predicted": 1,
+     "n_aligned": 1,
+     "items": [
+      {
+       "raw": "pizza",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": false,
+       "match_correct": false,
+       "matched_description": null,
+       "ref_grams": 214,
+       "pred_grams": null,
+       "grams_ape": null,
+       "ref_calories": 569.2,
+       "pred_calories": null
+      }
+     ],
+     "ref": {
+      "calories": 569.2,
+      "protein_g": 24.4,
+      "carbs_g": 71.3,
+      "fat_g": 20.7
+     },
+     "pred": {
+      "calories": 0.0,
+      "protein_g": 0.0,
+      "carbs_g": 0.0,
+      "fat_g": 0.0
+     },
+     "calorie_ape": 1.0,
+     "latency_s": 4.032908269999098,
+     "llm_calls": 2,
+     "usda_requests": 1,
+     "tokens": 1424,
+     "cost_usd": 0.00037509999999999996,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "pizza",
+       "canonical_name": "pizza",
+       "quantity": 2.0,
+       "unit": "slice",
+       "grams": null,
+       "calories": null,
+       "protein_g": null,
+       "carbs_g": null,
+       "fat_g": null,
+       "nutrition": null
+      }
+     ]
+    },
+    {
+     "id": "d18",
+     "negative": true,
+     "n_expected": 0,
+     "n_predicted": 0,
+     "n_aligned": 0,
+     "items": [],
+     "ref": {
+      "calories": 0,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0
+     },
+     "pred": {
+      "calories": 0,
+      "protein_g": 0,
+      "carbs_g": 0,
+      "fat_g": 0
+     },
+     "calorie_ape": null,
+     "latency_s": 0.8932937350000429,
+     "llm_calls": 1,
+     "usda_requests": 0,
+     "tokens": 651,
+     "cost_usd": 0.00014175,
+     "error": null,
+     "predicted": []
+    },
+    {
+     "id": "d19",
+     "negative": false,
+     "n_expected": 2,
+     "n_predicted": 2,
+     "n_aligned": 2,
+     "items": [
+      {
+       "raw": "brown rice",
+       "vague": false,
+       "unit_class": "volume",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": false,
+       "matched_description": "Wild rice, cooked",
+       "ref_grams": 202,
+       "pred_grams": 164.0,
+       "grams_ape": 0.18811881188118812,
+       "ref_calories": 248.5,
+       "pred_calories": 165.64
+      },
+      {
+       "raw": "black beans",
+       "vague": false,
+       "unit_class": "volume",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Beans, black, mature seeds, cooked, boiled, with salt",
+       "ref_grams": 86,
+       "pred_grams": 86.0,
+       "grams_ape": 0.0,
+       "ref_calories": 113.5,
+       "pred_calories": 113.52
+      }
+     ],
+     "ref": {
+      "calories": 362.0,
+      "protein_g": 13.1,
+      "carbs_g": 72.1,
+      "fat_g": 2.5
+     },
+     "pred": {
+      "calories": 279.15999999999997,
+      "protein_g": 14.1632,
+      "carbs_g": 55.314,
+      "fat_g": 1.022
+     },
+     "calorie_ape": 0.22883977900552496,
+     "latency_s": 3.420803564999005,
+     "llm_calls": 3,
+     "usda_requests": 4,
+     "tokens": 2027,
+     "cost_usd": 0.0005839,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "brown rice",
+       "canonical_name": "rice, brown, cooked",
+       "quantity": 1.0,
+       "unit": "cup",
+       "grams": 164.0,
+       "calories": 165.64,
+       "protein_g": 6.5436,
+       "carbs_g": 34.932,
+       "fat_g": 0.5576,
+       "nutrition": {
+        "fdc_id": 168897,
+        "matched_description": "Wild rice, cooked",
+        "match_confidence": 66.66666666666667,
+        "calories_per_100g": 101.0,
+        "protein_g_per_100g": 3.99,
+        "carbs_g_per_100g": 21.3,
+        "fat_g_per_100g": 0.34
+       }
+      },
+      {
+       "raw_name": "black beans",
+       "canonical_name": "beans, black, cooked",
+       "quantity": 0.5,
+       "unit": "cup",
+       "grams": 86.0,
+       "calories": 113.52,
+       "protein_g": 7.619599999999999,
+       "carbs_g": 20.381999999999998,
+       "fat_g": 0.46440000000000003,
+       "nutrition": {
+        "fdc_id": 175237,
+        "matched_description": "Beans, black, mature seeds, cooked, boiled, with salt",
+        "match_confidence": 54.54545454545454,
+        "calories_per_100g": 132.0,
+        "protein_g_per_100g": 8.86,
+        "carbs_g_per_100g": 23.7,
+        "fat_g_per_100g": 0.54
+       }
+      }
+     ]
+    },
+    {
+     "id": "d20",
+     "negative": false,
+     "n_expected": 1,
+     "n_predicted": 1,
+     "n_aligned": 1,
+     "items": [
+      {
+       "raw": "olive oil",
+       "vague": false,
+       "unit_class": "volume",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Oil, olive, salad or cooking",
+       "ref_grams": 13.5,
+       "pred_grams": 13.502282333051562,
+       "grams_ape": 0.00016906170752314416,
+       "ref_calories": 119.3,
+       "pred_calories": 119.36017582417581
+      }
+     ],
+     "ref": {
+      "calories": 119.3,
+      "protein_g": 0.0,
+      "carbs_g": 0.0,
+      "fat_g": 13.5
+     },
+     "pred": {
+      "calories": 119.36017582417581,
+      "protein_g": 0.0,
+      "carbs_g": 0.0,
+      "fat_g": 13.502282333051562
+     },
+     "calorie_ape": 0.0005044075790093445,
+     "latency_s": 3.338309922000917,
+     "llm_calls": 2,
+     "usda_requests": 2,
+     "tokens": 1232,
+     "cost_usd": 0.00032515000000000007,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "olive oil",
+       "canonical_name": "olive oil",
+       "quantity": 1.0,
+       "unit": "tbsp",
+       "grams": 13.502282333051562,
+       "calories": 119.36017582417581,
+       "protein_g": 0.0,
+       "carbs_g": 0.0,
+       "fat_g": 13.502282333051562,
+       "nutrition": {
+        "fdc_id": 171413,
+        "matched_description": "Oil, olive, salad or cooking",
+        "match_confidence": 51.42857142857142,
+        "calories_per_100g": 884.0,
+        "protein_g_per_100g": 0.0,
+        "carbs_g_per_100g": 0.0,
+        "fat_g_per_100g": 100.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "d21",
+     "negative": false,
+     "n_expected": 2,
+     "n_predicted": 2,
+     "n_aligned": 2,
+     "items": [
+      {
+       "raw": "sweet potato",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": false,
+       "match_correct": false,
+       "matched_description": null,
+       "ref_grams": 114,
+       "pred_grams": null,
+       "grams_ape": null,
+       "ref_calories": 102.6,
+       "pred_calories": null
+      },
+      {
+       "raw": "tofu",
+       "vague": false,
+       "unit_class": "mass",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Tofu, hard, prepared with nigari",
+       "ref_grams": 120,
+       "pred_grams": 120.0,
+       "grams_ape": 0.0,
+       "ref_calories": 172.8,
+       "pred_calories": 174.0
+      }
+     ],
+     "ref": {
+      "calories": 275.4,
+      "protein_g": 23.0,
+      "carbs_g": 26.900000000000002,
+      "fat_g": 10.7
+     },
+     "pred": {
+      "calories": 174.0,
+      "protein_g": 15.239999999999998,
+      "carbs_g": 5.268,
+      "fat_g": 11.988
+     },
+     "calorie_ape": 0.36819172113289755,
+     "latency_s": 7.5808747809987835,
+     "llm_calls": 5,
+     "usda_requests": 4,
+     "tokens": 3231,
+     "cost_usd": 0.00090765,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "a medium sweet potato",
+       "canonical_name": "sweet potato, raw",
+       "quantity": 1.0,
+       "unit": "medium",
+       "grams": null,
+       "calories": null,
+       "protein_g": null,
+       "carbs_g": null,
+       "fat_g": null,
+       "nutrition": null
+      },
+      {
+       "raw_name": "120g tofu",
+       "canonical_name": "tofu",
+       "quantity": 120.0,
+       "unit": "g",
+       "grams": 120.0,
+       "calories": 174.0,
+       "protein_g": 15.239999999999998,
+       "carbs_g": 5.268,
+       "fat_g": 11.988,
+       "nutrition": {
+        "fdc_id": 174291,
+        "matched_description": "Tofu, hard, prepared with nigari",
+        "match_confidence": 23.529411764705888,
+        "calories_per_100g": 145.0,
+        "protein_g_per_100g": 12.7,
+        "carbs_g_per_100g": 4.39,
+        "fat_g_per_100g": 9.99
+       }
+      }
+     ]
+    },
+    {
+     "id": "d22",
+     "negative": false,
+     "n_expected": 1,
+     "n_predicted": 1,
+     "n_aligned": 1,
+     "items": [
+      {
+       "raw": "kiwis",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Kiwifruit, green, raw",
+       "ref_grams": 207,
+       "pred_grams": 270.0,
+       "grams_ape": 0.30434782608695654,
+       "ref_calories": 126.3,
+       "pred_calories": 156.60000000000002
+      }
+     ],
+     "ref": {
+      "calories": 126.3,
+      "protein_g": 2.4,
+      "carbs_g": 30.3,
+      "fat_g": 1.1
+     },
+     "pred": {
+      "calories": 156.60000000000002,
+      "protein_g": 2.8620000000000005,
+      "carbs_g": 37.800000000000004,
+      "fat_g": 1.1880000000000002
+     },
+     "calorie_ape": 0.23990498812351566,
+     "latency_s": 5.994385504998718,
+     "llm_calls": 3,
+     "usda_requests": 2,
+     "tokens": 1539,
+     "cost_usd": 0.000438,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "3 kiwis",
+       "canonical_name": "kiwifruit, raw",
+       "quantity": 3.0,
+       "unit": "piece",
+       "grams": 270.0,
+       "calories": 156.60000000000002,
+       "protein_g": 2.8620000000000005,
+       "carbs_g": 37.800000000000004,
+       "fat_g": 1.1880000000000002,
+       "nutrition": {
+        "fdc_id": 327046,
+        "matched_description": "Kiwifruit, green, raw",
+        "match_confidence": 81.25,
+        "calories_per_100g": 58.0,
+        "protein_g_per_100g": 1.06,
+        "carbs_g_per_100g": 14.0,
+        "fat_g_per_100g": 0.44
+       }
+      }
+     ]
+    },
+    {
+     "id": "d23",
+     "negative": false,
+     "n_expected": 2,
+     "n_predicted": 2,
+     "n_aligned": 2,
+     "items": [
+      {
+       "raw": "bagel",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Bagels, wheat",
+       "ref_grams": 99,
+       "pred_grams": 98.0,
+       "grams_ape": 0.010101010101010102,
+       "ref_calories": 261.4,
+       "pred_calories": 245.0
+      },
+      {
+       "raw": "cream cheese",
+       "vague": true,
+       "unit_class": "vague",
+       "found": true,
+       "quantity_correct": null,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Cheese, cream",
+       "ref_grams": 29,
+       "pred_grams": 85.0,
+       "grams_ape": 1.9310344827586208,
+       "ref_calories": 101.5,
+       "pred_calories": 297.5
+      }
+     ],
+     "ref": {
+      "calories": 362.9,
+      "protein_g": 12.3,
+      "carbs_g": 53.5,
+      "fat_g": 11.3
+     },
+     "pred": {
+      "calories": 542.5,
+      "protein_g": 15.223499999999998,
+      "carbs_g": 52.614,
+      "fat_g": 30.7394
+     },
+     "calorie_ape": 0.4949021769082393,
+     "latency_s": 8.415752689001238,
+     "llm_calls": 5,
+     "usda_requests": 4,
+     "tokens": 2854,
+     "cost_usd": 0.0008269999999999999,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "a bagel",
+       "canonical_name": "bagel",
+       "quantity": 1.0,
+       "unit": "piece",
+       "grams": 98.0,
+       "calories": 245.0,
+       "protein_g": 9.995999999999999,
+       "carbs_g": 47.922,
+       "fat_g": 1.4994,
+       "nutrition": {
+        "fdc_id": 167533,
+        "matched_description": "Bagels, wheat",
+        "match_confidence": 58.82352941176471,
+        "calories_per_100g": 250.0,
+        "protein_g_per_100g": 10.2,
+        "carbs_g_per_100g": 48.9,
+        "fat_g_per_100g": 1.53
+       }
+      },
+      {
+       "raw_name": "cream cheese",
+       "canonical_name": "cheese, cream",
+       "quantity": 1.0,
+       "unit": "serving",
+       "grams": 85.0,
+       "calories": 297.5,
+       "protein_g": 5.2275,
+       "carbs_g": 4.691999999999999,
+       "fat_g": 29.24,
+       "nutrition": {
+        "fdc_id": 173418,
+        "matched_description": "Cheese, cream",
+        "match_confidence": 100.0,
+        "calories_per_100g": 350.0,
+        "protein_g_per_100g": 6.15,
+        "carbs_g_per_100g": 5.52,
+        "fat_g_per_100g": 34.4
+       }
+      }
+     ]
+    },
+    {
+     "id": "d24",
+     "negative": false,
+     "n_expected": 1,
+     "n_predicted": 1,
+     "n_aligned": 1,
+     "items": [
+      {
+       "raw": "beer",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Alcoholic beverage, beer, regular, all",
+       "ref_grams": 712,
+       "pred_grams": 712.0,
+       "grams_ape": 0.0,
+       "ref_calories": 306.2,
+       "pred_calories": 306.16
+      }
+     ],
+     "ref": {
+      "calories": 306.2,
+      "protein_g": 3.3,
+      "carbs_g": 25.3,
+      "fat_g": 0.0
+     },
+     "pred": {
+      "calories": 306.16,
+      "protein_g": 3.2752000000000003,
+      "carbs_g": 25.276,
+      "fat_g": 0.0
+     },
+     "calorie_ape": 0.00013063357282809803,
+     "latency_s": 4.673787121000714,
+     "llm_calls": 3,
+     "usda_requests": 2,
+     "tokens": 1709,
+     "cost_usd": 0.00047410000000000003,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "beer",
+       "canonical_name": "beer",
+       "quantity": 2.0,
+       "unit": "bottle",
+       "grams": 712.0,
+       "calories": 306.16,
+       "protein_g": 3.2752000000000003,
+       "carbs_g": 25.276,
+       "fat_g": 0.0,
+       "nutrition": {
+        "fdc_id": 168746,
+        "matched_description": "Alcoholic beverage, beer, regular, all",
+        "match_confidence": 20.512820512820518,
+        "calories_per_100g": 43.0,
+        "protein_g_per_100g": 0.46,
+        "carbs_g_per_100g": 3.55,
+        "fat_g_per_100g": 0.0
+       }
+      }
+     ]
+    },
+    {
+     "id": "d25",
+     "negative": false,
+     "n_expected": 3,
+     "n_predicted": 3,
+     "n_aligned": 3,
+     "items": [
+      {
+       "raw": "te",
+       "vague": false,
+       "unit_class": "volume",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Beverages, tea, black, ready to drink",
+       "ref_grams": 237,
+       "pred_grams": 236.53998985458233,
+       "grams_ape": 0.0019409710777116857,
+       "ref_calories": 2.4,
+       "pred_calories": 0.0
+      },
+      {
+       "raw": "kn\u00e4ckebr\u00f6d",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Crackers, crispbread, rye",
+       "ref_grams": 20,
+       "pred_grams": 20.0,
+       "grams_ape": 0.0,
+       "ref_calories": 73.2,
+       "pred_calories": 73.2
+      },
+      {
+       "raw": "sm\u00f6r",
+       "vague": true,
+       "unit_class": "vague",
+       "found": true,
+       "quantity_correct": null,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Butter, without salt",
+       "ref_grams": 10,
+       "pred_grams": 14.2,
+       "grams_ape": 0.41999999999999993,
+       "ref_calories": 71.7,
+       "pred_calories": 101.814
+      }
+     ],
+     "ref": {
+      "calories": 147.3,
+      "protein_g": 1.7000000000000002,
+      "carbs_g": 17.099999999999998,
+      "fat_g": 8.4
+     },
+     "pred": {
+      "calories": 175.014,
+      "protein_g": 1.7007,
+      "carbs_g": 16.448520000000002,
+      "fat_g": 11.776199999999998
+     },
+     "calorie_ape": 0.1881466395112016,
+     "latency_s": 4.720866866000506,
+     "llm_calls": 6,
+     "usda_requests": 6,
+     "tokens": 3385,
+     "cost_usd": 0.0010025,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "te",
+       "canonical_name": "tea, black",
+       "quantity": 1.0,
+       "unit": "cup",
+       "grams": 236.53998985458233,
+       "calories": 0.0,
+       "protein_g": 0.0,
+       "carbs_g": 0.0,
+       "fat_g": 0.0,
+       "nutrition": {
+        "fdc_id": 174144,
+        "matched_description": "Beverages, tea, black, ready to drink",
+        "match_confidence": 41.860465116279066,
+        "calories_per_100g": 0.0,
+        "protein_g_per_100g": 0.0,
+        "carbs_g_per_100g": 0.0,
+        "fat_g_per_100g": 0.0
+       }
+      },
+      {
+       "raw_name": "kn\u00e4ckebr\u00f6d",
+       "canonical_name": "crispbread",
+       "quantity": 2.0,
+       "unit": "slice",
+       "grams": 20.0,
+       "calories": 73.2,
+       "protein_g": 1.58,
+       "carbs_g": 16.44,
+       "fat_g": 0.26,
+       "nutrition": {
+        "fdc_id": 172739,
+        "matched_description": "Crackers, crispbread, rye",
+        "match_confidence": 60.60606060606061,
+        "calories_per_100g": 366.0,
+        "protein_g_per_100g": 7.9,
+        "carbs_g_per_100g": 82.2,
+        "fat_g_per_100g": 1.3
+       }
+      },
+      {
+       "raw_name": "sm\u00f6r",
+       "canonical_name": "butter",
+       "quantity": 1.0,
+       "unit": "serving",
+       "grams": 14.2,
+       "calories": 101.814,
+       "protein_g": 0.12069999999999999,
+       "carbs_g": 0.008519999999999998,
+       "fat_g": 11.516199999999998,
+       "nutrition": {
+        "fdc_id": 173430,
+        "matched_description": "Butter, without salt",
+        "match_confidence": 48.0,
+        "calories_per_100g": 717.0,
+        "protein_g_per_100g": 0.85,
+        "carbs_g_per_100g": 0.06,
+        "fat_g_per_100g": 81.1
+       }
+      }
+     ]
+    },
+    {
+     "id": "d26",
+     "negative": false,
+     "n_expected": 2,
+     "n_predicted": 2,
+     "n_aligned": 2,
+     "items": [
+      {
+       "raw": "mango",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Mangos, raw",
+       "ref_grams": 336,
+       "pred_grams": 336.0,
+       "grams_ape": 0.0,
+       "ref_calories": 201.6,
+       "pred_calories": 201.6
+      },
+      {
+       "raw": "pear",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Pears, raw",
+       "ref_grams": 178,
+       "pred_grams": 148.0,
+       "grams_ape": 0.16853932584269662,
+       "ref_calories": 101.5,
+       "pred_calories": 84.36
+      }
+     ],
+     "ref": {
+      "calories": 303.1,
+      "protein_g": 3.4,
+      "carbs_g": 77.4,
+      "fat_g": 1.5
+     },
+     "pred": {
+      "calories": 285.96,
+      "protein_g": 3.288,
+      "carbs_g": 72.896,
+      "fat_g": 1.484
+     },
+     "calorie_ape": 0.056548993731441906,
+     "latency_s": 4.773004450000371,
+     "llm_calls": 5,
+     "usda_requests": 4,
+     "tokens": 2686,
+     "cost_usd": 0.0007556,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "mango",
+       "canonical_name": "mango, raw",
+       "quantity": 1.0,
+       "unit": "piece",
+       "grams": 336.0,
+       "calories": 201.6,
+       "protein_g": 2.7552,
+       "carbs_g": 50.4,
+       "fat_g": 1.2768,
+       "nutrition": {
+        "fdc_id": 169910,
+        "matched_description": "Mangos, raw",
+        "match_confidence": 94.73684210526316,
+        "calories_per_100g": 60.0,
+        "protein_g_per_100g": 0.82,
+        "carbs_g_per_100g": 15.0,
+        "fat_g_per_100g": 0.38
+       }
+      },
+      {
+       "raw_name": "pear",
+       "canonical_name": "pear, raw",
+       "quantity": 1.0,
+       "unit": "piece",
+       "grams": 148.0,
+       "calories": 84.36,
+       "protein_g": 0.5327999999999999,
+       "carbs_g": 22.496,
+       "fat_g": 0.20720000000000002,
+       "nutrition": {
+        "fdc_id": 169118,
+        "matched_description": "Pears, raw",
+        "match_confidence": 94.11764705882352,
+        "calories_per_100g": 57.0,
+        "protein_g_per_100g": 0.36,
+        "carbs_g_per_100g": 15.2,
+        "fat_g_per_100g": 0.14
+       }
+      }
+     ]
+    },
+    {
+     "id": "d27",
+     "negative": false,
+     "n_expected": 1,
+     "n_predicted": 1,
+     "n_aligned": 1,
+     "items": [
+      {
+       "raw": "whole milk",
+       "vague": false,
+       "unit_class": "volume",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Milk, whole, 3.25% milkfat, with added vitamin D",
+       "ref_grams": 309.4,
+       "pred_grams": 315.72273879966184,
+       "grams_ape": 0.02043548416180305,
+       "ref_calories": 188.7,
+       "pred_calories": 189.4336432797971
+      }
+     ],
+     "ref": {
+      "calories": 188.7,
+      "protein_g": 9.7,
+      "carbs_g": 14.9,
+      "fat_g": 10.1
+     },
+     "pred": {
+      "calories": 189.4336432797971,
+      "protein_g": 10.324133558748944,
+      "carbs_g": 14.617962806424345,
+      "fat_g": 10.10312764158918
+     },
+     "calorie_ape": 0.0038878817159359903,
+     "latency_s": 3.2848118059991975,
+     "llm_calls": 2,
+     "usda_requests": 2,
+     "tokens": 1316,
+     "cost_usd": 0.00034510000000000004,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "whole milk",
+       "canonical_name": "milk, whole",
+       "quantity": 300.0,
+       "unit": "ml",
+       "grams": 315.72273879966184,
+       "calories": 189.4336432797971,
+       "protein_g": 10.324133558748944,
+       "carbs_g": 14.617962806424345,
+       "fat_g": 10.10312764158918,
+       "nutrition": {
+        "fdc_id": 746782,
+        "matched_description": "Milk, whole, 3.25% milkfat, with added vitamin D",
+        "match_confidence": 37.03703703703704,
+        "calories_per_100g": 60.0,
+        "protein_g_per_100g": 3.27,
+        "carbs_g_per_100g": 4.63,
+        "fat_g_per_100g": 3.2
+       }
+      }
+     ]
+    },
+    {
+     "id": "d28",
+     "negative": false,
+     "n_expected": 1,
+     "n_predicted": 1,
+     "n_aligned": 1,
+     "items": [
+      {
+       "raw": "chocolate chip cookies",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": false,
+       "matched_description": "Cookies, chocolate chip, dry mix",
+       "ref_grams": 30,
+       "pred_grams": 66.0,
+       "grams_ape": 1.2,
+       "ref_calories": 133.2,
+       "pred_calories": 328.02000000000004
+      }
+     ],
+     "ref": {
+      "calories": 133.2,
+      "protein_g": 1.1,
+      "carbs_g": 19.7,
+      "fat_g": 5.9
+     },
+     "pred": {
+      "calories": 328.02000000000004,
+      "protein_g": 3.036,
+      "carbs_g": 43.626,
+      "fat_g": 16.632
+     },
+     "calorie_ape": 1.462612612612613,
+     "latency_s": 5.381507178999527,
+     "llm_calls": 3,
+     "usda_requests": 2,
+     "tokens": 1762,
+     "cost_usd": 0.00052565,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "chocolate chip cookies",
+       "canonical_name": "cookies, chocolate chip",
+       "quantity": 2.0,
+       "unit": "piece",
+       "grams": 66.0,
+       "calories": 328.02000000000004,
+       "protein_g": 3.036,
+       "carbs_g": 43.626,
+       "fat_g": 16.632,
+       "nutrition": {
+        "fdc_id": 174952,
+        "matched_description": "Cookies, chocolate chip, dry mix",
+        "match_confidence": 84.61538461538461,
+        "calories_per_100g": 497.0,
+        "protein_g_per_100g": 4.6,
+        "carbs_g_per_100g": 66.1,
+        "fat_g_per_100g": 25.2
+       }
+      }
+     ]
+    },
+    {
+     "id": "d29",
+     "negative": false,
+     "n_expected": 2,
+     "n_predicted": 2,
+     "n_aligned": 2,
+     "items": [
+      {
+       "raw": "chicken thigh",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Chicken, broilers or fryers, thigh, meat and skin, cooked, roasted",
+       "ref_grams": 116,
+       "pred_grams": 137.0,
+       "grams_ape": 0.1810344827586207,
+       "ref_calories": 207.6,
+       "pred_calories": 317.84000000000003
+      },
+      {
+       "raw": "quinoa",
+       "vague": false,
+       "unit_class": "volume",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Quinoa, cooked",
+       "ref_grams": 185,
+       "pred_grams": 185.0,
+       "grams_ape": 0.0,
+       "ref_calories": 222.0,
+       "pred_calories": 222.0
+      }
+     ],
+     "ref": {
+      "calories": 429.6,
+      "protein_g": 36.8,
+      "carbs_g": 39.4,
+      "fat_g": 13.1
+     },
+     "pred": {
+      "calories": 539.84,
+      "protein_g": 40.06100000000001,
+      "carbs_g": 39.405,
+      "fat_g": 23.691
+     },
+     "calorie_ape": 0.25661080074487896,
+     "latency_s": 8.051323703999515,
+     "llm_calls": 5,
+     "usda_requests": 6,
+     "tokens": 3031,
+     "cost_usd": 0.00085085,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "a roasted chicken thigh",
+       "canonical_name": "chicken, roasted thigh (with skin)",
+       "quantity": 1.0,
+       "unit": "piece",
+       "grams": 137.0,
+       "calories": 317.84000000000003,
+       "protein_g": 31.921000000000003,
+       "carbs_g": 0.0,
+       "fat_g": 20.139,
+       "nutrition": {
+        "fdc_id": 173625,
+        "matched_description": "Chicken, broilers or fryers, thigh, meat and skin, cooked, roasted",
+        "match_confidence": 54.761904761904766,
+        "calories_per_100g": 232.0,
+        "protein_g_per_100g": 23.3,
+        "carbs_g_per_100g": 0.0,
+        "fat_g_per_100g": 14.7
+       }
+      },
+      {
+       "raw_name": "a cup of quinoa",
+       "canonical_name": "quinoa, cooked",
+       "quantity": 1.0,
+       "unit": "cup",
+       "grams": 185.0,
+       "calories": 222.0,
+       "protein_g": 8.14,
+       "carbs_g": 39.405,
+       "fat_g": 3.552,
+       "nutrition": {
+        "fdc_id": 168917,
+        "matched_description": "Quinoa, cooked",
+        "match_confidence": 100.0,
+        "calories_per_100g": 120.0,
+        "protein_g_per_100g": 4.4,
+        "carbs_g_per_100g": 21.3,
+        "fat_g_per_100g": 1.92
+       }
+      }
+     ]
+    },
+    {
+     "id": "d30",
+     "negative": false,
+     "n_expected": 2,
+     "n_predicted": 2,
+     "n_aligned": 2,
+     "items": [
+      {
+       "raw": "grapes",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Grapes, muscadine, raw",
+       "ref_grams": 49,
+       "pred_grams": 60.0,
+       "grams_ape": 0.22448979591836735,
+       "ref_calories": 33.8,
+       "pred_calories": 34.199999999999996
+      },
+      {
+       "raw": "swiss cheese",
+       "vague": false,
+       "unit_class": "count",
+       "found": true,
+       "quantity_correct": true,
+       "matched": true,
+       "match_correct": true,
+       "matched_description": "Cheese, swiss",
+       "ref_grams": 28,
+       "pred_grams": 10.9,
+       "grams_ape": 0.6107142857142858,
+       "ref_calories": 110.0,
+       "pred_calories": 42.837
+      }
+     ],
+     "ref": {
+      "calories": 143.8,
+      "protein_g": 7.9,
+      "carbs_g": 9.3,
+      "fat_g": 8.799999999999999
+     },
+     "pred": {
+      "calories": 77.037,
+      "protein_g": 3.4290000000000003,
+      "carbs_g": 8.49696,
+      "fat_g": 3.661
+     },
+     "calorie_ape": 0.4642767732962448,
+     "latency_s": 5.120023131999915,
+     "llm_calls": 4,
+     "usda_requests": 4,
+     "tokens": 2270,
+     "cost_usd": 0.0006587499999999999,
+     "error": null,
+     "predicted": [
+      {
+       "raw_name": "10 grapes",
+       "canonical_name": "grapes, raw",
+       "quantity": 10.0,
+       "unit": "piece",
+       "grams": 60.0,
+       "calories": 34.199999999999996,
+       "protein_g": 0.486,
+       "carbs_g": 8.34,
+       "fat_g": 0.282,
+       "nutrition": {
+        "fdc_id": 173040,
+        "matched_description": "Grapes, muscadine, raw",
+        "match_confidence": 66.66666666666667,
+        "calories_per_100g": 57.0,
+        "protein_g_per_100g": 0.81,
+        "carbs_g_per_100g": 13.9,
+        "fat_g_per_100g": 0.47
+       }
+      },
+      {
+       "raw_name": "a slice of swiss cheese",
+       "canonical_name": "cheese, swiss",
+       "quantity": 1.0,
+       "unit": "slice",
+       "grams": 10.9,
+       "calories": 42.837,
+       "protein_g": 2.943,
+       "carbs_g": 0.15696,
+       "fat_g": 3.379,
+       "nutrition": {
+        "fdc_id": 746767,
+        "matched_description": "Cheese, swiss",
+        "match_confidence": 100.0,
+        "calories_per_100g": 393.0,
+        "protein_g_per_100g": 27.0,
+        "carbs_g_per_100g": 1.44,
+        "fat_g_per_100g": 31.0
+       }
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
