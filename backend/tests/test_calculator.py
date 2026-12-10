@@ -38,9 +38,12 @@ def test_estimate_grams_volume_uses_density(monkeypatch):
     assert calculator.estimate_grams("rolled oats", 2, "dl") == pytest.approx(100.0)
 
 
-def test_estimate_grams_volume_without_density(monkeypatch):
+def test_estimate_grams_volume_without_density_estimates_grams_directly(monkeypatch):
+    from models.schemas import GramEstimate
+
     monkeypatch.setattr(calculator, "estimate_density_g_per_100ml", lambda name: None)
-    assert calculator.estimate_grams("rolled oats", 1, "cup") is None
+    monkeypatch.setattr(calculator, "parse_structured", lambda s, u, schema: GramEstimate(grams=80, reasoning="x"))
+    assert calculator.estimate_grams("rolled oats", 1, "cup") == 80
 
 
 def test_calculate_item_scales_per_100g_values(monkeypatch):
@@ -142,3 +145,17 @@ def test_estimate_grams_without_portions_falls_back_to_plain_llm(monkeypatch):
     calls = _stub_llm(monkeypatch, grams=80)
     assert calculator.estimate_grams("mystery", 1, "piece", nutrition=_nutrition()) == 80
     assert "USDA standard portions" not in calls[0]
+
+
+def test_implausible_density_falls_back_to_direct_gram_estimate(monkeypatch):
+    from models.schemas import DensityEstimate, GramEstimate
+
+    monkeypatch.setattr(calculator, "get_portions", lambda fdc_id: [])
+
+    def fake(system, user, schema):
+        if schema is DensityEstimate:
+            return DensityEstimate(grams_per_100ml=900, reasoning="misread")
+        return GramEstimate(grams=16, reasoning="1 tbsp")
+
+    monkeypatch.setattr(calculator, "parse_structured", fake)
+    assert calculator.estimate_grams("peanut butter", 1, "tbsp", nutrition=_nutrition()) == 16

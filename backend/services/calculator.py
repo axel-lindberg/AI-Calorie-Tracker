@@ -95,12 +95,19 @@ Consider whether this food is dry and granular (e.g. rolled oats, flour, \
 rice - much lighter than water, often 30-60g per 100ml), a liquid (close \
 to 100g per 100ml, like milk or juice), or something denser/chunkier. Do \
 not default to water-like density unless the food is actually a liquid.
+
+Real foods fall between about 5 g/100ml (puffed cereal) and 150 g/100ml \
+(honey, syrups). For reference: water 100, oil 92, peanut butter ~108, \
+cooked rice ~67, granulated sugar ~85, leafy greens ~15-25.
 """
+
+# Anything outside this range is a misread unit, not a real food.
+_MIN_DENSITY, _MAX_DENSITY = 3.0, 160.0
 
 
 def estimate_density_g_per_100ml(canonical_name: str) -> Optional[float]:
     result = parse_structured(DENSITY_SYSTEM_PROMPT, f'Food: "{canonical_name}"', DensityEstimate)
-    if result is None or result.grams_per_100ml <= 0:
+    if result is None or not _MIN_DENSITY <= result.grams_per_100ml <= _MAX_DENSITY:
         return None
     return result.grams_per_100ml
 
@@ -198,8 +205,8 @@ def estimate_grams(
         density = estimate_density_g_per_100ml(canonical_name)
         if density is None:
             if verbose:
-                print(f"    -> no density estimate for '{canonical_name}'")
-            return None
+                print(f"    -> no plausible density for '{canonical_name}', estimating grams directly")
+            return _llm_grams(canonical_name, quantity, unit, [], matched_description, verbose)
         grams = total_ml * (density / 100.0)
         if verbose:
             print(f"    -> {total_ml:.0f}ml @ {density:.0f}g/100ml = {grams:.1f}g for '{canonical_name}'")

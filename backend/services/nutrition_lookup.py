@@ -105,6 +105,10 @@ def _fetch_portions(fdc_id: int) -> List[Portion]:
         label = _portion_label(p).strip()
         grams = p.get("gramWeight")
         amount = p.get("amount") or 1.0
+        # RACC is a labelling reference serving, not a household measure;
+        # it was misread as "one item" (10 grapes -> 10 x 140 g), so skip it.
+        if label.upper() == "RACC":
+            continue
         if label and grams and grams > 0 and amount > 0:
             portions.append(Portion(label=label, amount=amount, grams=grams))
     return portions

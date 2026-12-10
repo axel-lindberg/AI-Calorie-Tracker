@@ -12,7 +12,11 @@ in free text. Extract every distinct food item mentioned, with:
 - raw_name: the food as the user described it
 - canonical_name: a generic, brand-free name suitable for searching a \
   nutrition database (e.g. "toast" -> "bread, white, toasted", \
-  "a coke" -> "cola, carbonated beverage")
+  "a coke" -> "cola, carbonated beverage"). Include the preparation state \
+  when it changes the nutrition per gram: grains, pasta, rice and legumes \
+  eaten as a dish are cooked ("a cup of rice" -> "rice, white, cooked", \
+  "spaghetti" -> "pasta, cooked"), but keep them dry when the user \
+  measures the dry product ("1 dl oats" for porridge -> "oats, dry").
 - quantity: a numeric quantity (estimate a sensible default if not stated, \
   e.g. "an egg" -> 1)
 - unit: the unit for that quantity (e.g. "large", "slice", "cup", "g"). \
