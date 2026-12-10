@@ -3,7 +3,7 @@
 import requests
 from rapidfuzz import fuzz, utils
 from requests.adapters import HTTPAdapter
-from typing import List, Optional, Tuple
+from typing import List, Optional, Sequence, Tuple
 from urllib3.util.retry import Retry
 
 from config import USDA_API_KEY
@@ -171,26 +171,64 @@ def _pre_filter(query: str, foods: List[dict], limit_num: int) -> List[Tuple[flo
     return with_nutrients[:limit_num]
 
 
-def lookup_nutrition(query: str, verbose: bool = False) -> Optional[NutritionData]:
-    candidates = _search_usda(query)
+MAX_SEARCH_ATTEMPTS = 3
+
+
+def search_queries(query: str, alternatives: Sequence[str] = ()) -> List[str]:
+    """Queries to try in order: the canonical name, a shorter form, then alternatives.
+
+    USDA's search is keyword-based, so an over-specific canonical name
+    ("bread, whole wheat, toasted, buttered") can miss foods a simpler query
+    finds ("bread, whole wheat").
+    """
+    variants = [query]
+    segments = [s.strip() for s in query.split(",") if s.strip()]
+    if len(segments) > 2:
+        variants.append(", ".join(segments[:2]))
+    if len(segments) > 1:
+        variants.append(segments[0])
+    variants.extend(alternatives)
+
+    unique, seen = [], set()
+    for v in variants:
+        key = v.strip().lower()
+        if key and key not in seen:
+            seen.add(key)
+            unique.append(v.strip())
+    return unique[:MAX_SEARCH_ATTEMPTS]
+
+
+def _lookup_once(search_query: str, food_name: str, verbose: bool) -> Optional[NutritionData]:
+    candidates = _search_usda(search_query)
     if not candidates:
         return None
 
-    filtered_candidates = _pre_filter(query, candidates, 15)
+    filtered_candidates = _pre_filter(search_query, candidates, 15)
 
     if verbose:
+        print(f"  search '{search_query}':")
         for score, food in filtered_candidates:
             print(f"{score:5.1f} | {food.get('description','')}")
 
     if not filtered_candidates:
         return None
 
-    selected = select_best_match(query, filtered_candidates, verbose=verbose)
+    # The matcher always judges against the user's food, not the loosened
+    # search query, so a broader search can't lead to a looser match.
+    selected = select_best_match(food_name, filtered_candidates, verbose=verbose)
     if selected is None:
         return None
 
     score, food = selected
     return _to_nutrition_data(food, confidence=score, verbose=verbose)
+
+
+def lookup_nutrition(query: str, verbose: bool = False, alternatives: Sequence[str] = ()) -> Optional[NutritionData]:
+    for search_query in search_queries(query, alternatives):
+        result = _lookup_once(search_query, query, verbose)
+        if result is not None:
+            return result
+    return None
 
 
 if __name__ == "__main__":

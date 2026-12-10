@@ -19,7 +19,7 @@ _executor = ThreadPoolExecutor(max_workers=MAX_PARALLEL_ITEMS, thread_name_prefi
 
 
 def _process_item(item: FoodItem, verbose: bool = False) -> CalculatedItem:
-    nutrition = lookup_nutrition(item.canonical_name, verbose=verbose)
+    nutrition = lookup_nutrition(item.canonical_name, verbose=verbose, alternatives=[item.raw_name])
 
     matched = MatchedItem(
         raw_name=item.raw_name,

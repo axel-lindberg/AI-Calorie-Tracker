@@ -55,3 +55,41 @@ def test_pre_filter_ranks_by_similarity_and_drops_incomplete():
     result = _pre_filter("egg whole raw", foods, limit_num=5)
 
     assert [food["fdcId"] for _, food in result] == [2, 1]
+
+
+# --- fallback searches -----------------------------------------------------
+
+from services import nutrition_lookup  # noqa: E402
+from services.nutrition_lookup import search_queries  # noqa: E402
+
+
+def test_search_queries_simplifies_and_dedupes():
+    assert search_queries("bread, whole wheat, toasted", ["Toast"]) == [
+        "bread, whole wheat, toasted", "bread, whole wheat", "bread"]
+    assert search_queries("banana", ["Banana", "a banana"]) == ["banana", "a banana"]
+
+
+def test_lookup_nutrition_retries_with_simpler_query_but_matches_original_name(monkeypatch):
+    searched, judged = [], []
+
+    def fake_search(q):
+        searched.append(q)
+        return [_food(COMPLETE, description="Egg, whole, raw", fdc_id=7)] if q == "egg" else []
+
+    def fake_select(name, candidates, verbose=False):
+        judged.append(name)
+        return candidates[0]
+
+    monkeypatch.setattr(nutrition_lookup, "_search_usda", fake_search)
+    monkeypatch.setattr(nutrition_lookup, "select_best_match", fake_select)
+
+    result = nutrition_lookup.lookup_nutrition("egg, whole, boiled")
+
+    assert result.fdc_id == 7
+    assert searched == ["egg, whole, boiled", "egg, whole", "egg"]
+    assert judged == ["egg, whole, boiled"]
+
+
+def test_lookup_nutrition_gives_up_after_all_attempts(monkeypatch):
+    monkeypatch.setattr(nutrition_lookup, "_search_usda", lambda q: [])
+    assert nutrition_lookup.lookup_nutrition("unobtainium, raw", alternatives=["x"]) is None

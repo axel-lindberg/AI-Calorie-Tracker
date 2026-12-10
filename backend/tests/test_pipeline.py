@@ -12,7 +12,7 @@ def _parsed(*names):
 
 @pytest.fixture
 def fake_services(monkeypatch):
-    def slow_lookup(name, verbose=False):
+    def slow_lookup(name, verbose=False, alternatives=()):
         time.sleep(0.2 if name != "b" else 0.3)  # "b" finishes last
         return None
 
@@ -36,7 +36,7 @@ def test_analyze_meal_no_items(fake_services):
 def test_analyze_meal_propagates_item_errors(monkeypatch):
     monkeypatch.setattr(pipeline, "parse_meal_text", lambda text: _parsed("x"))
 
-    def boom(name, verbose=False):
+    def boom(name, verbose=False, alternatives=()):
         raise RuntimeError("upstream down")
 
     monkeypatch.setattr(pipeline, "lookup_nutrition", boom)
