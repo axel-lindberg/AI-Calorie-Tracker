@@ -20,7 +20,11 @@ in free text. Extract every distinct food item mentioned, with:
 - quantity: a numeric quantity (estimate a sensible default if not stated, \
   e.g. "an egg" -> 1)
 - unit: the unit for that quantity (e.g. "large", "slice", "cup", "g"). \
-  If nothing sensible applies, use "serving".
+  If nothing sensible applies, use "serving". Always write the unit in \
+  English, translating non-English unit words without changing the amount \
+  (Swedish "kopp" -> "cup", "msk" -> "tbsp", "tsk" -> "tsp", "skiva" -> \
+  "slice", "st"/"styck" -> "piece", "glas" -> "glass"). Metric units \
+  stay as they are ("dl", "ml", "g").
 
 Do NOT convert or estimate units yourself - preserve the quantity and unit \
 exactly as the user stated them, in their original unit. For example, "2dl" \
