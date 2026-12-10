@@ -113,8 +113,8 @@ HEADLINE = [
     ("calories.mean_ape", "Meal kcal mean abs % error", "pct"),
     ("calories.within_10pct", "Meals within ±10% kcal", "pct"),
     ("calories.within_20pct", "Meals within ±20% kcal", "pct"),
-    ("latency_s.p50", "Latency p50 (s)", "num"),
-    ("latency_s.p95", "Latency p95 (s)", "num"),
+    ("latency_s.p50", "Latency p50 (s)", "sec"),
+    ("latency_s.p95", "Latency p95 (s)", "sec"),
     ("cost.llm_calls_per_meal", "LLM calls / meal", "num"),
     ("cost.usda_requests_per_meal", "USDA requests / meal", "num"),
     ("cost.usd_per_meal", "Cost / meal (USD)", "usd"),
@@ -128,6 +128,8 @@ def fmt(value, kind):
         return f"{value * 100:.1f}%"
     if kind == "usd":
         return f"${value:.5f}"
+    if kind == "sec":
+        return f"{value:.2f}" if value >= 0.1 else f"{value * 1000:.0f} ms"
     return f"{value:.2f}"
 
 
