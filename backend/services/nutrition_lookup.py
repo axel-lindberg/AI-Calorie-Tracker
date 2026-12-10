@@ -7,7 +7,7 @@ from typing import List, Optional, Tuple
 from urllib3.util.retry import Retry
 
 from config import USDA_API_KEY
-from models.schemas import NutritionData
+from models.schemas import NutritionData, Portion
 from services.ai_matcher import select_best_match
 
 BASE_URL = "https://api.nal.usda.gov/fdc/v1"
@@ -71,6 +71,40 @@ def _search_usda(query: str, page_size: int = 30) -> List[dict]:
     except requests.exceptions.RequestException as e:
         print(f"    -> USDA search failed: {e}")
         return []
+
+
+def _portion_label(portion: dict) -> str:
+    unit = (portion.get("measureUnit") or {}).get("name") or ""
+    if unit.lower() == "undetermined":
+        unit = ""
+    parts = [p for p in (unit, portion.get("modifier") or "") if p]
+    return " ".join(parts) or portion.get("portionDescription") or ""
+
+
+def get_portions(fdc_id: int) -> List[Portion]:
+    # USDA's household measures for one food ("1 large = 50 g"). Search
+    # results don't include them, so this is one extra, small request
+    # (nutrients=208 keeps the response to a few KB).
+    try:
+        response = _session.get(
+            f"{BASE_URL}/food/{fdc_id}",
+            params={"api_key": USDA_API_KEY, "format": "full", "nutrients": "208"},
+            timeout=10,
+        )
+        response.raise_for_status()
+        raw_portions = response.json().get("foodPortions") or []
+    except (requests.exceptions.RequestException, ValueError) as e:
+        print(f"    -> USDA portion lookup failed for {fdc_id}: {e}")
+        return []
+
+    portions = []
+    for p in raw_portions:
+        label = _portion_label(p).strip()
+        grams = p.get("gramWeight")
+        amount = p.get("amount") or 1.0
+        if label and grams and grams > 0 and amount > 0:
+            portions.append(Portion(label=label, amount=amount, grams=grams))
+    return portions
 
 
 def _extract_nutrient(food: dict, nutrient_key: str) -> Optional[float]:

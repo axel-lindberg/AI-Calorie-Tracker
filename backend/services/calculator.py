@@ -1,10 +1,20 @@
 # Convert a matched item's quantity/unit into grams, then scale its
 # per-100g nutrition data to the actual amount consumed.
+#
+# Grams are resolved in order of trustworthiness:
+#   1. weight units ("150 g", "8 oz") convert directly;
+#   2. USDA's own household measures for the matched food: a volume via the
+#      food's measured cup/tbsp weight, a count unit ("large", "slice") via
+#      the portion of that name - no LLM call;
+#   3. an LLM estimate that is shown USDA's portion list to anchor on;
+#   4. with no USDA portions at all, the original unanchored LLM estimate.
 
-from typing import Optional
+import re
+from typing import List, Optional
 
-from models.schemas import MatchedItem, CalculatedItem, GramEstimate, DensityEstimate
+from models.schemas import MatchedItem, CalculatedItem, GramEstimate, DensityEstimate, NutritionData, Portion
 from services.llm import parse_structured
+from services.nutrition_lookup import get_portions
 
 SYSTEM_PROMPT = """\
 You are estimating the weight, in grams, of a quantity of food.
@@ -17,6 +27,16 @@ typical real-world serving sizes.
 Be specific to the food: a "slice" of bread and a "slice" of pizza are not \
 the same weight, and a "cup" of leafy greens and a "cup" of rice are not \
 the same weight either.
+"""
+
+PORTION_SYSTEM_PROMPT = SYSTEM_PROMPT + """
+You are also given the USDA database's standard portion weights for this \
+exact food. Base your answer on them: pick the portion that matches what \
+the user described and multiply by the quantity. For a plain count with no \
+size ("2 eggs", "an apple", unit "piece"/"serving"/"whole"), use the \
+medium or standard single item; for eggs use "large". For a volume unit, \
+scale the listed cup/tbsp weights. Only fall back to general knowledge when \
+no listed portion fits.
 """
 
 # Units we can convert without an LLM call.
@@ -36,6 +56,7 @@ _DIRECT_GRAMS = {
     "pounds": 453.6,
 }
 
+# US customary sizes, matching the measures USDA portion weights use.
 _VOLUME_TO_ML = {
     "ml": 1.0,
     "milliliter": 1.0,
@@ -49,19 +70,23 @@ _VOLUME_TO_ML = {
     "l": 1000.0,
     "liter": 1000.0,
     "liters": 1000.0,
-    "tsp": 5.0,
-    "teaspoon": 5.0,
-    "teaspoons": 5.0,
-    "tbsp": 15.0,
-    "tablespoon": 15.0,
-    "tablespoons": 15.0,
-    "cup": 240.0,
-    "cups": 240.0,
-    "fl oz": 30.0,
-    "fl. oz": 30.0,
-    "fluid ounce": 30.0,
-    "fluid ounces": 30.0,
+    "tsp": 4.93,
+    "teaspoon": 4.93,
+    "teaspoons": 4.93,
+    "tbsp": 14.79,
+    "tablespoon": 14.79,
+    "tablespoons": 14.79,
+    "cup": 236.6,
+    "cups": 236.6,
+    "fl oz": 29.57,
+    "fl. oz": 29.57,
+    "fluid ounce": 29.57,
+    "fluid ounces": 29.57,
 }
+
+# Units that name no particular size, so no USDA portion "is" that unit.
+_GENERIC_UNITS = {"", "piece", "pieces", "serving", "servings", "whole", "item", "items",
+                  "unit", "units", "portion", "portions", "each", "pc", "pcs"}
 
 DENSITY_SYSTEM_PROMPT = """\
 You are estimating the density of a food, in grams per 100ml of volume.
@@ -80,16 +105,96 @@ def estimate_density_g_per_100ml(canonical_name: str) -> Optional[float]:
     return result.grams_per_100ml
 
 
-def estimate_grams(canonical_name: str, quantity: float, unit: str, verbose: bool = False) -> Optional[float]:
+def _first_word(label: str) -> str:
+    match = re.match(r"[a-z]+", label.lower())
+    return match.group(0) if match else ""
+
+
+def density_from_portions(portions: List[Portion]) -> Optional[float]:
+    """Grams per ml from a plain USDA volume measure ("cup", "tbsp", "cup (8 fl oz)").
+
+    Qualified measures ("cup, chopped", "cup, sliced") are skipped: their
+    weight depends on how the food was cut, so the LLM step weighs those up.
+    """
+    for unit in ("cup", "tbsp", "tablespoon", "tsp", "fl oz"):
+        for p in portions:
+            label = p.label.lower().strip()
+            if label == unit or label.startswith(unit + " ("):
+                return p.grams_per_unit / _VOLUME_TO_ML[unit]
+    return None
+
+
+def portion_for_unit(unit: str, portions: List[Portion]) -> Optional[Portion]:
+    """The USDA portion named by a size/count unit ("large", "slice", "can")."""
+    key = unit.strip().lower()
+    if key in _GENERIC_UNITS:
+        return None
+    candidates = {key, key[:-1] if key.endswith("s") else key}
+    hits = [p for p in portions if _first_word(p.label) in candidates]
+    if not hits:
+        return None
+    exact = [p for p in hits if p.label.lower() in candidates]
+    # Prefer the bare "slice" over "slice, thin"; ties keep USDA's order.
+    return (exact or sorted(hits, key=lambda p: len(p.label)))[0]
+
+
+def _format_portions(portions: List[Portion]) -> str:
+    return "\n".join(f"- {p.amount:g} {p.label} = {p.grams:g} g" for p in portions)
+
+
+def _llm_grams(canonical_name, quantity, unit, portions, matched_description, verbose) -> Optional[float]:
+    if portions:
+        prompt = (
+            f'Food: "{canonical_name}" (USDA: "{matched_description}")\n'
+            f'Quantity: {quantity}\nUnit: "{unit}"\n\n'
+            f"USDA standard portions for this food:\n{_format_portions(portions)}"
+        )
+        result = parse_structured(PORTION_SYSTEM_PROMPT, prompt, GramEstimate)
+    else:
+        result = parse_structured(
+            SYSTEM_PROMPT,
+            f'Food: "{canonical_name}"\nQuantity: {quantity}\nUnit: "{unit}"',
+            GramEstimate,
+        )
+
+    if result is None or result.grams <= 0:
+        if verbose:
+            print(f"    -> LLM gave no usable gram estimate for '{canonical_name}' ({quantity} {unit})")
+        return None
+
+    if verbose:
+        print(f"    -> estimated {result.grams:.1f}g for '{canonical_name}' ({quantity} {unit}): {result.reasoning}")
+    return result.grams
+
+
+def estimate_grams(
+    canonical_name: str,
+    quantity: float,
+    unit: str,
+    verbose: bool = False,
+    nutrition: Optional[NutritionData] = None,
+) -> Optional[float]:
     unit_key = unit.strip().lower()
 
     direct_factor = _DIRECT_GRAMS.get(unit_key)
     if direct_factor is not None:
         return quantity * direct_factor
 
+    portions = get_portions(nutrition.fdc_id) if nutrition is not None else []
+    matched_description = nutrition.matched_description if nutrition is not None else canonical_name
+
     volume_factor = _VOLUME_TO_ML.get(unit_key)
     if volume_factor is not None:
         total_ml = quantity * volume_factor
+        density = density_from_portions(portions)
+        if density is not None:
+            grams = total_ml * density
+            if verbose:
+                print(f"    -> {total_ml:.0f}ml @ USDA {density * 100:.0f}g/100ml = {grams:.1f}g")
+            return grams
+        if portions:
+            return _llm_grams(canonical_name, quantity, unit, portions, matched_description, verbose)
+
         density = estimate_density_g_per_100ml(canonical_name)
         if density is None:
             if verbose:
@@ -100,21 +205,14 @@ def estimate_grams(canonical_name: str, quantity: float, unit: str, verbose: boo
             print(f"    -> {total_ml:.0f}ml @ {density:.0f}g/100ml = {grams:.1f}g for '{canonical_name}'")
         return grams
 
-    result = parse_structured(
-        SYSTEM_PROMPT,
-        f'Food: "{canonical_name}"\nQuantity: {quantity}\nUnit: "{unit}"',
-        GramEstimate,
-    )
-
-    if result is None or result.grams <= 0:
+    portion = portion_for_unit(unit, portions)
+    if portion is not None:
+        grams = quantity * portion.grams_per_unit
         if verbose:
-            print(f"    -> LLM gave no usable gram estimate for '{canonical_name}' ({quantity} {unit})")
-        return None
+            print(f"    -> {quantity:g} x USDA '{portion.label}' ({portion.grams_per_unit:g} g) = {grams:.1f}g")
+        return grams
 
-    if verbose:
-        print(f"    -> estimated {result.grams:.1f}g for '{canonical_name}' ({quantity} {unit}): {result.reasoning}")
-
-    return result.grams
+    return _llm_grams(canonical_name, quantity, unit, portions, matched_description, verbose)
 
 
 def calculate_item(item: MatchedItem, verbose: bool = False) -> CalculatedItem:
@@ -128,7 +226,9 @@ def calculate_item(item: MatchedItem, verbose: bool = False) -> CalculatedItem:
     if item.nutrition is None:
         return CalculatedItem(**base)
 
-    grams = estimate_grams(item.canonical_name, item.quantity, item.unit, verbose=verbose)
+    grams = estimate_grams(
+        item.canonical_name, item.quantity, item.unit, verbose=verbose, nutrition=item.nutrition
+    )
     if grams is None:
         return CalculatedItem(**base, nutrition=item.nutrition)
 

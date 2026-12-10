@@ -49,6 +49,17 @@ class NutritionData(BaseModel):
     fat_g_per_100g: float
 
 
+class Portion(BaseModel):
+    # One USDA household measure for a food, e.g. "large" -> 50 g.
+    label: str  # e.g. "large", "cup, chopped", "slice"
+    amount: float  # how many of `label` the weight refers to (usually 1)
+    grams: float
+
+    @property
+    def grams_per_unit(self) -> float:
+        return self.grams / self.amount
+
+
 class MatchedItem(BaseModel):
     raw_name: str  # input from user
     canonical_name: str  # canonical form of user input
