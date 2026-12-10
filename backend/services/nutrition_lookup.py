@@ -2,13 +2,32 @@
 
 import requests
 from rapidfuzz import fuzz, utils
-from typing import List, Optional, Tuple
+from requests.adapters import HTTPAdapter
+from typing import List, Optional, Sequence, Tuple
+from urllib3.util.retry import Retry
 
 from config import USDA_API_KEY
-from models.schemas import NutritionData
+from models.schemas import NutritionData, Portion
+from services.cache import ttl_cache
 from services.ai_matcher import select_best_match
 
 BASE_URL = "https://api.nal.usda.gov/fdc/v1"
+
+# One pooled session: reuses TLS connections across lookups (and threads)
+# and retries transient USDA failures (rate limits, 5xx) with backoff.
+_session = requests.Session()
+_session.mount(
+    "https://",
+    HTTPAdapter(
+        pool_maxsize=16,
+        max_retries=Retry(
+            total=2,
+            backoff_factor=0.5,
+            status_forcelist=(429, 500, 502, 503, 504),
+            allowed_methods=("GET", "POST"),
+        ),
+    ),
+)
 
 NUTRIENT_NAMES = {
     "calories": ["Energy", "Energy (Atwater General Factors)", "Energy (Atwater Specific Factors)"],
@@ -29,29 +48,77 @@ NUTRIENT_UNITS = {
 
 
 # Raise page_size to consider more USDA results per search.
+@ttl_cache(maxsize=2048)
+def _fetch_search(query: str, page_size: int = 30) -> List[dict]:
+    # Raises on any failure, so failures are never cached.
+    response = _session.get(
+        f"{BASE_URL}/foods/search",
+        params={
+            "api_key": USDA_API_KEY,
+            "query": query,
+            "pageSize": page_size,
+            "dataType": ["Foundation", "SR Legacy"],
+        },
+        timeout=10,
+    )
+    response.raise_for_status()
+
+    content_type = response.headers.get("content-type", "")
+    if "application/json" not in content_type:
+        raise requests.exceptions.RequestException(
+            f"unexpected content-type '{content_type}' (likely an outage)"
+        )
+
+    return response.json().get("foods", [])
+
+
 def _search_usda(query: str, page_size: int = 30) -> List[dict]:
     try:
-        response = requests.get(
-            f"{BASE_URL}/foods/search",
-            params={
-                "api_key": USDA_API_KEY,
-                "query": query,
-                "pageSize": page_size,
-                "dataType": ["Foundation", "SR Legacy"],
-            },
-            timeout=10,
-        )
-        response.raise_for_status()
+        return _fetch_search(query, page_size)
+    except (requests.exceptions.RequestException, ValueError) as e:
+        print(f"    -> USDA search failed, treating as no results: {e}")
+        return []
 
-        content_type = response.headers.get("content-type", "")
-        if "application/json" not in content_type:
-            print(f"    -> USDA returned unexpected content-type '{content_type}' (likely an outage), treating as no results")
-            return []
 
-        return response.json().get("foods", [])
+def _portion_label(portion: dict) -> str:
+    unit = (portion.get("measureUnit") or {}).get("name") or ""
+    if unit.lower() == "undetermined":
+        unit = ""
+    parts = [p for p in (unit, portion.get("modifier") or "") if p]
+    return " ".join(parts) or portion.get("portionDescription") or ""
 
-    except requests.exceptions.RequestException as e:
-        print(f"    -> USDA search failed: {e}")
+
+@ttl_cache(maxsize=2048)
+def _fetch_portions(fdc_id: int) -> List[Portion]:
+    # USDA's household measures for one food ("1 large = 50 g"). Search
+    # results don't include them, so this is one extra, small request
+    # (nutrients=208 keeps the response to a few KB). Raises on failure.
+    response = _session.get(
+        f"{BASE_URL}/food/{fdc_id}",
+        params={"api_key": USDA_API_KEY, "format": "full", "nutrients": "208"},
+        timeout=10,
+    )
+    response.raise_for_status()
+
+    portions = []
+    for p in response.json().get("foodPortions") or []:
+        label = _portion_label(p).strip()
+        grams = p.get("gramWeight")
+        amount = p.get("amount") or 1.0
+        # RACC is a labelling reference serving, not a household measure;
+        # it was misread as "one item" (10 grapes -> 10 x 140 g), so skip it.
+        if label.upper() == "RACC":
+            continue
+        if label and grams and grams > 0 and amount > 0:
+            portions.append(Portion(label=label, amount=amount, grams=grams))
+    return portions
+
+
+def get_portions(fdc_id: int) -> List[Portion]:
+    try:
+        return _fetch_portions(fdc_id)
+    except (requests.exceptions.RequestException, ValueError) as e:
+        print(f"    -> USDA portion lookup failed for {fdc_id}: {e}")
         return []
 
 
@@ -119,26 +186,64 @@ def _pre_filter(query: str, foods: List[dict], limit_num: int) -> List[Tuple[flo
     return with_nutrients[:limit_num]
 
 
-def lookup_nutrition(query: str, verbose: bool = False) -> Optional[NutritionData]:
-    candidates = _search_usda(query)
+MAX_SEARCH_ATTEMPTS = 3
+
+
+def search_queries(query: str, alternatives: Sequence[str] = ()) -> List[str]:
+    """Queries to try in order: the canonical name, a shorter form, then alternatives.
+
+    USDA's search is keyword-based, so an over-specific canonical name
+    ("bread, whole wheat, toasted, buttered") can miss foods a simpler query
+    finds ("bread, whole wheat").
+    """
+    variants = [query]
+    segments = [s.strip() for s in query.split(",") if s.strip()]
+    if len(segments) > 2:
+        variants.append(", ".join(segments[:2]))
+    if len(segments) > 1:
+        variants.append(segments[0])
+    variants.extend(alternatives)
+
+    unique, seen = [], set()
+    for v in variants:
+        key = v.strip().lower()
+        if key and key not in seen:
+            seen.add(key)
+            unique.append(v.strip())
+    return unique[:MAX_SEARCH_ATTEMPTS]
+
+
+def _lookup_once(search_query: str, food_name: str, verbose: bool) -> Optional[NutritionData]:
+    candidates = _search_usda(search_query)
     if not candidates:
         return None
 
-    filtered_candidates = _pre_filter(query, candidates, 15)
+    filtered_candidates = _pre_filter(search_query, candidates, 15)
 
     if verbose:
+        print(f"  search '{search_query}':")
         for score, food in filtered_candidates:
             print(f"{score:5.1f} | {food.get('description','')}")
 
     if not filtered_candidates:
         return None
 
-    selected = select_best_match(query, filtered_candidates, verbose=verbose)
+    # The matcher always judges against the user's food, not the loosened
+    # search query, so a broader search can't lead to a looser match.
+    selected = select_best_match(food_name, filtered_candidates, verbose=verbose)
     if selected is None:
         return None
 
     score, food = selected
     return _to_nutrition_data(food, confidence=score, verbose=verbose)
+
+
+def lookup_nutrition(query: str, verbose: bool = False, alternatives: Sequence[str] = ()) -> Optional[NutritionData]:
+    for search_query in search_queries(query, alternatives):
+        result = _lookup_once(search_query, query, verbose)
+        if result is not None:
+            return result
+    return None
 
 
 if __name__ == "__main__":

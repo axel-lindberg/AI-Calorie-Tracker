@@ -2,9 +2,8 @@
 
 import json
 
-from config import OPENAI_MODEL
 from models.schemas import ParsedMeal
-from services.llm import client
+from services.llm import parse_structured
 
 SYSTEM_PROMPT = """\
 You are a nutrition-logging assistant. The user will describe what they ate \
@@ -13,11 +12,19 @@ in free text. Extract every distinct food item mentioned, with:
 - raw_name: the food as the user described it
 - canonical_name: a generic, brand-free name suitable for searching a \
   nutrition database (e.g. "toast" -> "bread, white, toasted", \
-  "a coke" -> "cola, carbonated beverage")
+  "a coke" -> "cola, carbonated beverage"). Include the preparation state \
+  when it changes the nutrition per gram: grains, pasta, rice and legumes \
+  eaten as a dish are cooked ("a cup of rice" -> "rice, white, cooked", \
+  "spaghetti" -> "pasta, cooked"), but keep them dry when the user \
+  measures the dry product ("1 dl oats" for porridge -> "oats, dry").
 - quantity: a numeric quantity (estimate a sensible default if not stated, \
   e.g. "an egg" -> 1)
 - unit: the unit for that quantity (e.g. "large", "slice", "cup", "g"). \
-  If nothing sensible applies, use "serving".
+  If nothing sensible applies, use "serving". Always write the unit in \
+  English, translating non-English unit words without changing the amount \
+  (Swedish "kopp" -> "cup", "msk" -> "tbsp", "tsk" -> "tsp", "skiva" -> \
+  "slice", "st"/"styck" -> "piece", "glas" -> "glass"). Metric units \
+  stay as they are ("dl", "ml", "g").
 
 Do NOT convert or estimate units yourself - preserve the quantity and unit \
 exactly as the user stated them, in their original unit. For example, "2dl" \
@@ -30,19 +37,12 @@ Only extract actual food/drink items. Ignore filler words.
 
 
 def parse_meal_text(text: str) -> ParsedMeal:
-    completion = client.beta.chat.completions.parse(
-        model=OPENAI_MODEL,
-        messages=[
-            {"role": "system", "content": SYSTEM_PROMPT},
-            {"role": "user", "content": text},
-        ],
-        response_format=ParsedMeal,
-    )
-
-    parsed = completion.choices[0].message.parsed
+    parsed = parse_structured(SYSTEM_PROMPT, text, ParsedMeal)
 
     if parsed is None:
-        raise ValueError("Model did not return a parseable result.")
+        # A refusal (e.g. for text that isn't about food) - treat as no items
+        # so the API answers 422 rather than crashing with a 500.
+        return ParsedMeal(items=[])
 
     return parsed
 
