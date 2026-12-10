@@ -45,16 +45,7 @@ def ttl_cache(maxsize: int = 2048, ttl_seconds: float = 24 * 3600):
                 entries.clear()
                 stats.update(hits=0, misses=0)
 
-        def cache_set(args: tuple, value) -> None:
-            # Store a value fetched some other way (e.g. a batch request).
-            with lock:
-                entries[args] = (value, time.monotonic() + ttl_seconds)
-                entries.move_to_end(args)
-                while len(entries) > maxsize:
-                    entries.popitem(last=False)
-
         wrapper.cache_clear = cache_clear
-        wrapper.cache_set = cache_set
         wrapper.cache_stats = lambda: dict(stats, size=len(entries))
         _registry.append(wrapper)
         return wrapper

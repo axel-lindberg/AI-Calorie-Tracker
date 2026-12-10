@@ -1,7 +1,5 @@
 # Given a food name, find real nutrition data for it via USDA FoodData Central.
 
-from concurrent.futures import ThreadPoolExecutor, TimeoutError as FutureTimeout
-
 import requests
 from rapidfuzz import fuzz, utils
 from requests.adapters import HTTPAdapter
@@ -90,21 +88,6 @@ def _portion_label(portion: dict) -> str:
     return " ".join(parts) or portion.get("portionDescription") or ""
 
 
-def _parse_portions(raw_portions: List[dict]) -> List[Portion]:
-    portions = []
-    for p in raw_portions or []:
-        label = _portion_label(p).strip()
-        grams = p.get("gramWeight")
-        amount = p.get("amount") or 1.0
-        # RACC is a labelling reference serving, not a household measure;
-        # it was misread as "one item" (10 grapes -> 10 x 140 g), so skip it.
-        if label.upper() == "RACC":
-            continue
-        if label and grams and grams > 0 and amount > 0:
-            portions.append(Portion(label=label, amount=amount, grams=grams))
-    return portions
-
-
 @ttl_cache(maxsize=2048)
 def _fetch_portions(fdc_id: int) -> List[Portion]:
     # USDA's household measures for one food ("1 large = 50 g"). Search
@@ -116,30 +99,19 @@ def _fetch_portions(fdc_id: int) -> List[Portion]:
         timeout=10,
     )
     response.raise_for_status()
-    return _parse_portions(response.json().get("foodPortions"))
 
-
-# Portions are needed right after matching. Fetching them for the top
-# candidates in one batch request while the LLM matcher runs hides that
-# round trip; the matcher almost always picks a highly ranked candidate.
-PREFETCH_PORTIONS_TOP_N = 8
-_prefetch_executor = ThreadPoolExecutor(max_workers=8, thread_name_prefix="portion-prefetch")
-
-
-def _prefetch_portions(fdc_ids: List[int]) -> None:
-    try:
-        response = _session.post(
-            f"{BASE_URL}/foods",
-            params={"api_key": USDA_API_KEY},
-            json={"fdcIds": fdc_ids, "format": "full", "nutrients": [208]},
-            timeout=10,
-        )
-        response.raise_for_status()
-        for food in response.json():
-            _fetch_portions.cache_set((food["fdcId"],), _parse_portions(food.get("foodPortions")))
-    except (requests.exceptions.RequestException, ValueError, KeyError, TypeError) as e:
-        # Not fatal: get_portions() fetches the chosen food on its own.
-        print(f"    -> USDA portion prefetch failed: {e}")
+    portions = []
+    for p in response.json().get("foodPortions") or []:
+        label = _portion_label(p).strip()
+        grams = p.get("gramWeight")
+        amount = p.get("amount") or 1.0
+        # RACC is a labelling reference serving, not a household measure;
+        # it was misread as "one item" (10 grapes -> 10 x 140 g), so skip it.
+        if label.upper() == "RACC":
+            continue
+        if label and grams and grams > 0 and amount > 0:
+            portions.append(Portion(label=label, amount=amount, grams=grams))
+    return portions
 
 
 def get_portions(fdc_id: int) -> List[Portion]:
@@ -258,16 +230,9 @@ def _lookup_once(search_query: str, food_name: str, verbose: bool) -> Optional[N
 
     # The matcher always judges against the user's food, not the loosened
     # search query, so a broader search can't lead to a looser match.
-    prefetch = _prefetch_executor.submit(
-        _prefetch_portions, [food["fdcId"] for _, food in filtered_candidates[:PREFETCH_PORTIONS_TOP_N]]
-    )
     selected = select_best_match(food_name, filtered_candidates, verbose=verbose)
     if selected is None:
         return None
-    try:
-        prefetch.result(timeout=5)  # usually already done
-    except FutureTimeout:
-        pass
 
     score, food = selected
     return _to_nutrition_data(food, confidence=score, verbose=verbose)

@@ -59,40 +59,8 @@ def test_pre_filter_ranks_by_similarity_and_drops_incomplete():
 
 # --- fallback searches -----------------------------------------------------
 
-import pytest  # noqa: E402
-
 from services import nutrition_lookup  # noqa: E402
 from services.nutrition_lookup import search_queries  # noqa: E402
-
-
-@pytest.fixture(autouse=True)
-def no_network_prefetch(monkeypatch):
-    monkeypatch.setattr(nutrition_lookup, "_prefetch_portions", lambda ids: None)
-
-
-def test_prefetch_fills_portion_cache_without_racc(monkeypatch):
-    monkeypatch.undo()  # use the real prefetch, with a fake HTTP response
-
-    class FakeResponse:
-        def raise_for_status(self):
-            pass
-
-        def json(self):
-            return [{"fdcId": 5, "foodPortions": [
-                {"amount": 1, "modifier": "large", "measureUnit": {"name": "undetermined"}, "gramWeight": 50},
-                {"amount": 1, "measureUnit": {"name": "RACC"}, "gramWeight": 140},
-            ]}]
-
-    monkeypatch.setattr(nutrition_lookup._session, "post", lambda *a, **kw: FakeResponse())
-    nutrition_lookup._fetch_portions.cache_clear()
-    nutrition_lookup._prefetch_portions([5])
-
-    def no_request(*a, **kw):
-        raise AssertionError("portions should come from the cache")
-
-    monkeypatch.setattr(nutrition_lookup._session, "get", no_request)
-    portions = nutrition_lookup.get_portions(5)
-    assert [(p.label, p.grams) for p in portions] == [("large", 50)]
 
 
 def test_search_queries_simplifies_and_dedupes():
