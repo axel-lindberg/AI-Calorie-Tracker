@@ -12,8 +12,11 @@ from dataclasses import dataclass, field
 import requests
 from openai.resources.chat.completions.completions import Completions
 
-# USD per 1M tokens (input, output). Used only for cost reporting.
+# USD per 1M tokens (input, output), list prices as of Dec 2026. Used only
+# for cost reporting.
 PRICES = {
+    "gpt-5.4-mini": (0.75, 4.50),
+    "gpt-5.4-nano": (0.20, 1.25),
     "gpt-4o-mini": (0.15, 0.60),
     "gpt-4.1-mini": (0.40, 1.60),
     "gpt-4.1-nano": (0.10, 0.40),

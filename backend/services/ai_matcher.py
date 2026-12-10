@@ -11,11 +11,21 @@ database. You will be given the food the user mentioned and a list of \
 candidate database entries, each identified by its fdcId.
 
 Select the candidate that is genuinely the same food as what the user \
-described. Differences in cooking method (raw vs cooked), cut, or minor \
-descriptive detail are acceptable to match. A different food entirely - \
-for example a sausage/processed product when the user meant a plain cut \
-of meat, or an unrelated ingredient that just has a similar name - must \
-NOT be selected.
+described. Differences in cut, brand-free variety, or minor descriptive \
+detail are acceptable. A different food entirely - for example a \
+sausage/processed product when the user meant a plain cut of meat, or an \
+unrelated ingredient that just has a similar name - must NOT be selected.
+
+Preparation state matters when it changes calories per gram a lot:
+- Grains, pasta, rice, oats, legumes and cereals absorb water when cooked. \
+If the user means them cooked or eaten as a dish ("a cup of rice", \
+"spaghetti", "lentils"), choose a cooked entry; choose dry/uncooked only \
+when the user clearly means the dry product ("1 dl oats" for porridge, \
+"dry pasta"). Never pick flour, bran or a mix for the plain food.
+- Prefer a candidate in the same state as the user's food (cooked vs raw, \
+fresh vs dried, prepared vs dough/mix). Among equally good candidates, \
+prefer the plain, generic entry over branded, fortified or reduced-fat ones \
+unless the user asked for that.
 
 If none of the candidates are genuinely the same food, return null for \
 selected_fdc_id.
