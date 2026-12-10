@@ -5,15 +5,17 @@ An AI-powered nutrition tracking system that converts natural-language meal desc
 ## How it works
 
 1. **Parse**: an LLM splits free text ("two eggs and a slice of toast") into food items, each with a quantity and unit.
-2. **Look up**: each item is searched in USDA FoodData Central. Results are pre-filtered with RapidFuzz, then an LLM picks the candidate that is actually the same food, or rejects them all.
-3. **Calculate**: the quantity is converted to grams (directly for weight units, via an estimated density for volume units, otherwise by LLM estimate) and the per-100 g nutrient values are scaled to match.
+2. **Look up**: items are processed concurrently. Each is searched in USDA FoodData Central, results are pre-filtered with RapidFuzz, then an LLM picks the candidate that is actually the same food (in the same preparation state) or rejects them all. If nothing fits, the search is retried with simpler queries.
+3. **Calculate**: the quantity is converted to grams: weight units directly; volumes and named sizes ("large", "slice", "can") with the matched food's USDA portion weights; otherwise by an LLM estimate anchored on those portions. The per-100 g nutrient values are then scaled to match.
 4. **Store**: the meal and its items are saved in PostgreSQL, and the frontend shows today's log and totals.
+
+USDA responses and LLM answers (temperature 0) are cached in memory, so foods that are logged often come back almost instantly.
 
 ## Tech stack
 
 | Layer | Technology |
 |---|---|
-| Meal parsing & food matching | OpenAI API (`gpt-4o-mini`), structured outputs via Pydantic |
+| Meal parsing & food matching | OpenAI API (`gpt-4o-mini` by default, set with `OPENAI_MODEL`), structured outputs via Pydantic |
 | Nutrition data | USDA FoodData Central API |
 | Fuzzy pre-filtering | RapidFuzz |
 | Backend API | FastAPI, Uvicorn |
@@ -88,6 +90,16 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
+CI (GitHub Actions) runs these tests and the frontend build on every pull request.
+
+### Evaluation
+
+`backend/eval/` holds a labelled dataset of 78 meals and a harness that measures parsing, matching, gram and calorie accuracy, plus latency and cost, against the real APIs. See [backend/eval/README.md](backend/eval/README.md).
+
+```bash
+python -m eval.run_eval --split dev --runs 3 --label my-change -v
+```
+
 Each pipeline stage can also be tried interactively from `backend/`:
 
 ```bash
@@ -103,8 +115,9 @@ python -m services.calculator          # gram estimation only
 backend/
   main.py            FastAPI app and routes
   config.py          Environment configuration
-  pipeline.py        Interactive CLI for the full pipeline
-  services/          Parsing, USDA lookup, matching and gram calculation
+  pipeline.py        The full pipeline (used by the API; also an interactive CLI)
+  services/          Parsing, USDA lookup, matching, gram calculation, caching
+  eval/              Labelled dataset and evaluation harness
   models/schemas.py  Pydantic models shared across the pipeline
   db/                Schema and database access
   tests/             Unit tests
