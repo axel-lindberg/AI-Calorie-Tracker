@@ -1,0 +1,4219 @@
+{
+  "version": 1,
+  "meals": [
+    {
+      "id": "d01",
+      "split": "dev",
+      "text": "2 large eggs and a slice of white toast with butter",
+      "items": [
+        {
+          "raw": "eggs",
+          "food": "egg",
+          "quantity": 2,
+          "unit": "large",
+          "grams": 100,
+          "grams_source": "USDA: 1 large = 50 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 171287,
+          "ref_description": "Egg, whole, raw, fresh",
+          "match_include": [
+            "egg"
+          ],
+          "match_exclude": [
+            "duck",
+            "goose",
+            "quail",
+            "turkey",
+            "egg, white",
+            "yolk",
+            "dried",
+            "substitute",
+            "nog"
+          ],
+          "calories": 143.0,
+          "protein_g": 12.6,
+          "carbs_g": 0.7,
+          "fat_g": 9.5
+        },
+        {
+          "raw": "toast",
+          "food": "toast_white",
+          "quantity": 1,
+          "unit": "slice",
+          "grams": 22,
+          "grams_source": "USDA: 1 slice toasted = 22 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 174925,
+          "ref_description": "Bread, white, commercially prepared, toasted",
+          "match_include": [
+            "bread",
+            "white"
+          ],
+          "match_exclude": [],
+          "calories": 63.8,
+          "protein_g": 2.0,
+          "carbs_g": 12.0,
+          "fat_g": 0.9
+        },
+        {
+          "raw": "butter",
+          "food": "butter",
+          "quantity": null,
+          "unit": null,
+          "grams": 5,
+          "grams_source": "USDA: 1 pat = 5 g",
+          "vague": true,
+          "aliases": [],
+          "ref_fdc_id": 173410,
+          "ref_description": "Butter, salted",
+          "match_include": [
+            "butter"
+          ],
+          "match_exclude": [
+            "peanut",
+            "almond",
+            "apple",
+            "oil",
+            "cashew",
+            "cookie",
+            "bean",
+            "light"
+          ],
+          "calories": 35.9,
+          "protein_g": 0.0,
+          "carbs_g": 0.0,
+          "fat_g": 4.1
+        }
+      ]
+    },
+    {
+      "id": "d02",
+      "split": "dev",
+      "text": "a medium banana",
+      "items": [
+        {
+          "raw": "banana",
+          "food": "banana",
+          "quantity": 1,
+          "unit": "medium",
+          "grams": 118,
+          "grams_source": "USDA: 1 medium = 118 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 173944,
+          "ref_description": "Bananas, raw",
+          "match_include": [
+            "banana"
+          ],
+          "match_exclude": [
+            "pepper",
+            "dehydrated",
+            "powder",
+            "chips",
+            "bread",
+            "babyfood",
+            "plantain"
+          ],
+          "calories": 105.0,
+          "protein_g": 1.3,
+          "carbs_g": 27.0,
+          "fat_g": 0.4
+        }
+      ]
+    },
+    {
+      "id": "d03",
+      "split": "dev",
+      "text": "150g grilled chicken breast with 200 g cooked white rice",
+      "items": [
+        {
+          "raw": "chicken breast",
+          "food": "chicken_breast",
+          "quantity": 150,
+          "unit": "g",
+          "grams": 150,
+          "grams_source": "stated",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 171477,
+          "ref_description": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+          "match_include": [
+            "chicken",
+            "breast"
+          ],
+          "match_exclude": [
+            "fried",
+            "batter",
+            "nugget",
+            "patty",
+            "sandwich"
+          ],
+          "calories": 247.5,
+          "protein_g": 46.5,
+          "carbs_g": 0.0,
+          "fat_g": 5.4
+        },
+        {
+          "raw": "rice",
+          "food": "rice_white",
+          "quantity": 200,
+          "unit": "g",
+          "grams": 200,
+          "grams_source": "stated",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 168878,
+          "ref_description": "Rice, white, long-grain, regular, enriched, cooked",
+          "match_include": [
+            "rice",
+            "white",
+            "cooked"
+          ],
+          "match_exclude": [
+            "flour",
+            "cake",
+            "noodle",
+            "pudding"
+          ],
+          "calories": 260.0,
+          "protein_g": 5.4,
+          "carbs_g": 56.3,
+          "fat_g": 0.6
+        }
+      ]
+    },
+    {
+      "id": "d04",
+      "split": "dev",
+      "text": "oatmeal made with 1 dl oats and 2 dl milk",
+      "items": [
+        {
+          "raw": "oats",
+          "food": "oats",
+          "quantity": 1,
+          "unit": "dl",
+          "grams": 34.2,
+          "grams_source": "USDA: 1 cup = 81 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 173904,
+          "ref_description": "Cereals, oats, regular and quick, not fortified, dry",
+          "match_include": [
+            "oat"
+          ],
+          "match_exclude": [
+            "bran",
+            "roll",
+            "cookie",
+            "bar",
+            "flour",
+            "babyfood"
+          ],
+          "calories": 129.6,
+          "protein_g": 4.5,
+          "carbs_g": 23.2,
+          "fat_g": 2.2
+        },
+        {
+          "raw": "milk",
+          "food": "milk",
+          "quantity": 2,
+          "unit": "dl",
+          "grams": 206.3,
+          "grams_source": "USDA: 1 cup = 244 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 171265,
+          "ref_description": "Milk, whole, 3.25% milkfat, with added vitamin D",
+          "match_include": [
+            "milk"
+          ],
+          "match_exclude": [
+            "dry",
+            "evaporated",
+            "condensed",
+            "chocolate",
+            "cheese",
+            "yogurt",
+            "human",
+            "goat",
+            "soy",
+            "almond",
+            "rice",
+            "coconut",
+            "buttermilk",
+            "babyfood"
+          ],
+          "calories": 125.8,
+          "protein_g": 6.5,
+          "carbs_g": 9.9,
+          "fat_g": 6.7
+        }
+      ]
+    },
+    {
+      "id": "d05",
+      "split": "dev",
+      "text": "an apple and a tablespoon of peanut butter",
+      "items": [
+        {
+          "raw": "apple",
+          "food": "apple",
+          "quantity": 1,
+          "unit": "medium",
+          "grams": 182,
+          "grams_source": "USDA: 1 medium = 182 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 171688,
+          "ref_description": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",
+          "match_include": [
+            "apple"
+          ],
+          "match_exclude": [
+            "juice",
+            "sauce",
+            "dried",
+            "pie",
+            "chips",
+            "dehydrated",
+            "croissant"
+          ],
+          "calories": 94.6,
+          "protein_g": 0.5,
+          "carbs_g": 25.1,
+          "fat_g": 0.3
+        },
+        {
+          "raw": "peanut butter",
+          "food": "peanut_butter",
+          "quantity": 1,
+          "unit": "tbsp",
+          "grams": 16,
+          "grams_source": "USDA: 2 tbsp = 32 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 174266,
+          "ref_description": "Peanut butter, smooth style, with salt (Includes foods for USDA's Food Distribution Program)",
+          "match_include": [
+            "peanut butter"
+          ],
+          "match_exclude": [
+            "candies",
+            "cookie",
+            "cracker",
+            "sandwich"
+          ],
+          "calories": 95.7,
+          "protein_g": 3.6,
+          "carbs_g": 3.6,
+          "fat_g": 8.2
+        }
+      ]
+    },
+    {
+      "id": "d06",
+      "split": "dev",
+      "text": "two slices of whole wheat bread with 2 slices of ham and a slice of cheddar",
+      "items": [
+        {
+          "raw": "whole wheat bread",
+          "food": "bread_ww",
+          "quantity": 2,
+          "unit": "slice",
+          "grams": 64,
+          "grams_source": "USDA: 1 slice = 32 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 172688,
+          "ref_description": "Bread, whole-wheat, commercially prepared",
+          "match_include": [
+            "bread",
+            "whole"
+          ],
+          "match_exclude": [
+            "naan",
+            "paratha",
+            "chapati",
+            "crumbs"
+          ],
+          "calories": 161.3,
+          "protein_g": 8.0,
+          "carbs_g": 27.3,
+          "fat_g": 2.2
+        },
+        {
+          "raw": "ham",
+          "food": "ham",
+          "quantity": 2,
+          "unit": "slice",
+          "grams": 56,
+          "grams_source": "USDA: 1 slice = 28 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 173864,
+          "ref_description": "Ham, sliced, regular (approximately 11% fat)",
+          "match_include": [
+            "ham"
+          ],
+          "match_exclude": [
+            "turkey",
+            "burger",
+            "sandwich",
+            "salad",
+            "spread",
+            "croissant"
+          ],
+          "calories": 91.8,
+          "protein_g": 9.3,
+          "carbs_g": 2.0,
+          "fat_g": 4.9
+        },
+        {
+          "raw": "cheddar",
+          "food": "cheddar_slice",
+          "quantity": 1,
+          "unit": "slice",
+          "grams": 21,
+          "grams_source": "USDA: 1 slice (3/4 oz) = 21 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 170899,
+          "ref_description": "Cheese, cheddar, sharp, sliced",
+          "match_include": [
+            "cheddar"
+          ],
+          "match_exclude": [
+            "imitation",
+            "nonfat",
+            "fat free",
+            "low fat",
+            "soup",
+            "cracker"
+          ],
+          "calories": 86.1,
+          "protein_g": 5.1,
+          "carbs_g": 0.4,
+          "fat_g": 7.1
+        }
+      ]
+    },
+    {
+      "id": "d07",
+      "split": "dev",
+      "text": "a cup of black coffee",
+      "items": [
+        {
+          "raw": "coffee",
+          "food": "coffee",
+          "quantity": 1,
+          "unit": "cup",
+          "grams": 237,
+          "grams_source": "USDA: 1 cup (8 fl oz) = 237 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 171890,
+          "ref_description": "Beverages, coffee, brewed, prepared with tap water",
+          "match_include": [
+            "coffee"
+          ],
+          "match_exclude": [
+            "instant",
+            "creamer",
+            "liqueur",
+            "substitute"
+          ],
+          "calories": 2.4,
+          "protein_g": 0.3,
+          "carbs_g": 0.0,
+          "fat_g": 0.0
+        }
+      ]
+    },
+    {
+      "id": "d08",
+      "split": "dev",
+      "text": "greek yogurt 170g with 50 grams of blueberries and a teaspoon of honey",
+      "items": [
+        {
+          "raw": "greek yogurt",
+          "food": "greek_yogurt",
+          "quantity": 170,
+          "unit": "g",
+          "grams": 170,
+          "grams_source": "stated",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 330137,
+          "ref_description": "Yogurt, Greek, plain, nonfat",
+          "match_include": [
+            "yogurt",
+            "greek"
+          ],
+          "match_exclude": [
+            "strawberry",
+            "vanilla",
+            "flavor",
+            "blueberry",
+            "honey",
+            "frozen"
+          ],
+          "calories": 103.7,
+          "protein_g": 17.5,
+          "carbs_g": 6.2,
+          "fat_g": 0.6
+        },
+        {
+          "raw": "blueberries",
+          "food": "blueberries",
+          "quantity": 50,
+          "unit": "g",
+          "grams": 50,
+          "grams_source": "stated",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 171711,
+          "ref_description": "Blueberries, raw",
+          "match_include": [
+            "blueberr"
+          ],
+          "match_exclude": [
+            "muffin",
+            "frozen",
+            "canned",
+            "jam",
+            "yogurt"
+          ],
+          "calories": 28.5,
+          "protein_g": 0.4,
+          "carbs_g": 7.2,
+          "fat_g": 0.2
+        },
+        {
+          "raw": "honey",
+          "food": "honey",
+          "quantity": 1,
+          "unit": "tsp",
+          "grams": 7,
+          "grams_source": "USDA: 1 tbsp = 21 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 169640,
+          "ref_description": "Honey",
+          "match_include": [
+            "honey"
+          ],
+          "match_exclude": [
+            "cereal",
+            "ham",
+            "sausage",
+            "babyfood",
+            "candies",
+            "roll"
+          ],
+          "calories": 21.3,
+          "protein_g": 0.0,
+          "carbs_g": 5.8,
+          "fat_g": 0.0
+        }
+      ]
+    },
+    {
+      "id": "d09",
+      "split": "dev",
+      "text": "salmon fillet 180 g, a baked potato and some steamed broccoli",
+      "items": [
+        {
+          "raw": "salmon",
+          "food": "salmon",
+          "quantity": 180,
+          "unit": "g",
+          "grams": 180,
+          "grams_source": "stated",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 175168,
+          "ref_description": "Fish, salmon, Atlantic, farmed, cooked, dry heat",
+          "match_include": [
+            "salmon"
+          ],
+          "match_exclude": [
+            "smoked",
+            "canned",
+            "lox",
+            "salad"
+          ],
+          "calories": 370.8,
+          "protein_g": 39.8,
+          "carbs_g": 0.0,
+          "fat_g": 22.2
+        },
+        {
+          "raw": "baked potato",
+          "food": "potato_baked",
+          "quantity": 1,
+          "unit": "medium",
+          "grams": 173,
+          "grams_source": "USDA: 1 medium potato = 173 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 170093,
+          "ref_description": "Potatoes, baked, flesh and skin, without salt",
+          "match_include": [
+            "potato"
+          ],
+          "match_exclude": [
+            "sweet",
+            "chip",
+            "fries",
+            "french",
+            "mashed",
+            "dehydrated",
+            "salad",
+            "baked, skin",
+            "skin only"
+          ],
+          "calories": 160.9,
+          "protein_g": 4.3,
+          "carbs_g": 36.6,
+          "fat_g": 0.2
+        },
+        {
+          "raw": "broccoli",
+          "food": "broccoli_cooked",
+          "quantity": null,
+          "unit": null,
+          "grams": 78,
+          "grams_source": "USDA: 1/2 cup chopped = 78 g",
+          "vague": true,
+          "aliases": [],
+          "ref_fdc_id": 169967,
+          "ref_description": "Broccoli, cooked, boiled, drained, without salt",
+          "match_include": [
+            "broccoli"
+          ],
+          "match_exclude": [
+            "raab",
+            "chinese",
+            "leaves",
+            "stalks",
+            "soup",
+            "cheese"
+          ],
+          "calories": 27.3,
+          "protein_g": 1.9,
+          "carbs_g": 5.6,
+          "fat_g": 0.3
+        }
+      ]
+    },
+    {
+      "id": "d10",
+      "split": "dev",
+      "text": "2 dl of orange juice",
+      "items": [
+        {
+          "raw": "orange juice",
+          "food": "orange_juice",
+          "quantity": 2,
+          "unit": "dl",
+          "grams": 209.6,
+          "grams_source": "USDA: 1 cup = 248 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 169098,
+          "ref_description": "Orange juice, raw (Includes foods for USDA's Food Distribution Program)",
+          "match_include": [
+            "orange juice|juice, orange"
+          ],
+          "match_exclude": [
+            "babyfood",
+            "drink",
+            "carbonated"
+          ],
+          "calories": 94.3,
+          "protein_g": 1.5,
+          "carbs_g": 21.8,
+          "fat_g": 0.4
+        }
+      ]
+    },
+    {
+      "id": "d11",
+      "split": "dev",
+      "text": "i had like three scrambled eggs and two pieces of bacon this morning",
+      "items": [
+        {
+          "raw": "scrambled eggs",
+          "food": "egg_scrambled",
+          "quantity": 3,
+          "unit": "large",
+          "grams": 183,
+          "grams_source": "USDA: 1 large scrambled = 61 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 172187,
+          "ref_description": "Egg, whole, cooked, scrambled",
+          "match_include": [
+            "egg"
+          ],
+          "match_exclude": [
+            "duck",
+            "goose",
+            "quail",
+            "turkey",
+            "egg, white",
+            "yolk",
+            "dried",
+            "substitute",
+            "nog",
+            "frozen mixture"
+          ],
+          "calories": 272.7,
+          "protein_g": 18.3,
+          "carbs_g": 2.9,
+          "fat_g": 20.1
+        },
+        {
+          "raw": "bacon",
+          "food": "bacon",
+          "quantity": 2,
+          "unit": "slice",
+          "grams": 23,
+          "grams_source": "USDA: 1 slice = 11.5 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 168322,
+          "ref_description": "Pork, cured, bacon, pre-sliced, cooked, pan-fried",
+          "match_include": [
+            "bacon"
+          ],
+          "match_exclude": [
+            "turkey",
+            "bits",
+            "rendered fat",
+            "canadian",
+            "meatless",
+            "raw",
+            "unprepared"
+          ],
+          "calories": 107.6,
+          "protein_g": 7.8,
+          "carbs_g": 0.4,
+          "fat_g": 8.1
+        }
+      ]
+    },
+    {
+      "id": "d12",
+      "split": "dev",
+      "text": "a handful of almonds",
+      "items": [
+        {
+          "raw": "almonds",
+          "food": "almonds",
+          "quantity": null,
+          "unit": null,
+          "grams": 28.4,
+          "grams_source": "USDA: 1 oz (23 kernels)",
+          "vague": true,
+          "aliases": [],
+          "ref_fdc_id": 170567,
+          "ref_description": "Nuts, almonds",
+          "match_include": [
+            "almond"
+          ],
+          "match_exclude": [
+            "flour",
+            "oil",
+            "butter",
+            "paste",
+            "nougat",
+            "milk",
+            "candies"
+          ],
+          "calories": 164.4,
+          "protein_g": 6.0,
+          "carbs_g": 6.1,
+          "fat_g": 14.2
+        }
+      ]
+    },
+    {
+      "id": "d13",
+      "split": "dev",
+      "text": "a can of coke",
+      "items": [
+        {
+          "raw": "coke",
+          "food": "cola",
+          "quantity": 1,
+          "unit": "can",
+          "grams": 370,
+          "grams_source": "USDA: 1 can (12 fl oz) = 370 g",
+          "vague": false,
+          "aliases": [
+            "cola"
+          ],
+          "ref_fdc_id": 174852,
+          "ref_description": "Beverages, carbonated, cola, regular",
+          "match_include": [
+            "cola"
+          ],
+          "match_exclude": [
+            "reduced sugar",
+            "diet",
+            "pina"
+          ],
+          "calories": 155.4,
+          "protein_g": 0.0,
+          "carbs_g": 38.3,
+          "fat_g": 0.9
+        }
+      ]
+    },
+    {
+      "id": "d14",
+      "split": "dev",
+      "text": "spaghetti with ground beef, about 2 cups of pasta and 100g of beef",
+      "items": [
+        {
+          "raw": "pasta",
+          "food": "pasta",
+          "quantity": 2,
+          "unit": "cup",
+          "grams": 248,
+          "grams_source": "USDA: 1 cup spaghetti = 124 g",
+          "vague": false,
+          "aliases": [
+            "spaghetti"
+          ],
+          "ref_fdc_id": 169737,
+          "ref_description": "Pasta, cooked, enriched, without added salt",
+          "match_include": [
+            "cooked",
+            "pasta|spaghetti|macaroni|noodle"
+          ],
+          "match_exclude": [
+            "spinach",
+            "squash",
+            "denny",
+            "meatball"
+          ],
+          "calories": 391.8,
+          "protein_g": 14.4,
+          "carbs_g": 76.5,
+          "fat_g": 2.3
+        },
+        {
+          "raw": "ground beef",
+          "food": "ground_beef",
+          "quantity": 100,
+          "unit": "g",
+          "grams": 100,
+          "grams_source": "stated",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 174034,
+          "ref_description": "Beef, ground, 85% lean meat / 15% fat, crumbles, cooked, pan-browned",
+          "match_include": [
+            "beef",
+            "ground"
+          ],
+          "match_exclude": [],
+          "calories": 256.0,
+          "protein_g": 27.7,
+          "carbs_g": 0.0,
+          "fat_g": 15.3
+        }
+      ]
+    },
+    {
+      "id": "d15",
+      "split": "dev",
+      "text": "an avocado on two slices of toast",
+      "items": [
+        {
+          "raw": "avocado",
+          "food": "avocado",
+          "quantity": 1,
+          "unit": "whole",
+          "grams": 201,
+          "grams_source": "USDA: 1 avocado = 201 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 171705,
+          "ref_description": "Avocados, raw, all commercial varieties",
+          "match_include": [
+            "avocado"
+          ],
+          "match_exclude": [
+            "oil",
+            "dressing",
+            "guacamole"
+          ],
+          "calories": 321.6,
+          "protein_g": 4.0,
+          "carbs_g": 17.1,
+          "fat_g": 29.5
+        },
+        {
+          "raw": "toast",
+          "food": "toast_any",
+          "quantity": 2,
+          "unit": "slice",
+          "grams": 44,
+          "grams_source": "USDA: 1 slice toasted = 22 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 174925,
+          "ref_description": "Bread, white, commercially prepared, toasted",
+          "match_include": [
+            "bread"
+          ],
+          "match_exclude": [
+            "crumbs",
+            "stuffing",
+            "pudding",
+            "naan",
+            "pita",
+            "banana",
+            "corn"
+          ],
+          "calories": 127.6,
+          "protein_g": 4.0,
+          "carbs_g": 24.0,
+          "fat_g": 1.8
+        }
+      ]
+    },
+    {
+      "id": "d16",
+      "split": "dev",
+      "text": "a glass of red wine",
+      "items": [
+        {
+          "raw": "red wine",
+          "food": "wine_red",
+          "quantity": 1,
+          "unit": "glass",
+          "grams": 147,
+          "grams_source": "USDA: 1 serving (5 fl oz) = 147 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 173190,
+          "ref_description": "Alcoholic beverage, wine, table, red",
+          "match_include": [
+            "wine",
+            "red"
+          ],
+          "match_exclude": [
+            "vinegar",
+            "cooking"
+          ],
+          "calories": 125.0,
+          "protein_g": 0.1,
+          "carbs_g": 3.8,
+          "fat_g": 0.0
+        }
+      ]
+    },
+    {
+      "id": "d17",
+      "split": "dev",
+      "text": "pizza, 2 slices",
+      "items": [
+        {
+          "raw": "pizza",
+          "food": "pizza",
+          "quantity": 2,
+          "unit": "slice",
+          "grams": 214,
+          "grams_source": "USDA: 1 slice (14\" pizza) = 107 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 173292,
+          "ref_description": "Fast Food, Pizza Chain, 14\" pizza, cheese topping, regular crust",
+          "match_include": [
+            "pizza",
+            "cheese"
+          ],
+          "match_exclude": [
+            "pepperoni",
+            "sausage",
+            "meat",
+            "supreme",
+            "vegetable"
+          ],
+          "calories": 569.2,
+          "protein_g": 24.4,
+          "carbs_g": 71.3,
+          "fat_g": 20.7
+        }
+      ]
+    },
+    {
+      "id": "d18",
+      "split": "dev",
+      "text": "I went for a run and then had a shower",
+      "items": []
+    },
+    {
+      "id": "d19",
+      "split": "dev",
+      "text": "a cup of brown rice and half a cup of black beans",
+      "items": [
+        {
+          "raw": "brown rice",
+          "food": "rice_brown",
+          "quantity": 1,
+          "unit": "cup",
+          "grams": 202,
+          "grams_source": "USDA: 1 cup = 202 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 169704,
+          "ref_description": "Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)",
+          "match_include": [
+            "rice",
+            "brown",
+            "cooked"
+          ],
+          "match_exclude": [
+            "flour",
+            "cake"
+          ],
+          "calories": 248.5,
+          "protein_g": 5.5,
+          "carbs_g": 51.7,
+          "fat_g": 2.0
+        },
+        {
+          "raw": "black beans",
+          "food": "black_beans",
+          "quantity": 0.5,
+          "unit": "cup",
+          "grams": 86,
+          "grams_source": "USDA: 1 cup = 172 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 173735,
+          "ref_description": "Beans, black, mature seeds, cooked, boiled, without salt",
+          "match_include": [
+            "bean",
+            "black"
+          ],
+          "match_exclude": [
+            "raw",
+            "soup",
+            "refried",
+            "sprouted"
+          ],
+          "calories": 113.5,
+          "protein_g": 7.6,
+          "carbs_g": 20.4,
+          "fat_g": 0.5
+        }
+      ]
+    },
+    {
+      "id": "d20",
+      "split": "dev",
+      "text": "1 tbsp olive oil",
+      "items": [
+        {
+          "raw": "olive oil",
+          "food": "olive_oil",
+          "quantity": 1,
+          "unit": "tbsp",
+          "grams": 13.5,
+          "grams_source": "USDA: 1 tbsp = 13.5 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 171413,
+          "ref_description": "Oil, olive, salad or cooking",
+          "match_include": [
+            "oil",
+            "olive"
+          ],
+          "match_exclude": [
+            "anchov",
+            "mayonnaise",
+            "corn"
+          ],
+          "calories": 119.3,
+          "protein_g": 0.0,
+          "carbs_g": 0.0,
+          "fat_g": 13.5
+        }
+      ]
+    },
+    {
+      "id": "d21",
+      "split": "dev",
+      "text": "a medium sweet potato and 120g tofu",
+      "items": [
+        {
+          "raw": "sweet potato",
+          "food": "sweet_potato",
+          "quantity": 1,
+          "unit": "medium",
+          "grams": 114,
+          "grams_source": "USDA: 1 medium = 114 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 168483,
+          "ref_description": "Sweet potato, cooked, baked in skin, flesh, without salt",
+          "match_include": [
+            "sweet potato"
+          ],
+          "match_exclude": [
+            "fries",
+            "french",
+            "canned",
+            "leaves",
+            "chips"
+          ],
+          "calories": 102.6,
+          "protein_g": 2.3,
+          "carbs_g": 23.6,
+          "fat_g": 0.2
+        },
+        {
+          "raw": "tofu",
+          "food": "tofu",
+          "quantity": 120,
+          "unit": "g",
+          "grams": 120,
+          "grams_source": "stated",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 172475,
+          "ref_description": "Tofu, raw, firm, prepared with calcium sulfate",
+          "match_include": [
+            "tofu"
+          ],
+          "match_exclude": [
+            "fried",
+            "dessert",
+            "yogurt"
+          ],
+          "calories": 172.8,
+          "protein_g": 20.7,
+          "carbs_g": 3.3,
+          "fat_g": 10.5
+        }
+      ]
+    },
+    {
+      "id": "d22",
+      "split": "dev",
+      "text": "3 kiwis",
+      "items": [
+        {
+          "raw": "kiwis",
+          "food": "kiwi",
+          "quantity": 3,
+          "unit": "piece",
+          "grams": 207,
+          "grams_source": "USDA: 1 fruit = 69 g",
+          "vague": false,
+          "aliases": [
+            "kiwi"
+          ],
+          "ref_fdc_id": 168153,
+          "ref_description": "Kiwifruit, green, raw",
+          "match_include": [
+            "kiwi"
+          ],
+          "match_exclude": [
+            "dried"
+          ],
+          "calories": 126.3,
+          "protein_g": 2.4,
+          "carbs_g": 30.3,
+          "fat_g": 1.1
+        }
+      ]
+    },
+    {
+      "id": "d23",
+      "split": "dev",
+      "text": "a bagel with cream cheese",
+      "items": [
+        {
+          "raw": "bagel",
+          "food": "bagel",
+          "quantity": 1,
+          "unit": "piece",
+          "grams": 99,
+          "grams_source": "USDA: 1 bagel = 99 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 174899,
+          "ref_description": "Bagels, plain, enriched, with calcium propionate (includes onion, poppy, sesame)",
+          "match_include": [
+            "bagel"
+          ],
+          "match_exclude": [
+            "chips",
+            "cinnamon",
+            "egg"
+          ],
+          "calories": 261.4,
+          "protein_g": 10.5,
+          "carbs_g": 51.9,
+          "fat_g": 1.3
+        },
+        {
+          "raw": "cream cheese",
+          "food": "cream_cheese",
+          "quantity": null,
+          "unit": null,
+          "grams": 29,
+          "grams_source": "USDA: 2 tbsp = 29 g",
+          "vague": true,
+          "aliases": [],
+          "ref_fdc_id": 173418,
+          "ref_description": "Cheese, cream",
+          "match_include": [
+            "cheese",
+            "cream"
+          ],
+          "match_exclude": [
+            "fat free",
+            "low fat",
+            "spread",
+            "cottage",
+            "sour",
+            "ice"
+          ],
+          "calories": 101.5,
+          "protein_g": 1.8,
+          "carbs_g": 1.6,
+          "fat_g": 10.0
+        }
+      ]
+    },
+    {
+      "id": "d24",
+      "split": "dev",
+      "text": "two bottles of beer",
+      "items": [
+        {
+          "raw": "beer",
+          "food": "beer",
+          "quantity": 2,
+          "unit": "bottle",
+          "grams": 712,
+          "grams_source": "USDA: 1 can/bottle (12 fl oz) = 356 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 168746,
+          "ref_description": "Alcoholic beverage, beer, regular, all",
+          "match_include": [
+            "beer"
+          ],
+          "match_exclude": [
+            "light",
+            "batter",
+            "root"
+          ],
+          "calories": 306.2,
+          "protein_g": 3.3,
+          "carbs_g": 25.3,
+          "fat_g": 0.0
+        }
+      ]
+    },
+    {
+      "id": "d25",
+      "split": "dev",
+      "text": "en kopp te och två knäckebröd med smör",
+      "items": [
+        {
+          "raw": "te",
+          "food": "tea",
+          "quantity": 1,
+          "unit": "cup",
+          "grams": 237,
+          "grams_source": "USDA: 1 cup = 237 g",
+          "vague": false,
+          "aliases": [
+            "tea"
+          ],
+          "ref_fdc_id": 173227,
+          "ref_description": "Beverages, tea, black, brewed, prepared with tap water",
+          "match_include": [
+            "tea"
+          ],
+          "match_exclude": [
+            "iced",
+            "sweetened",
+            "ready-to-drink"
+          ],
+          "calories": 2.4,
+          "protein_g": 0.0,
+          "carbs_g": 0.7,
+          "fat_g": 0.0
+        },
+        {
+          "raw": "knäckebröd",
+          "food": "crispbread",
+          "quantity": 2,
+          "unit": "piece",
+          "grams": 20,
+          "grams_source": "USDA: 1 crispbread = 10 g",
+          "vague": false,
+          "aliases": [
+            "crispbread"
+          ],
+          "ref_fdc_id": 172739,
+          "ref_description": "Crackers, crispbread, rye",
+          "match_include": [
+            "rye",
+            "crispbread|cracker|wafer"
+          ],
+          "match_exclude": [
+            "seasoned"
+          ],
+          "calories": 73.2,
+          "protein_g": 1.6,
+          "carbs_g": 16.4,
+          "fat_g": 0.3
+        },
+        {
+          "raw": "smör",
+          "food": "butter",
+          "quantity": null,
+          "unit": null,
+          "grams": 10,
+          "grams_source": "USDA: 2 pats = 10 g",
+          "vague": true,
+          "aliases": [
+            "butter"
+          ],
+          "ref_fdc_id": 173410,
+          "ref_description": "Butter, salted",
+          "match_include": [
+            "butter"
+          ],
+          "match_exclude": [
+            "peanut",
+            "almond",
+            "apple",
+            "oil",
+            "cashew",
+            "cookie",
+            "bean",
+            "light"
+          ],
+          "calories": 71.7,
+          "protein_g": 0.1,
+          "carbs_g": 0.0,
+          "fat_g": 8.1
+        }
+      ]
+    },
+    {
+      "id": "d26",
+      "split": "dev",
+      "text": "a mango and a pear",
+      "items": [
+        {
+          "raw": "mango",
+          "food": "mango",
+          "quantity": 1,
+          "unit": "piece",
+          "grams": 336,
+          "grams_source": "USDA: 1 fruit without refuse = 336 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 169910,
+          "ref_description": "Mangos, raw",
+          "match_include": [
+            "mango"
+          ],
+          "match_exclude": [
+            "dried",
+            "nectar",
+            "juice",
+            "chutney"
+          ],
+          "calories": 201.6,
+          "protein_g": 2.8,
+          "carbs_g": 50.3,
+          "fat_g": 1.3
+        },
+        {
+          "raw": "pear",
+          "food": "pear",
+          "quantity": 1,
+          "unit": "medium",
+          "grams": 178,
+          "grams_source": "USDA: 1 medium = 178 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 169118,
+          "ref_description": "Pears, raw",
+          "match_include": [
+            "pear"
+          ],
+          "match_exclude": [
+            "prickly",
+            "canned",
+            "juice",
+            "nectar",
+            "dried"
+          ],
+          "calories": 101.5,
+          "protein_g": 0.6,
+          "carbs_g": 27.1,
+          "fat_g": 0.2
+        }
+      ]
+    },
+    {
+      "id": "d27",
+      "split": "dev",
+      "text": "300 ml whole milk",
+      "items": [
+        {
+          "raw": "whole milk",
+          "food": "milk",
+          "quantity": 300,
+          "unit": "ml",
+          "grams": 309.4,
+          "grams_source": "USDA: 1 cup = 244 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 171265,
+          "ref_description": "Milk, whole, 3.25% milkfat, with added vitamin D",
+          "match_include": [
+            "milk"
+          ],
+          "match_exclude": [
+            "dry",
+            "evaporated",
+            "condensed",
+            "chocolate",
+            "cheese",
+            "yogurt",
+            "human",
+            "goat",
+            "soy",
+            "almond",
+            "rice",
+            "coconut",
+            "buttermilk",
+            "babyfood"
+          ],
+          "calories": 188.7,
+          "protein_g": 9.7,
+          "carbs_g": 14.9,
+          "fat_g": 10.1
+        }
+      ]
+    },
+    {
+      "id": "d28",
+      "split": "dev",
+      "text": "two chocolate chip cookies",
+      "items": [
+        {
+          "raw": "chocolate chip cookies",
+          "food": "cookie",
+          "quantity": 2,
+          "unit": "piece",
+          "grams": 30,
+          "grams_source": "USDA: 1 cookie = 15 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 172717,
+          "ref_description": "Cookies, chocolate chip, commercially prepared, soft-type",
+          "match_include": [
+            "cookie",
+            "chocolate chip"
+          ],
+          "match_exclude": [
+            "dough",
+            "dry mix",
+            "sandwich",
+            "marshmallow",
+            "special dietary"
+          ],
+          "calories": 133.2,
+          "protein_g": 1.1,
+          "carbs_g": 19.7,
+          "fat_g": 5.9
+        }
+      ]
+    },
+    {
+      "id": "d29",
+      "split": "dev",
+      "text": "a roasted chicken thigh with a cup of quinoa",
+      "items": [
+        {
+          "raw": "chicken thigh",
+          "food": "chicken_thigh",
+          "quantity": 1,
+          "unit": "piece",
+          "grams": 116,
+          "grams_source": "USDA: 1 thigh without skin = 116 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 172388,
+          "ref_description": "Chicken, broilers or fryers, thigh, meat only, cooked, roasted",
+          "match_include": [
+            "chicken",
+            "thigh"
+          ],
+          "match_exclude": [
+            "fried",
+            "batter"
+          ],
+          "calories": 207.6,
+          "protein_g": 28.7,
+          "carbs_g": 0.0,
+          "fat_g": 9.5
+        },
+        {
+          "raw": "quinoa",
+          "food": "quinoa",
+          "quantity": 1,
+          "unit": "cup",
+          "grams": 185,
+          "grams_source": "USDA: 1 cup = 185 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 168917,
+          "ref_description": "Quinoa, cooked",
+          "match_include": [
+            "quinoa",
+            "cooked"
+          ],
+          "match_exclude": [],
+          "calories": 222.0,
+          "protein_g": 8.1,
+          "carbs_g": 39.4,
+          "fat_g": 3.6
+        }
+      ]
+    },
+    {
+      "id": "d30",
+      "split": "dev",
+      "text": "10 grapes and a slice of swiss cheese",
+      "items": [
+        {
+          "raw": "grapes",
+          "food": "grapes",
+          "quantity": 10,
+          "unit": "piece",
+          "grams": 49,
+          "grams_source": "USDA: 10 grapes = 49 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 174683,
+          "ref_description": "Grapes, red or green (European type, such as Thompson seedless), raw",
+          "match_include": [
+            "grape"
+          ],
+          "match_exclude": [
+            "juice",
+            "leaves",
+            "tomato",
+            "jelly",
+            "jam",
+            "raisin",
+            "grapefruit"
+          ],
+          "calories": 33.8,
+          "protein_g": 0.4,
+          "carbs_g": 8.9,
+          "fat_g": 0.1
+        },
+        {
+          "raw": "swiss cheese",
+          "food": "swiss",
+          "quantity": 1,
+          "unit": "slice",
+          "grams": 28,
+          "grams_source": "USDA: 1 slice (1 oz) = 28 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 171251,
+          "ref_description": "Cheese, swiss",
+          "match_include": [
+            "swiss"
+          ],
+          "match_exclude": [
+            "low fat",
+            "process",
+            "food",
+            "chard"
+          ],
+          "calories": 110.0,
+          "protein_g": 7.5,
+          "carbs_g": 0.4,
+          "fat_g": 8.7
+        }
+      ]
+    },
+    {
+      "id": "t01",
+      "split": "test",
+      "text": "3 eggs and toast",
+      "items": [
+        {
+          "raw": "eggs",
+          "food": "egg",
+          "quantity": 3,
+          "unit": "piece",
+          "grams": 150,
+          "grams_source": "USDA: 1 large = 50 g (large assumed)",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 171287,
+          "ref_description": "Egg, whole, raw, fresh",
+          "match_include": [
+            "egg"
+          ],
+          "match_exclude": [
+            "duck",
+            "goose",
+            "quail",
+            "turkey",
+            "egg, white",
+            "yolk",
+            "dried",
+            "substitute",
+            "nog"
+          ],
+          "calories": 214.5,
+          "protein_g": 18.8,
+          "carbs_g": 1.1,
+          "fat_g": 14.3
+        },
+        {
+          "raw": "toast",
+          "food": "toast_any",
+          "quantity": null,
+          "unit": null,
+          "grams": 22,
+          "grams_source": "USDA: 1 slice toasted = 22 g",
+          "vague": true,
+          "aliases": [],
+          "ref_fdc_id": 174925,
+          "ref_description": "Bread, white, commercially prepared, toasted",
+          "match_include": [
+            "bread"
+          ],
+          "match_exclude": [
+            "crumbs",
+            "stuffing",
+            "pudding",
+            "naan",
+            "pita",
+            "banana",
+            "corn"
+          ],
+          "calories": 63.8,
+          "protein_g": 2.0,
+          "carbs_g": 12.0,
+          "fat_g": 0.9
+        }
+      ]
+    },
+    {
+      "id": "t02",
+      "split": "test",
+      "text": "a small apple",
+      "items": [
+        {
+          "raw": "apple",
+          "food": "apple",
+          "quantity": 1,
+          "unit": "small",
+          "grams": 149,
+          "grams_source": "USDA: 1 small = 149 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 171688,
+          "ref_description": "Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",
+          "match_include": [
+            "apple"
+          ],
+          "match_exclude": [
+            "juice",
+            "sauce",
+            "dried",
+            "pie",
+            "chips",
+            "dehydrated",
+            "croissant"
+          ],
+          "calories": 77.5,
+          "protein_g": 0.4,
+          "carbs_g": 20.6,
+          "fat_g": 0.3
+        }
+      ]
+    },
+    {
+      "id": "t03",
+      "split": "test",
+      "text": "250 grams of cottage cheese",
+      "items": [
+        {
+          "raw": "cottage cheese",
+          "food": "cottage",
+          "quantity": 250,
+          "unit": "g",
+          "grams": 250,
+          "grams_source": "stated",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 173417,
+          "ref_description": "Cheese, cottage, lowfat, 1% milkfat",
+          "match_include": [
+            "cottage"
+          ],
+          "match_exclude": [
+            "fruit",
+            "vegetables"
+          ],
+          "calories": 180.0,
+          "protein_g": 31.0,
+          "carbs_g": 6.8,
+          "fat_g": 2.5
+        }
+      ]
+    },
+    {
+      "id": "t04",
+      "split": "test",
+      "text": "half an avocado with a tomato and some cucumber",
+      "items": [
+        {
+          "raw": "avocado",
+          "food": "avocado",
+          "quantity": 0.5,
+          "unit": "piece",
+          "grams": 100.5,
+          "grams_source": "USDA: 1 avocado = 201 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 171705,
+          "ref_description": "Avocados, raw, all commercial varieties",
+          "match_include": [
+            "avocado"
+          ],
+          "match_exclude": [
+            "oil",
+            "dressing",
+            "guacamole"
+          ],
+          "calories": 160.8,
+          "protein_g": 2.0,
+          "carbs_g": 8.6,
+          "fat_g": 14.7
+        },
+        {
+          "raw": "tomato",
+          "food": "tomato",
+          "quantity": 1,
+          "unit": "medium",
+          "grams": 123,
+          "grams_source": "USDA: 1 medium = 123 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 170457,
+          "ref_description": "Tomatoes, red, ripe, raw, year round average",
+          "match_include": [
+            "tomato"
+          ],
+          "match_exclude": [
+            "sauce",
+            "paste",
+            "canned",
+            "juice",
+            "soup",
+            "sun-dried",
+            "green",
+            "orange",
+            "yellow",
+            "catsup",
+            "stewed"
+          ],
+          "calories": 22.1,
+          "protein_g": 1.1,
+          "carbs_g": 4.8,
+          "fat_g": 0.2
+        },
+        {
+          "raw": "cucumber",
+          "food": "cucumber",
+          "quantity": null,
+          "unit": null,
+          "grams": 52,
+          "grams_source": "USDA: 1/2 cup slices = 52 g",
+          "vague": true,
+          "aliases": [],
+          "ref_fdc_id": 168409,
+          "ref_description": "Cucumber, with peel, raw",
+          "match_include": [
+            "cucumber"
+          ],
+          "match_exclude": [
+            "pickle",
+            "sea cucumber"
+          ],
+          "calories": 7.8,
+          "protein_g": 0.3,
+          "carbs_g": 1.9,
+          "fat_g": 0.1
+        }
+      ]
+    },
+    {
+      "id": "t05",
+      "split": "test",
+      "text": "a big bowl of corn flakes with 2.5 dl milk",
+      "items": [
+        {
+          "raw": "corn flakes",
+          "food": "cornflakes",
+          "quantity": null,
+          "unit": null,
+          "grams": 42,
+          "grams_source": "USDA: 1 cup = 28 g; big bowl = 1.5 cups",
+          "vague": true,
+          "aliases": [],
+          "ref_fdc_id": 174648,
+          "ref_description": "Cereals ready-to-eat, RALSTON Corn Flakes",
+          "match_include": [
+            "corn flake"
+          ],
+          "match_exclude": [
+            "frosted",
+            "bar",
+            "crust",
+            "bran"
+          ],
+          "calories": 161.3,
+          "protein_g": 2.5,
+          "carbs_g": 37.0,
+          "fat_g": 0.4
+        },
+        {
+          "raw": "milk",
+          "food": "milk",
+          "quantity": 2.5,
+          "unit": "dl",
+          "grams": 257.8,
+          "grams_source": "USDA: 1 cup = 244 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 171265,
+          "ref_description": "Milk, whole, 3.25% milkfat, with added vitamin D",
+          "match_include": [
+            "milk"
+          ],
+          "match_exclude": [
+            "dry",
+            "evaporated",
+            "condensed",
+            "chocolate",
+            "cheese",
+            "yogurt",
+            "human",
+            "goat",
+            "soy",
+            "almond",
+            "rice",
+            "coconut",
+            "buttermilk",
+            "babyfood"
+          ],
+          "calories": 157.3,
+          "protein_g": 8.1,
+          "carbs_g": 12.4,
+          "fat_g": 8.4
+        }
+      ]
+    },
+    {
+      "id": "t06",
+      "split": "test",
+      "text": "200g salmon and 2 cups of cooked white rice",
+      "items": [
+        {
+          "raw": "salmon",
+          "food": "salmon",
+          "quantity": 200,
+          "unit": "g",
+          "grams": 200,
+          "grams_source": "stated",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 175168,
+          "ref_description": "Fish, salmon, Atlantic, farmed, cooked, dry heat",
+          "match_include": [
+            "salmon"
+          ],
+          "match_exclude": [
+            "smoked",
+            "canned",
+            "lox",
+            "salad"
+          ],
+          "calories": 412.0,
+          "protein_g": 44.2,
+          "carbs_g": 0.0,
+          "fat_g": 24.7
+        },
+        {
+          "raw": "white rice",
+          "food": "rice_white",
+          "quantity": 2,
+          "unit": "cup",
+          "grams": 316,
+          "grams_source": "USDA: 1 cup = 158 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 168878,
+          "ref_description": "Rice, white, long-grain, regular, enriched, cooked",
+          "match_include": [
+            "rice",
+            "white",
+            "cooked"
+          ],
+          "match_exclude": [
+            "flour",
+            "cake",
+            "noodle",
+            "pudding"
+          ],
+          "calories": 410.8,
+          "protein_g": 8.5,
+          "carbs_g": 89.0,
+          "fat_g": 0.9
+        }
+      ]
+    },
+    {
+      "id": "t07",
+      "split": "test",
+      "text": "a tuna sandwich with mayo",
+      "items": [
+        {
+          "raw": "bread",
+          "food": "toast_any",
+          "quantity": null,
+          "unit": null,
+          "grams": 58,
+          "grams_source": "USDA: 2 slices white bread = 58 g",
+          "vague": true,
+          "aliases": [
+            "sandwich"
+          ],
+          "ref_fdc_id": 174925,
+          "ref_description": "Bread, white, commercially prepared, toasted",
+          "match_include": [
+            "bread"
+          ],
+          "match_exclude": [
+            "crumbs",
+            "stuffing",
+            "pudding",
+            "naan",
+            "pita",
+            "banana",
+            "corn"
+          ],
+          "calories": 168.2,
+          "protein_g": 5.2,
+          "carbs_g": 31.6,
+          "fat_g": 2.3
+        },
+        {
+          "raw": "tuna",
+          "food": "tuna",
+          "quantity": null,
+          "unit": null,
+          "grams": 85,
+          "grams_source": "USDA: 3 oz = 85 g",
+          "vague": true,
+          "aliases": [],
+          "ref_fdc_id": 173709,
+          "ref_description": "Fish, tuna, light, canned in water, drained solids (Includes foods for USDA's Food Distribution Program)",
+          "match_include": [
+            "tuna"
+          ],
+          "match_exclude": [
+            "in oil",
+            "salad",
+            "raw",
+            "dry heat"
+          ],
+          "calories": 73.1,
+          "protein_g": 16.5,
+          "carbs_g": 0.0,
+          "fat_g": 0.8
+        },
+        {
+          "raw": "mayo",
+          "food": "mayo",
+          "quantity": null,
+          "unit": null,
+          "grams": 13.8,
+          "grams_source": "USDA: 1 tbsp = 13.8 g",
+          "vague": true,
+          "aliases": [
+            "mayonnaise"
+          ],
+          "ref_fdc_id": 171009,
+          "ref_description": "Salad dressing, mayonnaise, regular",
+          "match_include": [
+            "mayonnaise"
+          ],
+          "match_exclude": [
+            "light",
+            "low calorie",
+            "reduced fat",
+            "tofu"
+          ],
+          "calories": 93.8,
+          "protein_g": 0.1,
+          "carbs_g": 0.1,
+          "fat_g": 10.3
+        }
+      ]
+    },
+    {
+      "id": "t08",
+      "split": "test",
+      "text": "a banana and a cup of strawberries",
+      "items": [
+        {
+          "raw": "banana",
+          "food": "banana",
+          "quantity": 1,
+          "unit": "medium",
+          "grams": 118,
+          "grams_source": "USDA: 1 medium = 118 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 173944,
+          "ref_description": "Bananas, raw",
+          "match_include": [
+            "banana"
+          ],
+          "match_exclude": [
+            "pepper",
+            "dehydrated",
+            "powder",
+            "chips",
+            "bread",
+            "babyfood",
+            "plantain"
+          ],
+          "calories": 105.0,
+          "protein_g": 1.3,
+          "carbs_g": 27.0,
+          "fat_g": 0.4
+        },
+        {
+          "raw": "strawberries",
+          "food": "strawberries",
+          "quantity": 1,
+          "unit": "cup",
+          "grams": 144,
+          "grams_source": "USDA: 1 cup whole = 144 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 167762,
+          "ref_description": "Strawberries, raw",
+          "match_include": [
+            "strawberr"
+          ],
+          "match_exclude": [
+            "guava",
+            "jam",
+            "frozen",
+            "syrup",
+            "yogurt",
+            "ice cream"
+          ],
+          "calories": 46.1,
+          "protein_g": 1.0,
+          "carbs_g": 11.1,
+          "fat_g": 0.4
+        }
+      ]
+    },
+    {
+      "id": "t09",
+      "split": "test",
+      "text": "1 cup of cooked lentils and 1/2 cup of chickpeas",
+      "items": [
+        {
+          "raw": "lentils",
+          "food": "lentils",
+          "quantity": 1,
+          "unit": "cup",
+          "grams": 198,
+          "grams_source": "USDA: 1 cup = 198 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 172421,
+          "ref_description": "Lentils, mature seeds, cooked, boiled, without salt",
+          "match_include": [
+            "lentil"
+          ],
+          "match_exclude": [
+            "raw",
+            "sprouted",
+            "soup",
+            "flour"
+          ],
+          "calories": 229.7,
+          "protein_g": 17.9,
+          "carbs_g": 39.9,
+          "fat_g": 0.8
+        },
+        {
+          "raw": "chickpeas",
+          "food": "chickpeas",
+          "quantity": 0.5,
+          "unit": "cup",
+          "grams": 82,
+          "grams_source": "USDA SR boiled chickpeas: 1 cup = 164 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 173800,
+          "ref_description": "Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, drained solids",
+          "match_include": [
+            "chickpea|garbanzo"
+          ],
+          "match_exclude": [
+            "flour",
+            "puffed",
+            "raw",
+            "hummus"
+          ],
+          "calories": 114.0,
+          "protein_g": 5.8,
+          "carbs_g": 18.5,
+          "fat_g": 2.3
+        }
+      ]
+    },
+    {
+      "id": "t10",
+      "split": "test",
+      "text": "two pancakes with maple syrup",
+      "items": [
+        {
+          "raw": "pancakes",
+          "food": "pancakes",
+          "quantity": 2,
+          "unit": "piece",
+          "grams": 154,
+          "grams_source": "USDA: 1 pancake (6\" dia) = 77 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 175009,
+          "ref_description": "Pancakes, plain, prepared from recipe",
+          "match_include": [
+            "pancake"
+          ],
+          "match_exclude": [
+            "syrup",
+            "potato"
+          ],
+          "calories": 349.6,
+          "protein_g": 9.9,
+          "carbs_g": 43.6,
+          "fat_g": 14.9
+        },
+        {
+          "raw": "maple syrup",
+          "food": "maple_syrup",
+          "quantity": null,
+          "unit": null,
+          "grams": 40,
+          "grams_source": "USDA: 2 tbsp = 40 g",
+          "vague": true,
+          "aliases": [],
+          "ref_fdc_id": 169661,
+          "ref_description": "Syrups, maple",
+          "match_include": [
+            "syrup",
+            "maple"
+          ],
+          "match_exclude": [
+            "table blend",
+            "pancake"
+          ],
+          "calories": 104.0,
+          "protein_g": 0.0,
+          "carbs_g": 26.8,
+          "fat_g": 0.0
+        }
+      ]
+    },
+    {
+      "id": "t11",
+      "split": "test",
+      "text": "4 strips of bacon and 2 fried eggs",
+      "items": [
+        {
+          "raw": "bacon",
+          "food": "bacon",
+          "quantity": 4,
+          "unit": "slice",
+          "grams": 46,
+          "grams_source": "USDA: 1 slice = 11.5 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 168322,
+          "ref_description": "Pork, cured, bacon, pre-sliced, cooked, pan-fried",
+          "match_include": [
+            "bacon"
+          ],
+          "match_exclude": [
+            "turkey",
+            "bits",
+            "rendered fat",
+            "canadian",
+            "meatless",
+            "raw",
+            "unprepared"
+          ],
+          "calories": 215.3,
+          "protein_g": 15.6,
+          "carbs_g": 0.8,
+          "fat_g": 16.1
+        },
+        {
+          "raw": "fried eggs",
+          "food": "egg_fried",
+          "quantity": 2,
+          "unit": "large",
+          "grams": 92,
+          "grams_source": "USDA: 1 large fried = 46 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 173423,
+          "ref_description": "Egg, whole, cooked, fried",
+          "match_include": [
+            "egg"
+          ],
+          "match_exclude": [
+            "duck",
+            "goose",
+            "quail",
+            "turkey",
+            "egg, white",
+            "yolk",
+            "dried",
+            "substitute",
+            "nog"
+          ],
+          "calories": 180.3,
+          "protein_g": 12.5,
+          "carbs_g": 0.8,
+          "fat_g": 13.7
+        }
+      ]
+    },
+    {
+      "id": "t12",
+      "split": "test",
+      "text": "a large orange",
+      "items": [
+        {
+          "raw": "orange",
+          "food": "orange",
+          "quantity": 1,
+          "unit": "large",
+          "grams": 184,
+          "grams_source": "USDA: 1 large = 184 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 169097,
+          "ref_description": "Oranges, raw, all commercial varieties",
+          "match_include": [
+            "orange"
+          ],
+          "match_exclude": [
+            "juice",
+            "peel",
+            "roughy",
+            "tomato",
+            "carbonated",
+            "marmalade"
+          ],
+          "calories": 86.5,
+          "protein_g": 1.7,
+          "carbs_g": 21.6,
+          "fat_g": 0.2
+        }
+      ]
+    },
+    {
+      "id": "t13",
+      "split": "test",
+      "text": "100 g of dark chocolate",
+      "items": [
+        {
+          "raw": "dark chocolate",
+          "food": "dark_chocolate",
+          "quantity": 100,
+          "unit": "g",
+          "grams": 100,
+          "grams_source": "stated",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 170273,
+          "ref_description": "Chocolate, dark, 70-85% cacao solids",
+          "match_include": [
+            "chocolate",
+            "dark"
+          ],
+          "match_exclude": [
+            "milk",
+            "syrup",
+            "cookie",
+            "pudding",
+            "drink"
+          ],
+          "calories": 598.0,
+          "protein_g": 7.8,
+          "carbs_g": 45.9,
+          "fat_g": 42.6
+        }
+      ]
+    },
+    {
+      "id": "t14",
+      "split": "test",
+      "text": "a small bag of potato chips",
+      "items": [
+        {
+          "raw": "potato chips",
+          "food": "potato_chips",
+          "quantity": 1,
+          "unit": "bag",
+          "grams": 28.4,
+          "grams_source": "USDA: 1 oz (small single-serve bag)",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 169677,
+          "ref_description": "Snacks, potato chips, plain, salted",
+          "match_include": [
+            "potato",
+            "chip"
+          ],
+          "match_exclude": [
+            "tortilla",
+            "fat free",
+            "reduced fat",
+            "barbecue",
+            "sour cream",
+            "cheese"
+          ],
+          "calories": 151.1,
+          "protein_g": 1.8,
+          "carbs_g": 15.3,
+          "fat_g": 9.7
+        }
+      ]
+    },
+    {
+      "id": "t15",
+      "split": "test",
+      "text": "medium fries and a large coke",
+      "items": [
+        {
+          "raw": "fries",
+          "food": "fries",
+          "quantity": 1,
+          "unit": "medium",
+          "grams": 117,
+          "grams_source": "USDA: 1 medium serving = 117 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 170698,
+          "ref_description": "Fast foods, potato, french fried in vegetable oil",
+          "match_include": [
+            "potato",
+            "french fr"
+          ],
+          "match_exclude": [
+            "sweet"
+          ],
+          "calories": 365.0,
+          "protein_g": 4.0,
+          "carbs_g": 48.5,
+          "fat_g": 17.2
+        },
+        {
+          "raw": "coke",
+          "food": "cola",
+          "quantity": 1,
+          "unit": "large",
+          "grams": 984,
+          "grams_source": "USDA: 1 large drink (32 fl oz) = 984 g",
+          "vague": false,
+          "aliases": [
+            "cola"
+          ],
+          "ref_fdc_id": 174852,
+          "ref_description": "Beverages, carbonated, cola, regular",
+          "match_include": [
+            "cola"
+          ],
+          "match_exclude": [
+            "reduced sugar",
+            "diet",
+            "pina"
+          ],
+          "calories": 413.3,
+          "protein_g": 0.0,
+          "carbs_g": 101.9,
+          "fat_g": 2.5
+        }
+      ]
+    },
+    {
+      "id": "t16",
+      "split": "test",
+      "text": "a cup of air popped popcorn",
+      "items": [
+        {
+          "raw": "popcorn",
+          "food": "popcorn",
+          "quantity": 1,
+          "unit": "cup",
+          "grams": 8,
+          "grams_source": "USDA: 1 cup = 8 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 167959,
+          "ref_description": "Snacks, popcorn, air-popped",
+          "match_include": [
+            "popcorn"
+          ],
+          "match_exclude": [
+            "chicken",
+            "caramel",
+            "cheese",
+            "kettle"
+          ],
+          "calories": 31.0,
+          "protein_g": 1.0,
+          "carbs_g": 6.2,
+          "fat_g": 0.4
+        }
+      ]
+    },
+    {
+      "id": "t17",
+      "split": "test",
+      "text": "2 tbsp of raisins and 30 g walnuts",
+      "items": [
+        {
+          "raw": "raisins",
+          "food": "raisins",
+          "quantity": 2,
+          "unit": "tbsp",
+          "grams": 18.1,
+          "grams_source": "USDA: 1 cup (16 tbsp) = 145 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 168165,
+          "ref_description": "Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)",
+          "match_include": [
+            "raisin"
+          ],
+          "match_exclude": [
+            "bread",
+            "bran",
+            "cookie",
+            "cereal",
+            "chocolate"
+          ],
+          "calories": 54.1,
+          "protein_g": 0.6,
+          "carbs_g": 14.4,
+          "fat_g": 0.0
+        },
+        {
+          "raw": "walnuts",
+          "food": "walnuts",
+          "quantity": 30,
+          "unit": "g",
+          "grams": 30,
+          "grams_source": "stated",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 170187,
+          "ref_description": "Nuts, walnuts, english",
+          "match_include": [
+            "walnut"
+          ],
+          "match_exclude": [
+            "oil",
+            "glazed",
+            "black",
+            "muffin"
+          ],
+          "calories": 196.2,
+          "protein_g": 4.6,
+          "carbs_g": 4.1,
+          "fat_g": 19.6
+        }
+      ]
+    },
+    {
+      "id": "t18",
+      "split": "test",
+      "text": "150 g of shrimp and a tablespoon of butter",
+      "items": [
+        {
+          "raw": "shrimp",
+          "food": "shrimp",
+          "quantity": 150,
+          "unit": "g",
+          "grams": 150,
+          "grams_source": "stated",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 175180,
+          "ref_description": "Crustaceans, shrimp, cooked",
+          "match_include": [
+            "shrimp"
+          ],
+          "match_exclude": [
+            "breaded",
+            "fried",
+            "cocktail"
+          ],
+          "calories": 148.5,
+          "protein_g": 36.0,
+          "carbs_g": 0.3,
+          "fat_g": 0.4
+        },
+        {
+          "raw": "butter",
+          "food": "butter",
+          "quantity": 1,
+          "unit": "tbsp",
+          "grams": 14.2,
+          "grams_source": "USDA: 1 tbsp = 14.2 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 173410,
+          "ref_description": "Butter, salted",
+          "match_include": [
+            "butter"
+          ],
+          "match_exclude": [
+            "peanut",
+            "almond",
+            "apple",
+            "oil",
+            "cashew",
+            "cookie",
+            "bean",
+            "light"
+          ],
+          "calories": 101.8,
+          "protein_g": 0.1,
+          "carbs_g": 0.0,
+          "fat_g": 11.5
+        }
+      ]
+    },
+    {
+      "id": "t19",
+      "split": "test",
+      "text": "a croissant and a cup of coffee with milk",
+      "items": [
+        {
+          "raw": "croissant",
+          "food": "croissant",
+          "quantity": 1,
+          "unit": "piece",
+          "grams": 57,
+          "grams_source": "USDA: 1 medium croissant = 57 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 174987,
+          "ref_description": "Croissants, butter",
+          "match_include": [
+            "croissant"
+          ],
+          "match_exclude": [
+            "egg",
+            "cheese",
+            "ham",
+            "sausage",
+            "bacon",
+            "apple",
+            "chocolate"
+          ],
+          "calories": 231.4,
+          "protein_g": 4.7,
+          "carbs_g": 26.1,
+          "fat_g": 12.0
+        },
+        {
+          "raw": "coffee",
+          "food": "coffee",
+          "quantity": 1,
+          "unit": "cup",
+          "grams": 237,
+          "grams_source": "USDA: 1 cup = 237 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 171890,
+          "ref_description": "Beverages, coffee, brewed, prepared with tap water",
+          "match_include": [
+            "coffee"
+          ],
+          "match_exclude": [
+            "instant",
+            "creamer",
+            "liqueur",
+            "substitute"
+          ],
+          "calories": 2.4,
+          "protein_g": 0.3,
+          "carbs_g": 0.0,
+          "fat_g": 0.0
+        },
+        {
+          "raw": "milk",
+          "food": "milk",
+          "quantity": null,
+          "unit": null,
+          "grams": 30.5,
+          "grams_source": "USDA: 1 fl oz = 30.5 g",
+          "vague": true,
+          "aliases": [],
+          "ref_fdc_id": 171265,
+          "ref_description": "Milk, whole, 3.25% milkfat, with added vitamin D",
+          "match_include": [
+            "milk"
+          ],
+          "match_exclude": [
+            "dry",
+            "evaporated",
+            "condensed",
+            "chocolate",
+            "cheese",
+            "yogurt",
+            "human",
+            "goat",
+            "soy",
+            "almond",
+            "rice",
+            "coconut",
+            "buttermilk",
+            "babyfood"
+          ],
+          "calories": 18.6,
+          "protein_g": 1.0,
+          "carbs_g": 1.5,
+          "fat_g": 1.0
+        }
+      ]
+    },
+    {
+      "id": "t20",
+      "split": "test",
+      "text": "turkey breast 120 g, lettuce and one tomato",
+      "items": [
+        {
+          "raw": "turkey breast",
+          "food": "turkey_breast",
+          "quantity": 120,
+          "unit": "g",
+          "grams": 120,
+          "grams_source": "stated",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 171496,
+          "ref_description": "Turkey, whole, breast, meat only, cooked, roasted",
+          "match_include": [
+            "turkey",
+            "breast"
+          ],
+          "match_exclude": [
+            "ham",
+            "bologna",
+            "sausage",
+            "ground"
+          ],
+          "calories": 176.4,
+          "protein_g": 36.2,
+          "carbs_g": 0.0,
+          "fat_g": 2.5
+        },
+        {
+          "raw": "lettuce",
+          "food": "lettuce",
+          "quantity": null,
+          "unit": null,
+          "grams": 47,
+          "grams_source": "USDA: 1 cup shredded = 47 g",
+          "vague": true,
+          "aliases": [],
+          "ref_fdc_id": 169247,
+          "ref_description": "Lettuce, cos or romaine, raw",
+          "match_include": [
+            "lettuce"
+          ],
+          "match_exclude": [],
+          "calories": 8.0,
+          "protein_g": 0.6,
+          "carbs_g": 1.5,
+          "fat_g": 0.1
+        },
+        {
+          "raw": "tomato",
+          "food": "tomato",
+          "quantity": 1,
+          "unit": "medium",
+          "grams": 123,
+          "grams_source": "USDA: 1 medium = 123 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 170457,
+          "ref_description": "Tomatoes, red, ripe, raw, year round average",
+          "match_include": [
+            "tomato"
+          ],
+          "match_exclude": [
+            "sauce",
+            "paste",
+            "canned",
+            "juice",
+            "soup",
+            "sun-dried",
+            "green",
+            "orange",
+            "yellow",
+            "catsup",
+            "stewed"
+          ],
+          "calories": 22.1,
+          "protein_g": 1.1,
+          "carbs_g": 4.8,
+          "fat_g": 0.2
+        }
+      ]
+    },
+    {
+      "id": "t21",
+      "split": "test",
+      "text": "a flour tortilla with 100g ground beef and 30 g cheddar",
+      "items": [
+        {
+          "raw": "flour tortilla",
+          "food": "tortilla",
+          "quantity": 1,
+          "unit": "piece",
+          "grams": 49,
+          "grams_source": "USDA: 1 tortilla (7-8\") = 49 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 175037,
+          "ref_description": "Tortillas, ready-to-bake or -fry, flour, refrigerated",
+          "match_include": [
+            "tortilla",
+            "flour|wheat"
+          ],
+          "match_exclude": [
+            "chips",
+            "corn",
+            "mix"
+          ],
+          "calories": 149.9,
+          "protein_g": 4.0,
+          "carbs_g": 24.2,
+          "fat_g": 3.9
+        },
+        {
+          "raw": "ground beef",
+          "food": "ground_beef",
+          "quantity": 100,
+          "unit": "g",
+          "grams": 100,
+          "grams_source": "stated",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 174034,
+          "ref_description": "Beef, ground, 85% lean meat / 15% fat, crumbles, cooked, pan-browned",
+          "match_include": [
+            "beef",
+            "ground"
+          ],
+          "match_exclude": [],
+          "calories": 256.0,
+          "protein_g": 27.7,
+          "carbs_g": 0.0,
+          "fat_g": 15.3
+        },
+        {
+          "raw": "cheddar",
+          "food": "cheddar",
+          "quantity": 30,
+          "unit": "g",
+          "grams": 30,
+          "grams_source": "stated",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 328637,
+          "ref_description": "Cheese, cheddar",
+          "match_include": [
+            "cheddar"
+          ],
+          "match_exclude": [
+            "imitation",
+            "nonfat",
+            "fat free",
+            "low fat",
+            "soup",
+            "cracker"
+          ],
+          "calories": 122.4,
+          "protein_g": 7.0,
+          "carbs_g": 0.7,
+          "fat_g": 10.2
+        }
+      ]
+    },
+    {
+      "id": "t22",
+      "split": "test",
+      "text": "3 tablespoons of hummus with carrots",
+      "items": [
+        {
+          "raw": "hummus",
+          "food": "hummus",
+          "quantity": 3,
+          "unit": "tbsp",
+          "grams": 45,
+          "grams_source": "USDA: 1 tbsp = 15 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 174289,
+          "ref_description": "Hummus, commercial",
+          "match_include": [
+            "hummus"
+          ],
+          "match_exclude": [],
+          "calories": 106.7,
+          "protein_g": 3.5,
+          "carbs_g": 6.8,
+          "fat_g": 8.0
+        },
+        {
+          "raw": "carrots",
+          "food": "carrot",
+          "quantity": null,
+          "unit": null,
+          "grams": 61,
+          "grams_source": "USDA: 1 medium = 61 g",
+          "vague": true,
+          "aliases": [],
+          "ref_fdc_id": 170393,
+          "ref_description": "Carrots, raw",
+          "match_include": [
+            "carrot"
+          ],
+          "match_exclude": [
+            "juice",
+            "dehydrated",
+            "cake",
+            "canned"
+          ],
+          "calories": 25.0,
+          "protein_g": 0.6,
+          "carbs_g": 5.8,
+          "fat_g": 0.1
+        }
+      ]
+    },
+    {
+      "id": "t23",
+      "split": "test",
+      "text": "a scoop of vanilla ice cream",
+      "items": [
+        {
+          "raw": "vanilla ice cream",
+          "food": "ice_cream",
+          "quantity": 1,
+          "unit": "scoop",
+          "grams": 66,
+          "grams_source": "USDA: 1/2 cup = 66 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 167575,
+          "ref_description": "Ice creams, vanilla",
+          "match_include": [
+            "ice cream",
+            "vanilla"
+          ],
+          "match_exclude": [
+            "light",
+            "fat free",
+            "sandwich",
+            "cone",
+            "no sugar"
+          ],
+          "calories": 136.6,
+          "protein_g": 2.3,
+          "carbs_g": 15.6,
+          "fat_g": 7.3
+        }
+      ]
+    },
+    {
+      "id": "t24",
+      "split": "test",
+      "text": "a slice of pineapple and a cup of watermelon",
+      "items": [
+        {
+          "raw": "pineapple",
+          "food": "pineapple",
+          "quantity": 1,
+          "unit": "slice",
+          "grams": 84,
+          "grams_source": "USDA: 1 slice (3-1/2\" x 3/4\") = 84 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 169124,
+          "ref_description": "Pineapple, raw, all varieties",
+          "match_include": [
+            "pineapple"
+          ],
+          "match_exclude": [
+            "topping",
+            "juice",
+            "canned",
+            "frozen",
+            "dried"
+          ],
+          "calories": 42.0,
+          "protein_g": 0.5,
+          "carbs_g": 11.0,
+          "fat_g": 0.1
+        },
+        {
+          "raw": "watermelon",
+          "food": "watermelon",
+          "quantity": 1,
+          "unit": "cup",
+          "grams": 152,
+          "grams_source": "USDA: 1 cup diced = 152 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 167765,
+          "ref_description": "Watermelon, raw",
+          "match_include": [
+            "watermelon"
+          ],
+          "match_exclude": [
+            "rind",
+            "seeds",
+            "juice"
+          ],
+          "calories": 45.6,
+          "protein_g": 0.9,
+          "carbs_g": 11.5,
+          "fat_g": 0.2
+        }
+      ]
+    },
+    {
+      "id": "t25",
+      "split": "test",
+      "text": "i ate four mushrooms and half a red pepper",
+      "items": [
+        {
+          "raw": "mushrooms",
+          "food": "mushrooms",
+          "quantity": 4,
+          "unit": "piece",
+          "grams": 72,
+          "grams_source": "USDA: 1 medium = 18 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 169251,
+          "ref_description": "Mushrooms, white, raw",
+          "match_include": [
+            "mushroom"
+          ],
+          "match_exclude": [
+            "soup",
+            "canned",
+            "dried",
+            "stuffed"
+          ],
+          "calories": 15.8,
+          "protein_g": 2.2,
+          "carbs_g": 2.3,
+          "fat_g": 0.2
+        },
+        {
+          "raw": "red pepper",
+          "food": "red_pepper",
+          "quantity": 0.5,
+          "unit": "piece",
+          "grams": 59.5,
+          "grams_source": "USDA: 1 medium = 119 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 170108,
+          "ref_description": "Peppers, sweet, red, raw",
+          "match_include": [
+            "pepper",
+            "red|bell"
+          ],
+          "match_exclude": [
+            "hot",
+            "chili",
+            "jalapeno",
+            "banana",
+            "black",
+            "sauteed",
+            "stuffed",
+            "sauce"
+          ],
+          "calories": 15.5,
+          "protein_g": 0.6,
+          "carbs_g": 3.6,
+          "fat_g": 0.2
+        }
+      ]
+    },
+    {
+      "id": "t26",
+      "split": "test",
+      "text": "smoked salmon 50g on a bagel",
+      "items": [
+        {
+          "raw": "smoked salmon",
+          "food": "smoked_salmon",
+          "quantity": 50,
+          "unit": "g",
+          "grams": 50,
+          "grams_source": "stated",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 171985,
+          "ref_description": "Fish, salmon, chinook, smoked, (lox), regular",
+          "match_include": [
+            "salmon",
+            "smoked|lox"
+          ],
+          "match_exclude": [],
+          "calories": 58.5,
+          "protein_g": 9.1,
+          "carbs_g": 0.0,
+          "fat_g": 2.2
+        },
+        {
+          "raw": "bagel",
+          "food": "bagel",
+          "quantity": 1,
+          "unit": "piece",
+          "grams": 99,
+          "grams_source": "USDA: 1 bagel = 99 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 174899,
+          "ref_description": "Bagels, plain, enriched, with calcium propionate (includes onion, poppy, sesame)",
+          "match_include": [
+            "bagel"
+          ],
+          "match_exclude": [
+            "chips",
+            "cinnamon",
+            "egg"
+          ],
+          "calories": 261.4,
+          "protein_g": 10.5,
+          "carbs_g": 51.9,
+          "fat_g": 1.3
+        }
+      ]
+    },
+    {
+      "id": "t27",
+      "split": "test",
+      "text": "a cup of tea with a teaspoon of sugar",
+      "items": [
+        {
+          "raw": "tea",
+          "food": "tea",
+          "quantity": 1,
+          "unit": "cup",
+          "grams": 237,
+          "grams_source": "USDA: 1 cup = 237 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 173227,
+          "ref_description": "Beverages, tea, black, brewed, prepared with tap water",
+          "match_include": [
+            "tea"
+          ],
+          "match_exclude": [
+            "iced",
+            "sweetened",
+            "ready-to-drink"
+          ],
+          "calories": 2.4,
+          "protein_g": 0.0,
+          "carbs_g": 0.7,
+          "fat_g": 0.0
+        },
+        {
+          "raw": "sugar",
+          "food": "sugar",
+          "quantity": 1,
+          "unit": "tsp",
+          "grams": 4.2,
+          "grams_source": "USDA: 1 tsp = 4.2 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 169655,
+          "ref_description": "Sugars, granulated",
+          "match_include": [
+            "sugar"
+          ],
+          "match_exclude": [
+            "brown",
+            "substitute",
+            "maple",
+            "powdered",
+            "potato",
+            "cookie"
+          ],
+          "calories": 16.3,
+          "protein_g": 0.0,
+          "carbs_g": 4.2,
+          "fat_g": 0.0
+        }
+      ]
+    },
+    {
+      "id": "t28",
+      "split": "test",
+      "text": "had 2 boiled eggs and a cup of spinach",
+      "items": [
+        {
+          "raw": "boiled eggs",
+          "food": "egg_boiled",
+          "quantity": 2,
+          "unit": "piece",
+          "grams": 100,
+          "grams_source": "USDA: 1 large = 50 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 173424,
+          "ref_description": "Egg, whole, cooked, hard-boiled",
+          "match_include": [
+            "egg"
+          ],
+          "match_exclude": [
+            "duck",
+            "goose",
+            "quail",
+            "turkey",
+            "egg, white",
+            "yolk",
+            "dried",
+            "substitute",
+            "nog"
+          ],
+          "calories": 155.0,
+          "protein_g": 12.6,
+          "carbs_g": 1.1,
+          "fat_g": 10.6
+        },
+        {
+          "raw": "spinach",
+          "food": "spinach",
+          "quantity": 1,
+          "unit": "cup",
+          "grams": 30,
+          "grams_source": "USDA: 1 cup = 30 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 168462,
+          "ref_description": "Spinach, raw",
+          "match_include": [
+            "spinach"
+          ],
+          "match_exclude": [
+            "mustard",
+            "new zealand",
+            "souffle",
+            "cooked",
+            "frozen",
+            "canned"
+          ],
+          "calories": 6.9,
+          "protein_g": 0.9,
+          "carbs_g": 1.1,
+          "fat_g": 0.1
+        }
+      ]
+    },
+    {
+      "id": "t29",
+      "split": "test",
+      "text": "one onion fried in 1 tablespoon of canola oil",
+      "items": [
+        {
+          "raw": "onion",
+          "food": "onion",
+          "quantity": 1,
+          "unit": "piece",
+          "grams": 110,
+          "grams_source": "USDA: 1 medium = 110 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 170000,
+          "ref_description": "Onions, raw",
+          "match_include": [
+            "onion"
+          ],
+          "match_exclude": [
+            "ring",
+            "dehydrated",
+            "soup",
+            "powder",
+            "frozen",
+            "green",
+            "welsh",
+            "spring"
+          ],
+          "calories": 44.0,
+          "protein_g": 1.2,
+          "carbs_g": 10.3,
+          "fat_g": 0.1
+        },
+        {
+          "raw": "canola oil",
+          "food": "canola_oil",
+          "quantity": 1,
+          "unit": "tbsp",
+          "grams": 14,
+          "grams_source": "USDA: 1 tbsp = 14 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 172336,
+          "ref_description": "Oil, canola",
+          "match_include": [
+            "oil",
+            "canola|vegetable|rapeseed"
+          ],
+          "match_exclude": [],
+          "calories": 123.8,
+          "protein_g": 0.0,
+          "carbs_g": 0.0,
+          "fat_g": 14.0
+        }
+      ]
+    },
+    {
+      "id": "t30",
+      "split": "test",
+      "text": "100g mozzarella and 2 tomatoes with a tbsp of olive oil",
+      "items": [
+        {
+          "raw": "mozzarella",
+          "food": "mozzarella",
+          "quantity": 100,
+          "unit": "g",
+          "grams": 100,
+          "grams_source": "stated",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 170845,
+          "ref_description": "Cheese, mozzarella, whole milk",
+          "match_include": [
+            "mozzarella"
+          ],
+          "match_exclude": [
+            "sticks",
+            "substitute",
+            "pizza"
+          ],
+          "calories": 299.0,
+          "protein_g": 22.2,
+          "carbs_g": 2.4,
+          "fat_g": 22.1
+        },
+        {
+          "raw": "tomatoes",
+          "food": "tomato",
+          "quantity": 2,
+          "unit": "piece",
+          "grams": 246,
+          "grams_source": "USDA: 1 medium = 123 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 170457,
+          "ref_description": "Tomatoes, red, ripe, raw, year round average",
+          "match_include": [
+            "tomato"
+          ],
+          "match_exclude": [
+            "sauce",
+            "paste",
+            "canned",
+            "juice",
+            "soup",
+            "sun-dried",
+            "green",
+            "orange",
+            "yellow",
+            "catsup",
+            "stewed"
+          ],
+          "calories": 44.3,
+          "protein_g": 2.2,
+          "carbs_g": 9.6,
+          "fat_g": 0.5
+        },
+        {
+          "raw": "olive oil",
+          "food": "olive_oil",
+          "quantity": 1,
+          "unit": "tbsp",
+          "grams": 13.5,
+          "grams_source": "USDA: 1 tbsp = 13.5 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 171413,
+          "ref_description": "Oil, olive, salad or cooking",
+          "match_include": [
+            "oil",
+            "olive"
+          ],
+          "match_exclude": [
+            "anchov",
+            "mayonnaise",
+            "corn"
+          ],
+          "calories": 119.3,
+          "protein_g": 0.0,
+          "carbs_g": 0.0,
+          "fat_g": 13.5
+        }
+      ]
+    },
+    {
+      "id": "t31",
+      "split": "test",
+      "text": "8 oz of roasted turkey breast",
+      "items": [
+        {
+          "raw": "turkey breast",
+          "food": "turkey_breast",
+          "quantity": 8,
+          "unit": "oz",
+          "grams": 226.8,
+          "grams_source": "stated (8 x 28.35 g)",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 171496,
+          "ref_description": "Turkey, whole, breast, meat only, cooked, roasted",
+          "match_include": [
+            "turkey",
+            "breast"
+          ],
+          "match_exclude": [
+            "ham",
+            "bologna",
+            "sausage",
+            "ground"
+          ],
+          "calories": 333.4,
+          "protein_g": 68.3,
+          "carbs_g": 0.0,
+          "fat_g": 4.7
+        }
+      ]
+    },
+    {
+      "id": "t32",
+      "split": "test",
+      "text": "a pound of strawberries",
+      "items": [
+        {
+          "raw": "strawberries",
+          "food": "strawberries",
+          "quantity": 1,
+          "unit": "lb",
+          "grams": 453.6,
+          "grams_source": "stated (1 lb)",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 167762,
+          "ref_description": "Strawberries, raw",
+          "match_include": [
+            "strawberr"
+          ],
+          "match_exclude": [
+            "guava",
+            "jam",
+            "frozen",
+            "syrup",
+            "yogurt",
+            "ice cream"
+          ],
+          "calories": 145.2,
+          "protein_g": 3.0,
+          "carbs_g": 34.8,
+          "fat_g": 1.4
+        }
+      ]
+    },
+    {
+      "id": "t33",
+      "split": "test",
+      "text": "a cup of granola with plain yogurt",
+      "items": [
+        {
+          "raw": "granola",
+          "food": "granola",
+          "quantity": 1,
+          "unit": "cup",
+          "grams": 122,
+          "grams_source": "USDA: 1 cup = 122 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 171646,
+          "ref_description": "Cereals ready-to-eat, granola, homemade",
+          "match_include": [
+            "granola"
+          ],
+          "match_exclude": [
+            "bar",
+            "bites",
+            "parfait",
+            "muffin"
+          ],
+          "calories": 596.6,
+          "protein_g": 16.7,
+          "carbs_g": 65.7,
+          "fat_g": 29.7
+        },
+        {
+          "raw": "plain yogurt",
+          "food": "yogurt_plain",
+          "quantity": null,
+          "unit": null,
+          "grams": 170,
+          "grams_source": "USDA: 1 container (6 oz) = 170 g",
+          "vague": true,
+          "aliases": [],
+          "ref_fdc_id": 171284,
+          "ref_description": "Yogurt, plain, whole milk",
+          "match_include": [
+            "yogurt",
+            "plain"
+          ],
+          "match_exclude": [
+            "greek",
+            "frozen"
+          ],
+          "calories": 103.7,
+          "protein_g": 5.9,
+          "carbs_g": 7.9,
+          "fat_g": 5.5
+        }
+      ]
+    },
+    {
+      "id": "t34",
+      "split": "test",
+      "text": "a handful of cashews",
+      "items": [
+        {
+          "raw": "cashews",
+          "food": "cashews",
+          "quantity": null,
+          "unit": null,
+          "grams": 28.4,
+          "grams_source": "USDA: 1 oz",
+          "vague": true,
+          "aliases": [],
+          "ref_fdc_id": 169421,
+          "ref_description": "Nuts, cashew nuts, dry roasted, with salt added",
+          "match_include": [
+            "cashew"
+          ],
+          "match_exclude": [
+            "butter",
+            "oil"
+          ],
+          "calories": 163.0,
+          "protein_g": 4.3,
+          "carbs_g": 9.3,
+          "fat_g": 13.2
+        }
+      ]
+    },
+    {
+      "id": "t35",
+      "split": "test",
+      "text": "30g peanuts and a beer",
+      "items": [
+        {
+          "raw": "peanuts",
+          "food": "peanuts",
+          "quantity": 30,
+          "unit": "g",
+          "grams": 30,
+          "grams_source": "stated",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 174262,
+          "ref_description": "Peanuts, all types, dry-roasted, with salt",
+          "match_include": [
+            "peanut"
+          ],
+          "match_exclude": [
+            "butter",
+            "oil",
+            "flour",
+            "candies",
+            "brittle",
+            "cookie",
+            "bar"
+          ],
+          "calories": 176.1,
+          "protein_g": 7.3,
+          "carbs_g": 6.4,
+          "fat_g": 14.9
+        },
+        {
+          "raw": "beer",
+          "food": "beer",
+          "quantity": 1,
+          "unit": "can",
+          "grams": 356,
+          "grams_source": "USDA: 1 can (12 fl oz) = 356 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 168746,
+          "ref_description": "Alcoholic beverage, beer, regular, all",
+          "match_include": [
+            "beer"
+          ],
+          "match_exclude": [
+            "light",
+            "batter",
+            "root"
+          ],
+          "calories": 153.1,
+          "protein_g": 1.6,
+          "carbs_g": 12.6,
+          "fat_g": 0.0
+        }
+      ]
+    },
+    {
+      "id": "t36",
+      "split": "test",
+      "text": "2 pork sausage links and a slice of toast",
+      "items": [
+        {
+          "raw": "sausage",
+          "food": "sausage",
+          "quantity": 2,
+          "unit": "link",
+          "grams": 46,
+          "grams_source": "USDA: 1 link = 23 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 174578,
+          "ref_description": "Pork sausage, link/patty, cooked, pan-fried",
+          "match_include": [
+            "sausage"
+          ],
+          "match_exclude": [
+            "turkey",
+            "chicken",
+            "meatless",
+            "vienna",
+            "gravy",
+            "biscuit",
+            "egg",
+            "pizza"
+          ],
+          "calories": 149.5,
+          "protein_g": 8.5,
+          "carbs_g": 0.7,
+          "fat_g": 12.5
+        },
+        {
+          "raw": "toast",
+          "food": "toast_any",
+          "quantity": 1,
+          "unit": "slice",
+          "grams": 22,
+          "grams_source": "USDA: 1 slice toasted = 22 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 174925,
+          "ref_description": "Bread, white, commercially prepared, toasted",
+          "match_include": [
+            "bread"
+          ],
+          "match_exclude": [
+            "crumbs",
+            "stuffing",
+            "pudding",
+            "naan",
+            "pita",
+            "banana",
+            "corn"
+          ],
+          "calories": 63.8,
+          "protein_g": 2.0,
+          "carbs_g": 12.0,
+          "fat_g": 0.9
+        }
+      ]
+    },
+    {
+      "id": "t37",
+      "split": "test",
+      "text": "half a cup of cooked quinoa with half a cup of black beans",
+      "items": [
+        {
+          "raw": "quinoa",
+          "food": "quinoa",
+          "quantity": 0.5,
+          "unit": "cup",
+          "grams": 92.5,
+          "grams_source": "USDA: 1 cup = 185 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 168917,
+          "ref_description": "Quinoa, cooked",
+          "match_include": [
+            "quinoa",
+            "cooked"
+          ],
+          "match_exclude": [],
+          "calories": 111.0,
+          "protein_g": 4.1,
+          "carbs_g": 19.7,
+          "fat_g": 1.8
+        },
+        {
+          "raw": "black beans",
+          "food": "black_beans",
+          "quantity": 0.5,
+          "unit": "cup",
+          "grams": 86,
+          "grams_source": "USDA: 1 cup = 172 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 173735,
+          "ref_description": "Beans, black, mature seeds, cooked, boiled, without salt",
+          "match_include": [
+            "bean",
+            "black"
+          ],
+          "match_exclude": [
+            "raw",
+            "soup",
+            "refried",
+            "sprouted"
+          ],
+          "calories": 113.5,
+          "protein_g": 7.6,
+          "carbs_g": 20.4,
+          "fat_g": 0.5
+        }
+      ]
+    },
+    {
+      "id": "t38",
+      "split": "test",
+      "text": "Today I'm feeling great, nothing to report",
+      "items": []
+    },
+    {
+      "id": "t39",
+      "split": "test",
+      "text": "2 glasses of milk",
+      "items": [
+        {
+          "raw": "milk",
+          "food": "milk",
+          "quantity": 2,
+          "unit": "glass",
+          "grams": 488,
+          "grams_source": "USDA: 1 cup (8 fl oz glass) = 244 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 171265,
+          "ref_description": "Milk, whole, 3.25% milkfat, with added vitamin D",
+          "match_include": [
+            "milk"
+          ],
+          "match_exclude": [
+            "dry",
+            "evaporated",
+            "condensed",
+            "chocolate",
+            "cheese",
+            "yogurt",
+            "human",
+            "goat",
+            "soy",
+            "almond",
+            "rice",
+            "coconut",
+            "buttermilk",
+            "babyfood"
+          ],
+          "calories": 297.7,
+          "protein_g": 15.4,
+          "carbs_g": 23.4,
+          "fat_g": 15.9
+        }
+      ]
+    },
+    {
+      "id": "t40",
+      "split": "test",
+      "text": "a baked potato with 2 tbsp of ranch dressing",
+      "items": [
+        {
+          "raw": "baked potato",
+          "food": "potato_baked",
+          "quantity": 1,
+          "unit": "medium",
+          "grams": 173,
+          "grams_source": "USDA: 1 medium potato = 173 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 170093,
+          "ref_description": "Potatoes, baked, flesh and skin, without salt",
+          "match_include": [
+            "potato"
+          ],
+          "match_exclude": [
+            "sweet",
+            "chip",
+            "fries",
+            "french",
+            "mashed",
+            "dehydrated",
+            "salad",
+            "baked, skin",
+            "skin only"
+          ],
+          "calories": 160.9,
+          "protein_g": 4.3,
+          "carbs_g": 36.6,
+          "fat_g": 0.2
+        },
+        {
+          "raw": "ranch dressing",
+          "food": "ranch",
+          "quantity": 2,
+          "unit": "tbsp",
+          "grams": 30,
+          "grams_source": "USDA: 1 tbsp = 15 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 173592,
+          "ref_description": "Salad dressing, ranch dressing, regular",
+          "match_include": [
+            "ranch"
+          ],
+          "match_exclude": [
+            "fat-free",
+            "reduced fat"
+          ],
+          "calories": 129.0,
+          "protein_g": 0.4,
+          "carbs_g": 1.8,
+          "fat_g": 13.4
+        }
+      ]
+    },
+    {
+      "id": "t41",
+      "split": "test",
+      "text": "två ägg och en banan",
+      "items": [
+        {
+          "raw": "ägg",
+          "food": "egg",
+          "quantity": 2,
+          "unit": "piece",
+          "grams": 100,
+          "grams_source": "USDA: 1 large = 50 g",
+          "vague": false,
+          "aliases": [
+            "egg",
+            "eggs"
+          ],
+          "ref_fdc_id": 171287,
+          "ref_description": "Egg, whole, raw, fresh",
+          "match_include": [
+            "egg"
+          ],
+          "match_exclude": [
+            "duck",
+            "goose",
+            "quail",
+            "turkey",
+            "egg, white",
+            "yolk",
+            "dried",
+            "substitute",
+            "nog"
+          ],
+          "calories": 143.0,
+          "protein_g": 12.6,
+          "carbs_g": 0.7,
+          "fat_g": 9.5
+        },
+        {
+          "raw": "banan",
+          "food": "banana",
+          "quantity": 1,
+          "unit": "piece",
+          "grams": 118,
+          "grams_source": "USDA: 1 medium = 118 g",
+          "vague": false,
+          "aliases": [
+            "banana"
+          ],
+          "ref_fdc_id": 173944,
+          "ref_description": "Bananas, raw",
+          "match_include": [
+            "banana"
+          ],
+          "match_exclude": [
+            "pepper",
+            "dehydrated",
+            "powder",
+            "chips",
+            "bread",
+            "babyfood",
+            "plantain"
+          ],
+          "calories": 105.0,
+          "protein_g": 1.3,
+          "carbs_g": 27.0,
+          "fat_g": 0.4
+        }
+      ]
+    },
+    {
+      "id": "t42",
+      "split": "test",
+      "text": "3 dl kokt ris och 150 g kycklingfilé",
+      "items": [
+        {
+          "raw": "kokt ris",
+          "food": "rice_white",
+          "quantity": 3,
+          "unit": "dl",
+          "grams": 200.3,
+          "grams_source": "USDA: 1 cup = 158 g",
+          "vague": false,
+          "aliases": [
+            "rice",
+            "cooked rice"
+          ],
+          "ref_fdc_id": 168878,
+          "ref_description": "Rice, white, long-grain, regular, enriched, cooked",
+          "match_include": [
+            "rice",
+            "white",
+            "cooked"
+          ],
+          "match_exclude": [
+            "flour",
+            "cake",
+            "noodle",
+            "pudding"
+          ],
+          "calories": 260.4,
+          "protein_g": 5.4,
+          "carbs_g": 56.4,
+          "fat_g": 0.6
+        },
+        {
+          "raw": "kycklingfilé",
+          "food": "chicken_breast",
+          "quantity": 150,
+          "unit": "g",
+          "grams": 150,
+          "grams_source": "stated",
+          "vague": false,
+          "aliases": [
+            "chicken breast",
+            "chicken fillet"
+          ],
+          "ref_fdc_id": 171477,
+          "ref_description": "Chicken, broilers or fryers, breast, meat only, cooked, roasted",
+          "match_include": [
+            "chicken",
+            "breast"
+          ],
+          "match_exclude": [
+            "fried",
+            "batter",
+            "nugget",
+            "patty",
+            "sandwich"
+          ],
+          "calories": 247.5,
+          "protein_g": 46.5,
+          "carbs_g": 0.0,
+          "fat_g": 5.4
+        }
+      ]
+    },
+    {
+      "id": "t43",
+      "split": "test",
+      "text": "a pear and a kiwi",
+      "items": [
+        {
+          "raw": "pear",
+          "food": "pear",
+          "quantity": 1,
+          "unit": "piece",
+          "grams": 178,
+          "grams_source": "USDA: 1 medium = 178 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 169118,
+          "ref_description": "Pears, raw",
+          "match_include": [
+            "pear"
+          ],
+          "match_exclude": [
+            "prickly",
+            "canned",
+            "juice",
+            "nectar",
+            "dried"
+          ],
+          "calories": 101.5,
+          "protein_g": 0.6,
+          "carbs_g": 27.1,
+          "fat_g": 0.2
+        },
+        {
+          "raw": "kiwi",
+          "food": "kiwi",
+          "quantity": 1,
+          "unit": "piece",
+          "grams": 69,
+          "grams_source": "USDA: 1 fruit = 69 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 168153,
+          "ref_description": "Kiwifruit, green, raw",
+          "match_include": [
+            "kiwi"
+          ],
+          "match_exclude": [
+            "dried"
+          ],
+          "calories": 42.1,
+          "protein_g": 0.8,
+          "carbs_g": 10.1,
+          "fat_g": 0.4
+        }
+      ]
+    },
+    {
+      "id": "t44",
+      "split": "test",
+      "text": "1 cup cooked broccoli and 2 carrots",
+      "items": [
+        {
+          "raw": "broccoli",
+          "food": "broccoli_cooked",
+          "quantity": 1,
+          "unit": "cup",
+          "grams": 156,
+          "grams_source": "USDA: 1/2 cup chopped = 78 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 169967,
+          "ref_description": "Broccoli, cooked, boiled, drained, without salt",
+          "match_include": [
+            "broccoli"
+          ],
+          "match_exclude": [
+            "raab",
+            "chinese",
+            "leaves",
+            "stalks",
+            "soup",
+            "cheese"
+          ],
+          "calories": 54.6,
+          "protein_g": 3.7,
+          "carbs_g": 11.2,
+          "fat_g": 0.6
+        },
+        {
+          "raw": "carrots",
+          "food": "carrot",
+          "quantity": 2,
+          "unit": "piece",
+          "grams": 122,
+          "grams_source": "USDA: 1 medium = 61 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 170393,
+          "ref_description": "Carrots, raw",
+          "match_include": [
+            "carrot"
+          ],
+          "match_exclude": [
+            "juice",
+            "dehydrated",
+            "cake",
+            "canned"
+          ],
+          "calories": 50.0,
+          "protein_g": 1.1,
+          "carbs_g": 11.7,
+          "fat_g": 0.3
+        }
+      ]
+    },
+    {
+      "id": "t45",
+      "split": "test",
+      "text": "50 g of parmesan on 2 cups of pasta",
+      "items": [
+        {
+          "raw": "parmesan",
+          "food": "parmesan",
+          "quantity": 50,
+          "unit": "g",
+          "grams": 50,
+          "grams_source": "stated",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 171247,
+          "ref_description": "Cheese, parmesan, grated",
+          "match_include": [
+            "parmesan"
+          ],
+          "match_exclude": [
+            "reduced fat",
+            "topping"
+          ],
+          "calories": 210.0,
+          "protein_g": 14.2,
+          "carbs_g": 7.0,
+          "fat_g": 13.9
+        },
+        {
+          "raw": "pasta",
+          "food": "pasta",
+          "quantity": 2,
+          "unit": "cup",
+          "grams": 248,
+          "grams_source": "USDA: 1 cup spaghetti = 124 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 169737,
+          "ref_description": "Pasta, cooked, enriched, without added salt",
+          "match_include": [
+            "cooked",
+            "pasta|spaghetti|macaroni|noodle"
+          ],
+          "match_exclude": [
+            "spinach",
+            "squash",
+            "denny",
+            "meatball"
+          ],
+          "calories": 391.8,
+          "protein_g": 14.4,
+          "carbs_g": 76.5,
+          "fat_g": 2.3
+        }
+      ]
+    },
+    {
+      "id": "t46",
+      "split": "test",
+      "text": "toast with jam and a glass of orange juice",
+      "items": [
+        {
+          "raw": "toast",
+          "food": "toast_any",
+          "quantity": null,
+          "unit": null,
+          "grams": 22,
+          "grams_source": "USDA: 1 slice toasted = 22 g",
+          "vague": true,
+          "aliases": [],
+          "ref_fdc_id": 174925,
+          "ref_description": "Bread, white, commercially prepared, toasted",
+          "match_include": [
+            "bread"
+          ],
+          "match_exclude": [
+            "crumbs",
+            "stuffing",
+            "pudding",
+            "naan",
+            "pita",
+            "banana",
+            "corn"
+          ],
+          "calories": 63.8,
+          "protein_g": 2.0,
+          "carbs_g": 12.0,
+          "fat_g": 0.9
+        },
+        {
+          "raw": "jam",
+          "food": "jam",
+          "quantity": null,
+          "unit": null,
+          "grams": 20,
+          "grams_source": "USDA: 1 tbsp = 20 g",
+          "vague": true,
+          "aliases": [],
+          "ref_fdc_id": 169641,
+          "ref_description": "Jams and preserves",
+          "match_include": [
+            "jam|preserves|jelly|jellies"
+          ],
+          "match_exclude": [],
+          "calories": 55.6,
+          "protein_g": 0.1,
+          "carbs_g": 13.8,
+          "fat_g": 0.0
+        },
+        {
+          "raw": "orange juice",
+          "food": "orange_juice",
+          "quantity": 1,
+          "unit": "glass",
+          "grams": 248,
+          "grams_source": "USDA: 1 cup = 248 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 169098,
+          "ref_description": "Orange juice, raw (Includes foods for USDA's Food Distribution Program)",
+          "match_include": [
+            "orange juice|juice, orange"
+          ],
+          "match_exclude": [
+            "babyfood",
+            "drink",
+            "carbonated"
+          ],
+          "calories": 111.6,
+          "protein_g": 1.7,
+          "carbs_g": 25.8,
+          "fat_g": 0.5
+        }
+      ]
+    },
+    {
+      "id": "t47",
+      "split": "test",
+      "text": "I'm not hungry, skipped lunch",
+      "items": []
+    },
+    {
+      "id": "t48",
+      "split": "test",
+      "text": "a slice of pizza and a can of coke",
+      "items": [
+        {
+          "raw": "pizza",
+          "food": "pizza",
+          "quantity": 1,
+          "unit": "slice",
+          "grams": 107,
+          "grams_source": "USDA: 1 slice (14\" pizza) = 107 g",
+          "vague": false,
+          "aliases": [],
+          "ref_fdc_id": 173292,
+          "ref_description": "Fast Food, Pizza Chain, 14\" pizza, cheese topping, regular crust",
+          "match_include": [
+            "pizza",
+            "cheese"
+          ],
+          "match_exclude": [
+            "pepperoni",
+            "sausage",
+            "meat",
+            "supreme",
+            "vegetable"
+          ],
+          "calories": 284.6,
+          "protein_g": 12.2,
+          "carbs_g": 35.7,
+          "fat_g": 10.4
+        },
+        {
+          "raw": "coke",
+          "food": "cola",
+          "quantity": 1,
+          "unit": "can",
+          "grams": 370,
+          "grams_source": "USDA: 1 can (12 fl oz) = 370 g",
+          "vague": false,
+          "aliases": [
+            "cola"
+          ],
+          "ref_fdc_id": 174852,
+          "ref_description": "Beverages, carbonated, cola, regular",
+          "match_include": [
+            "cola"
+          ],
+          "match_exclude": [
+            "reduced sugar",
+            "diet",
+            "pina"
+          ],
+          "calories": 155.4,
+          "protein_g": 0.0,
+          "carbs_g": 38.3,
+          "fat_g": 0.9
+        }
+      ]
+    }
+  ]
+}

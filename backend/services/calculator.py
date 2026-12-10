@@ -135,23 +135,25 @@ def estimate_grams(canonical_name: str, quantity: float, unit: str, verbose: boo
 
 
 def calculate_item(item: MatchedItem, verbose: bool = False) -> CalculatedItem:
+    base = dict(
+        raw_name=item.raw_name,
+        canonical_name=item.canonical_name,
+        quantity=item.quantity,
+        unit=item.unit,
+    )
+
     if item.nutrition is None:
-        return CalculatedItem(raw_name=item.raw_name, canonical_name=item.canonical_name)
+        return CalculatedItem(**base)
 
     grams = estimate_grams(item.canonical_name, item.quantity, item.unit, verbose=verbose)
     if grams is None:
-        return CalculatedItem(
-            raw_name=item.raw_name,
-            canonical_name=item.canonical_name,
-            nutrition=item.nutrition,
-        )
+        return CalculatedItem(**base, nutrition=item.nutrition)
 
     factor = grams / 100.0
     n = item.nutrition
 
     return CalculatedItem(
-        raw_name=item.raw_name,
-        canonical_name=item.canonical_name,
+        **base,
         grams=grams,
         calories=n.calories_per_100g * factor,
         protein_g=n.protein_g_per_100g * factor,

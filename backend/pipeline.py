@@ -1,5 +1,6 @@
-# Interactive CLI that runs the full parse -> lookup -> calculate pipeline
-# without the API or database. Handy for manually checking matches.
+# The full parse -> lookup -> calculate pipeline. Used by the API, the
+# evaluation harness, and (run directly) as an interactive CLI that skips
+# the API and database, handy for manually checking matches.
 
 import json
 from typing import List
@@ -10,7 +11,7 @@ from services.calculator import calculate_item
 from models.schemas import MatchedItem, CalculatedItem
 
 
-def parse_and_lookup(text: str, verbose: bool = True) -> List[CalculatedItem]:
+def analyze_meal(text: str, verbose: bool = False) -> List[CalculatedItem]:
     parsed = parse_meal_text(text)
 
     results = []
@@ -39,7 +40,7 @@ if __name__ == "__main__":
         if not text:
             continue
 
-        results = parse_and_lookup(text, verbose=True)
+        results = analyze_meal(text, verbose=True)
         print(json.dumps([r.model_dump() for r in results], indent=2))
 
         for r in results:

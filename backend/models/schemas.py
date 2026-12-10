@@ -74,6 +74,8 @@ class DensityEstimate(BaseModel):
 class CalculatedItem(BaseModel):
     raw_name: str
     canonical_name: str
+    quantity: Optional[float] = None
+    unit: Optional[str] = None
     grams: Optional[float] = None
     calories: Optional[float] = None
     protein_g: Optional[float] = None
